@@ -47,16 +47,20 @@ Baseline from live JLCPCB quote on `Replicant-Recompiled-Card` (Micro HDMI, 8-la
 1. **Stereo Audio Output (`J_AUDIO`):**
    - Uses `SJ-3523-SMT-TR` (`C4991872`) — **already in the BOM for MIDI IN/OUT**, so zero extra feeder fee!
    - Driven directly by `RK817-5` `HP_L` / `HP_R` / `HP_SNS` / `GND` (AC-coupled or capless per RK817-5 datasheet).
-2. **OLED Display Header (`J_OLED`):**
-   - Standard 7-pin or 8-pin 2.54 mm THT header (**DNP at JLCPCB**, solder yourself) connected to RK3566 **SPI** (`SCLK`, `MOSI`, `CS`, `DC`, `RST`, `3V3`, `GND`) + I2C fallback.
-   - Supports both cheap **0.96" / 1.3" 128×64 SSD1306/SH1106** and **3.12" 256×64 SSD1322** Cyberpunk OLED modules.
-3. **Rotary Encoders & Buttons (`UI`):**
-   - RK3566 has **>25 free GPIOs** now that BT.1120 (17 pins) and Pocket control pins are freed!
-   - No external GPIO expander IC needed for a compact pocket synth:
-     - **4× Rotary Encoders with Push-Switch** (12 GPIOs: A/B/SW × 4, using internal pull-ups + simple RC/software debounce)
-     - **8× Tactile Step / Transport Buttons** (direct GPIO or 4×2 matrix = 6 GPIOs)
-   - Encoders (`EC11`) placed as THT footprints (**DNP at JLCPCB** to avoid hand-soldering fees); tactile buttons can be cheap **JLCPCB Basic SMD switches** (`TS-1187A-B-A-B`, `C318884`) placed automatically on top side!
-4. **Board Size & 6-Layer Stackup:**
+2. **Display Header (`J_DISP` — Validated Low-Cost Options):**
+   - Standard **8-pin 2.54 mm SPI header** (`VCC_3V3, GND, SCLK, MOSI, CS, DC, RST, BL`, **DNP at JLCPCB**, solder yourself) connected to RK3566 hardware SPI.
+   - **Recommended Display — 2.0" IPS TFT 240×320 (`ST7789`, SPI):** **$2.50–$4.80 USD** (AliExpress) / **$1.50–$4.00** (LCSC). Cheaper than large monochrome OLEDs, full Cyberpunk color UI (`#00F5FF` / `#FF1080` / `#FFAE24` on `#05020B`), and supported natively by Linux `tinydrm` (`st7789v`) at 60 fps.
+   - **Alternative — 1.3" (`SH1106`, ~$2–$3) or 2.42" (`SSD1309`, ~$6.50–$9.50) 128×64 Monochrome OLED:** Classic Elektron Syntakt look; works on the exact same SPI header (`BL` unused).
+3. **Syntakt-Style Controls (`UI` — 8 Encoders + 16-Step Sequencer + Function Keys):**
+   - **8× Rotary Encoders (`EC11` with push switch)** arranged in a 2×4 Syntakt parameter grid (THT footprints, **DNP at JLCPCB** to avoid hand-soldering fees).
+   - **16× Step Sequencer Keys + 8× Function/Transport Keys** (24 keys total): scanned via **3× `74HC165` shift registers** (JLCPCB Basic SMD `C70291` / `C5947`, ~$0.07 each, 1 feeder) + 3 SPI/GPIO pins, or a 6×4 matrix — freeing RK3566 GPIOs for all 8 encoders cleanly!
+   - Optional **16× Step LEDs** via `WS2812B-2020` / `SK6812MINI` single-wire chain (1 GPIO pin, 1 feeder, full RGB per-step/track color coding like Syntakt!).
+4. **Modular Software Architecture (M-VAVE FM1 / Elektron "Machines" Concept):**
+   - **Real-Time Audio Host (Rust, ALSA/JACK lock-free audio thread on RK3566):**
+     - Multi-track groovebox engine (e.g., 8–12 tracks) with per-track parameter locks (p-locks), probability, and micro-timing.
+     - **Modular Engine / "Machine" API:** Each track dynamically loads a DSP module implementing a common `SynthMachine` trait (`note_on`, `note_off`, `set_param(0..7)`, `process_block`) — supporting FM (4-op/6-op like M-VAVE FM1), Wavetable (`ReplicantWave`), Acid VA (`Replicant303`), Drum Synthesis (Kick/Snare/Hat/Perc), and Master/Send FX (`ReplicantFX`).
+     - **Modular Patch & Module Loader:** Load new synth machines, wavetables, and preset packs from microSD or USB-C Mass Storage / WebMIDI.
+5. **Board Size & 6-Layer Stackup:**
    - Target outline: **`98 × 72 mm`** (or **`100 × 80 mm`**, strictly `≤ 100 × 100 mm` to qualify for JLCPCB's **$2–$5 6-layer 1.6 mm ENIG + Epoxy Filled Via promo**!).
    - Stackup: **`JLC06161H-3313`** (6 layers, 1.6 mm: `F.Cu` / `In1.GND` / `In2.Sig` / `In3.Pwr` / `In4.GND` / `B.Cu`).
    - **100% of SMD components on `F.Cu` (Top Side)**; `B.Cu` used only for routing and ground pour (0 bottom-side placements).

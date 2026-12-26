@@ -1,9 +1,20 @@
 # ReplicantSynth
 
-**Standalone Cyberpunk Hardware Synthesizer** powered by **Rockchip RK3566 + 2 GB LPDDR4X + RK817-5**, forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and redesigned from the ground up for **low-cost 6-layer single-sided JLCPCB manufacturing** (~$40–$45/unit in a 5-piece prototype run).
+**Standalone Modular Cyberpunk Groovebox & Synthesizer** inspired by the **Elektron Syntakt** workflow (16-step sequencer + 8 parameter encoders + MIDI IN/OUT + Audio Out) and **M-VAVE FM1** modular software architecture (hot-swappable synth/drum/FX "machines"), powered by **Rockchip RK3566 + 2 GB LPDDR4X + RK817-5**.
+
+Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and redesigned for **low-cost 6-layer single-sided JLCPCB manufacturing** (~$40–$45/unit in a 5-piece prototype run).
 
 > **Author:** Daniel Rojas (`DanimanX`) · **License:** MIT
 > **Support:** [PayPal](https://paypal.me/DanimanX?locale.x=en_US&country.x=CL)
+
+---
+
+## Project Goal
+
+1. **Syntakt-Style Hardware Workflow:** Compact standalone synthesizer/groovebox with **8 rotary encoders** (2×4 parameter matrix), **16-step sequencer trig keys** + transport/page keys, **MIDI IN & MIDI OUT** (TRS-A 3.5 mm), **Stereo Audio Out** (3.5 mm TRS via RK817-5), **USB-C** (power + USB Audio/MIDI), **microSD**, and LiPo battery support.
+2. **Modular Software Architecture (M-VAVE FM1 / Elektron "Machines" style):** Real-time Rust DSP host on RK3566 Linux where each track loads swappable synthesis modules (`FM`, `Wavetable`, `Acid 303`, `Drum Machines`, `FX`) and user sound packs from microSD / USB.
+3. **Validated Low-Cost Display:** **2.0" IPS TFT 240×320 (`ST7789`, SPI 8-pin, ~$2.50–$4.80 USD)** — full Cyberpunk color palette, native Linux `st7789v` driver at 60 fps, and pin-compatible with 1.3"/2.42" 128×64 OLED (`SH1106`/`SSD1309`).
+4. **Low-Cost Manufacturing:** **6-layer 1.6 mm**, `≤ 100 × 100 mm`, **Top-Side Only PCBA** on JLCPCB using consigned `CXDB4CBAM-MK-A` LPDDR4X RAM — targeting **~$200–$225 for 5 units** (down from $473.20).
 
 ---
 
