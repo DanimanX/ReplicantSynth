@@ -52,18 +52,16 @@ flowchart LR
 
 ---
 
-## Cost Optimization vs. Original 8-Layer Prototype (5 Units, JLCPCB)
+## Verified JLCPCB Cost Comparison (5 Units, Live Quote)
 
-| Cost Driver | Original 8L Dual-Side Quote | ReplicantSynth 6L Top-Side Target |
-|---|---:|---:|
-| **PCB Fabrication (5 pcs)** | $90.00 (8L, 1.2 mm) | **$2.00 – $5.00** (6L, 1.6 mm, `≤100×100 mm` promo) |
-| **ENIG + Epoxy Filled & Capped Vias** | $17.20 | **$0.00** (included in 6L promo) |
-| **Impedance Control (±10%)** | $33.08 | **$0.00** (no HDMI; standard 6L stackup) |
-| **PCBA Setup + Stencil + Fixture** | $84.58 (Both Sides + Fixture) | **~$33.00** (Top-Side Only, 1 stencil, no fixture) |
-| **Feeders & Extended Parts** | $71.30 (48 unique parts) | **~$48.00** (34 unique parts, Audio shares MIDI jack) |
-| **Components (with consigned `U2` RAM)** | $141.30 | **~$100 – $115** (Pocket shifters, HDMI & ESD removed) |
-| **X-Ray (BGA) + SMT + Hand-Soldering** | $34.10 (incl. $4.17 THT) | **~$28.00** ($0.00 hand-soldering) |
-| **Estimated Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **~$210 – $229** (**~$42 – $46 / synth**) |
+| Cost Driver | Original 8L Dual-Side Quote | ReplicantSynth 6L Top-Side (Verified Live Quote) | Savings |
+|---|---:|---:|---:|
+| **PCB Fabrication (5 pcs)** | $141.33 (8L, 1.2 mm, Impedance ±10%) | **$57.70** (6L, 1.6 mm, Green, ENIG, Epoxy Filled & Capped) | **-$83.63** |
+| **PCBA Setup + Stencil + Fixture** | $84.58 (Both Sides + Fixture) | **$34.02** (Top-Side Only, 1 stencil, $0 fixture) | **-$50.56** |
+| **Feeders Loading Fee** | $71.30 (48 unique parts) | **$52.70** (34 unique parts, Audio shares MIDI jack) | **-$18.60** |
+| **Components (with consigned `U2` RAM)** | $141.30 | **$128.80** (`U2` at $0.00 consigned, 0 shortages) | **-$12.50** |
+| **X-Ray + SMT + Hand-Soldering + Pack** | $34.69 (incl. $4.17 THT) | **$29.42** ($0.00 hand-soldering) | **-$5.27** |
+| **Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **$302.64** (**$60.53 / synth**) | **-$170.56 (-36.0%)** |
 
 Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
 - [`ReplicantSynth_v1.0_6L_gerbers.zip`](hardware/jlcpcb/ReplicantSynth_v1.0_6L_gerbers.zip)
