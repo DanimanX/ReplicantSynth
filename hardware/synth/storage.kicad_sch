@@ -671,7 +671,7 @@
 		(embedded_fonts no)
 	)
 	)
-	(text "microSD (boot + games). Card supply VCC_SD (RK817 LDO5, 3.3 V, switchable)."
+	(text "microSD (Linux OS + modular synth engines + sound packs). Supply VCC_SD (RK817 LDO5, 3.3 V)."
 		(exclude_from_sim no)
 		(at 10.00 8.00 0)
 		(effects
@@ -753,8 +753,8 @@
 			(uuid "3d5a8dd1-2654-5e6a-aa37-6c6b980fc991")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
 					(reference "J6")
 					(unit 1)
 				)
@@ -958,8 +958,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "29f699c4-6966-543d-ba79-62970b27bce4")
-		(property "Reference" "R17"
+		(uuid "a7cc73c2-098f-546c-a48c-e0761b275def")
+		(property "Reference" "R16"
 			(at 80.01 20.32 0)
 			(effects
 				(font
@@ -994,15 +994,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7fcef555-90ac-5050-be3e-243e0e9eda89")
+			(uuid "8621e50f-4633-530e-824f-d232232c1216")
 		)
 		(pin "2"
-			(uuid "f7f862e1-ffdb-5dd0-8b35-c7e20481c832")
+			(uuid "c7926a84-3a2f-5d73-a194-da209cd24f7f")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R17")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -1058,8 +1058,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0b97bad7-1cad-5de0-864a-92fcec5bbc96")
-		(property "Reference" "R18"
+		(uuid "2a20ad15-c836-5eec-bd8e-62989f3517bb")
+		(property "Reference" "R17"
 			(at 91.44 20.32 0)
 			(effects
 				(font
@@ -1094,15 +1094,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "17138961-d743-589e-b803-87bfc7e81f84")
+			(uuid "cb5f538c-80ea-5dc1-93f5-ed9ec7505efd")
 		)
 		(pin "2"
-			(uuid "339c8744-1811-51e8-aafc-bcdf634b56a1")
+			(uuid "b8c1f719-3ee7-587a-ba65-d1c64dd5e307")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R18")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -1158,8 +1158,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "063dc85a-5179-5816-bdd2-498f09fe5527")
-		(property "Reference" "R19"
+		(uuid "0865a728-7f21-571c-93e0-5ecbbc4d3411")
+		(property "Reference" "R18"
 			(at 104.14 20.32 0)
 			(effects
 				(font
@@ -1194,15 +1194,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "92dd7b15-c3ab-5910-af12-7b265461ce3b")
+			(uuid "ef49cff7-a261-5ca3-8e26-ef769696539a")
 		)
 		(pin "2"
-			(uuid "984ac222-e45b-5dd9-99ec-fc2fe4afe480")
+			(uuid "a53ef00f-0d31-5753-b999-ce713454b9a2")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R19")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -1258,8 +1258,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "776b83ad-0a9e-56e5-9a22-0cfa5802976d")
-		(property "Reference" "R20"
+		(uuid "a1cb0a65-b876-5b79-ae8b-5615d2cb3bd0")
+		(property "Reference" "R19"
 			(at 115.57 20.32 0)
 			(effects
 				(font
@@ -1294,15 +1294,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "71dc65fa-c07d-5b21-a15c-146e68f60e0c")
+			(uuid "e85b26f7-ca15-56df-9550-cca44675f593")
 		)
 		(pin "2"
-			(uuid "d3a0224b-5b6e-584a-b2e4-bccaca6fe747")
+			(uuid "7b7008d1-e5c9-5978-bc9d-3df99101b456")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R20")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -1358,8 +1358,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "86ea972c-c59d-5da1-9475-54a066ede9e8")
-		(property "Reference" "R21"
+		(uuid "9d2f718c-b652-5fda-b867-e3103424222b")
+		(property "Reference" "R20"
 			(at 128.27 20.32 0)
 			(effects
 				(font
@@ -1394,15 +1394,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "53991439-58e4-5f78-9d49-9eebd1a20b47")
+			(uuid "b2c05dc3-0567-53aa-9b06-962c3f3959d8")
 		)
 		(pin "2"
-			(uuid "cf045bc1-bd8d-5e18-894a-67ad0e0a0b0f")
+			(uuid "7b1fe2d6-0dbb-5a5f-8b5b-887e6f88d2dc")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R21")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -1458,8 +1458,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "071db129-d3d0-5bb2-b76e-9f7b19cca535")
-		(property "Reference" "R22"
+		(uuid "b495ac7e-2bc1-5a2a-b6a1-c8b7021bcdd9")
+		(property "Reference" "R21"
 			(at 139.70 20.32 0)
 			(effects
 				(font
@@ -1494,15 +1494,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c2dad64-d066-534b-8bc5-a7f17273f0b1")
+			(uuid "3983465a-aa28-522f-9455-6e082556a161")
 		)
 		(pin "2"
-			(uuid "0cb11dae-8dba-538b-850e-540927a1163e")
+			(uuid "55d7a64a-7fa5-5eaf-89e2-5a7f9ef41c75")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "R22")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -1558,8 +1558,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "db12c7a0-a833-5c08-9f5d-c26ad5e5146e")
-		(property "Reference" "C128"
+		(uuid "b145a07b-542d-54a0-98f4-b37abdbb103e")
+		(property "Reference" "C118"
 			(at 80.01 44.45 0)
 			(effects
 				(font
@@ -1594,15 +1594,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6af7907-b10b-512e-a4ac-6f73a33f3dd8")
+			(uuid "815f4fed-2e23-5475-bb90-3aa1525aebb6")
 		)
 		(pin "2"
-			(uuid "ce2a33d1-add5-5312-9995-681f6495f163")
+			(uuid "00b63c76-f653-53d8-bc5e-31202874d72e")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "C128")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "C118")
 					(unit 1)
 				)
 			)
@@ -1658,8 +1658,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "216f9d37-b5f0-5ad8-b199-e365d4dd5b83")
-		(property "Reference" "C129"
+		(uuid "41479ea9-eedf-5ebb-9178-f8100916d411")
+		(property "Reference" "C119"
 			(at 91.44 44.45 0)
 			(effects
 				(font
@@ -1694,15 +1694,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "65c9f99b-a1ec-5447-a58a-3ad57112b618")
+			(uuid "dd0dc92d-9948-5956-b684-f6239a5be1e2")
 		)
 		(pin "2"
-			(uuid "4b6a7528-835e-588f-9310-13a62dd1fde2")
+			(uuid "632a7080-9fb6-5aa3-8ab8-c687f270edb5")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/fcd47f5b-f992-50cc-8571-9875c98257f3"
-					(reference "C129")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/fcd47f5b-f992-50cc-8571-9875c98257f3"
+					(reference "C119")
 					(unit 1)
 				)
 			)

@@ -11,8 +11,8 @@ _app = wx.App()
 import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
-HW = ROOT / "hardware" / "rr_card"
-PCB_PATH = HW / "rr_card.kicad_pcb"
+HW = ROOT / "hardware" / "synth"
+PCB_PATH = HW / "replicant_synth.kicad_pcb"
 CPP_PATH = ROOT / "tools" / "ddr_router.cpp"
 BIN_PATH = Path("/tmp/ddr_router")
 SCENE_PATH = Path("/tmp/ddr_scene.txt")

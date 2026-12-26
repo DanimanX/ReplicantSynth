@@ -13,8 +13,8 @@ if sys.platform == "darwin":
 import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
-HW = ROOT / "hardware" / "rr_card"
-PCB_PATH = Path(__file__).resolve().parent.parent / "hardware" / "rr_card" / "rr_card.kicad_pcb"
+HW = ROOT / "hardware" / "synth"
+PCB_PATH = HW / "replicant_synth.kicad_pcb"
 CPP_PATH = Path(__file__).resolve().parent / "route_remaining.cpp"
 BIN_PATH = Path("/tmp/route_remaining")
 SCENE_PATH = Path("/tmp/rem_scene.txt")
@@ -24,7 +24,7 @@ KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 if not Path(KICAD_CLI).exists():
     KICAD_CLI = "kicad-cli"
 
-LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.In5_Cu, pcbnew.B_Cu]
+LAYERS = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu]
 LAYER_MAP = {l: i for i, l in enumerate(LAYERS)}
 
 def is_ddr_net(nn: str) -> bool:
@@ -32,7 +32,7 @@ def is_ddr_net(nn: str) -> bool:
 
 def main():
     ddr_only = "--ddr-only" in sys.argv
-    if not BIN_PATH.exists():
+    if not BIN_PATH.exists() or CPP_PATH.stat().st_mtime > BIN_PATH.stat().st_mtime:
         print("Compiling route_remaining.cpp...")
         compiler = "clang++" if subprocess.run(["which", "clang++"], capture_output=True).returncode == 0 else "g++"
         subprocess.run([compiler, "-O3", "-std=c++17", str(CPP_PATH), "-o", str(BIN_PATH)], check=True)
@@ -66,7 +66,7 @@ def main():
                 return -1
         if "Vía " in desc or "Via " in desc or "Pad PTH" in desc or "Zona " in desc:
             return -1
-        for lname, idx in (("F.Cu", 0), ("In2.Cu", 1), ("In3.Cu", 2), ("In4.Cu", 3), ("In5.Cu", 4), ("B.Cu", 5)):
+        for lname, idx in (("F.Cu", 0), ("In1.Cu", 1), ("In2.Cu", 2), ("In3.Cu", 3), ("In4.Cu", 4), ("B.Cu", 5)):
             if f"({lname})" in desc or f"en {lname}" in desc:
                 return idx
         best_l, best_d = 0, 1e9
@@ -107,12 +107,13 @@ def main():
         p0, p1 = items[0]["pos"], items[1]["pos"]
         x0, y0 = float(p0["x"]), float(p0["y"])
         x1, y1 = float(p1["x"]), float(p1["y"])
-        # Snap to a nearby via of the same net (within 0.70 mm) if one exists, so dogboned POFV vias are used!
+        # Snap only to a via on the exact pad (< 0.12 mm) for non-DDR, or to the dogbone via (< 1.15 mm) for 2-pin DDR nets
+        snap_r = 0.08
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x0, vy - y0) < 0.70:
+            if math.hypot(vx - x0, vy - y0) < snap_r:
                 x0, y0 = vx, vy; break
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x1, vy - y1) < 0.70:
+            if math.hypot(vx - x1, vy - y1) < snap_r:
                 x1, y1 = vx, vy; break
         l0 = find_layer_at(nn, x0, y0, items[0].get("description", ""))
         l1 = find_layer_at(nn, x1, y1, items[1].get("description", ""))
@@ -141,8 +142,8 @@ def main():
             nn = p.GetNetname()
             nid = get_nid(nn) if nn else 0
             lines.append(f"PAD {lmask} {toMM(pos.x):.4f} {toMM(pos.y):.4f} {toMM(sz.x):.4f} {toMM(sz.y):.4f} {rot:.2f} {drill:.4f} {is_rnd} {nid}")
-    # Respect J6 microSD F.Cu keepout courtyard so router never places F.Cu tracks/vias inside it
-    lines.append("PAD 1 14.0000 9.0000 15.6000 19.0000 0.00 0.0000 0 0")
+    # Keep F.Cu clear of J6 microSD internal rule area (around X=27.5..29.5, Y=15..18)
+    lines.append("PAD 1 28.2000 16.5000 3.5000 3.5000 0.00 0.0000 0 0")
 
     for t in b.GetTracks():
         nn = t.GetNetname()

@@ -1,0 +1,7793 @@
+(kicad_sch
+	(version 20250114)
+	(generator "rr_gen_sch")
+	(generator_version "1.0")
+	(uuid "b8ccf541-004c-58ad-b7ef-1de8fe7e836c")
+	(paper "A1")
+	(title_block
+		(title "Syntakt-Style UI: 2.0in IPS TFT, 8 Encoders, 24-Key Matrix")
+		(company "DanimanX")
+	)
+	(lib_symbols
+(symbol "Connector_Generic:Conn_01x08"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x08_1_1"
+			(rectangle
+				(start -1.27 8.89)
+				(end 1.27 -11.43)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 7.747)
+				(end 0 7.493)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -10.033)
+				(end 0 -10.287)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 7.62 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -10.16 0)
+				(length 3.81)
+				(name "Pin_8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:RotaryEncoder_Switch"
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 0 6.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RotaryEncoder_Switch"
+			(at 0 -6.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -3.81 4.064 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 6.604 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "rotary switch encoder switch push button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "RotaryEncoder*Switch*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "RotaryEncoder_Switch_0_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.81 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 0) (xy -3.81 0) (xy -3.81 -1.016) (xy -3.302 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.318 0) (xy -3.81 0) (xy -3.81 1.016) (xy -3.302 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -3.81 0)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.635 -1.778) (xy -0.635 1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -0.381 0)
+				(radius 1.905)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.381 -1.778) (xy -0.381 1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.381 -2.794)
+				(mid -3.0988 -0.0635)
+				(end -0.381 2.667)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.127 1.778) (xy -0.127 -1.778)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 2.921) (xy -0.508 2.667) (xy 0.127 2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 -3.048) (xy -0.508 -2.794) (xy 0.127 -2.413)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 1.016) (xy 3.81 -1.016)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 0) (xy 3.429 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 4.318 1.016)
+				(radius 0.127)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 4.318 -1.016)
+				(radius 0.127)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 5.08 2.54) (xy 4.318 2.54) (xy 4.318 1.016)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 5.08 -2.54) (xy 4.318 -2.54) (xy 4.318 -1.016)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "RotaryEncoder_Switch_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "S1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name "S2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "2.0in IPS TFT 240x320 ST7789 (8-pin SPI, DNP) + 8x EC11 Encoders (DNP) + 4x6 N-key rollover tactile matrix (SMD Basic)."
+		(exclude_from_sim no)
+		(at 10.00 8.00 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "11f34dbf-3e34-5342-b577-00488da961c3")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 25.40 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "03dbc480-052c-5f3e-9d34-baa1f1578968")
+		(property "Reference" "J9"
+			(at 25.40 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DISPLAY SPI 2.0in ST7789"
+			(at 25.40 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+			(at 25.40 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 25.40 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "84b785c2-981f-5e5a-b66b-42ac8964ce07")
+		)
+		(pin "2"
+			(uuid "3d385a73-832a-5123-8eef-a843979858dc")
+		)
+		(pin "3"
+			(uuid "c157ebcc-3711-5eb8-9808-a7d08728f74b")
+		)
+		(pin "4"
+			(uuid "4888be91-bef8-5dfa-90ff-c06f31a2d179")
+		)
+		(pin "5"
+			(uuid "79c8930a-ea3c-5329-844e-792b5b98b90d")
+		)
+		(pin "6"
+			(uuid "3800a095-7edd-575a-963d-30e3df407fcc")
+		)
+		(pin "7"
+			(uuid "81798980-a636-5a5a-abb4-f748726fa5f4")
+		)
+		(pin "8"
+			(uuid "55af3445-dc1f-5af9-8b07-02d3c8491907")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "VCC_3V3"
+		(shape bidirectional)
+		(at 20.32 25.40 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f5b0df33-443b-59b4-acc8-e4940fb2d615")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 25.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 20.32 27.94 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c5f2bb48-bb19-5af7-9e78-034608fbc444")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_SCLK"
+		(shape bidirectional)
+		(at 20.32 30.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "661cc8ea-58f7-5c9c-9da7-13013a1f809d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_MOSI"
+		(shape bidirectional)
+		(at 20.32 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "15e50b4f-73b4-5bd8-a36b-0adfe397404f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_RST"
+		(shape bidirectional)
+		(at 20.32 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d7889d3f-0cd9-5fac-8880-ccece4bc9ec7")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_DC"
+		(shape bidirectional)
+		(at 20.32 38.10 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d0f8062-d8cc-5de8-9289-bbcda80dc79a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 38.10 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_CS"
+		(shape bidirectional)
+		(at 20.32 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0f87046b-5c32-5b15-953c-d29eaa8de36e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "DISP_BL"
+		(shape bidirectional)
+		(at 20.32 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "92df7479-0b97-5a29-8fe1-c73040b84e3f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 54.61 29.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a100b930-f9ce-5b32-9fe2-f2948bda19dd")
+		(property "Reference" "C122"
+			(at 54.61 25.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 54.61 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 54.61 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 54.61 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52c2a8c7-bedd-56f9-afbb-308c0bb27056")
+		)
+		(pin "2"
+			(uuid "2a4def38-0533-51a3-af9e-28409bae4440")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "C122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "VCC_3V3"
+		(shape bidirectional)
+		(at 54.61 25.40 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "be922778-7b84-52d4-b3a5-8d21fdd366ff")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 54.61 25.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 54.61 33.02 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "79ba68d0-fc0a-52ca-9369-578751b719d0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 54.61 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 27.94 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "3babf45f-15f7-5454-b19b-3609cf4cba09")
+		(property "Reference" "ENC1"
+			(at 27.94 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_1"
+			(at 27.94 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 27.94 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 27.94 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "22fa9658-e268-54a3-8263-94388dacb0d1")
+		)
+		(pin "B"
+			(uuid "2091046e-37ef-5b3e-9f7a-7966de6306bb")
+		)
+		(pin "C"
+			(uuid "49aed550-00ef-5a33-ba38-45a13ad18225")
+		)
+		(pin "S1"
+			(uuid "4b7dd0ef-a921-5fa7-af14-b1ca013f605f")
+		)
+		(pin "S2"
+			(uuid "706be914-46df-588f-9c73-c0fdca00b6c5")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC1_A"
+		(shape bidirectional)
+		(at 20.32 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ec7b3645-3a7d-5899-b1df-213f06a6b56a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC1_B"
+		(shape bidirectional)
+		(at 20.32 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1acf3058-8ed0-59ee-8032-1210dd6730e1")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 20.32 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b0b28c8c-444e-52bd-a966-235aeda4f9dd")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC1_SW"
+		(shape bidirectional)
+		(at 35.56 85.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d304202c-88a0-5e4f-95a2-05def4938b88")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 35.56 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 35.56 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1f0caa71-c752-5a04-ab25-e29f642622b4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 35.56 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 82.55 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "8f87c93b-f093-51ae-bd1e-84a0ec590d28")
+		(property "Reference" "ENC2"
+			(at 82.55 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_2"
+			(at 82.55 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 82.55 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 82.55 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "e7d48565-fd4c-59ef-bf3a-281e4cc243e5")
+		)
+		(pin "B"
+			(uuid "051a4b74-0a3e-5de3-808d-3a8e50af5289")
+		)
+		(pin "C"
+			(uuid "c34172d4-66ce-55dd-8856-e335924dae93")
+		)
+		(pin "S1"
+			(uuid "f91a7f01-a421-575b-8276-ac3f07a5b2e9")
+		)
+		(pin "S2"
+			(uuid "0d5581bb-6863-5100-8920-45b04b3e36bb")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC2_A"
+		(shape bidirectional)
+		(at 74.93 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f2a2f2ae-c4ae-559b-a982-0d57c4bb0611")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC2_B"
+		(shape bidirectional)
+		(at 74.93 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "088ee376-2731-54e5-bc98-108345680370")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 74.93 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8fd35794-beba-50b4-a664-b05ee0be2900")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC2_SW"
+		(shape bidirectional)
+		(at 90.17 85.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "98987206-f0be-5a2e-a100-1bd5347184d1")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 90.17 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 90.17 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5bf70e5e-5e15-506b-b11d-b73220f830ff")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 90.17 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 137.16 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "9bc3b9a5-36e9-50e3-a6e3-0fb118d42d4a")
+		(property "Reference" "ENC3"
+			(at 137.16 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_3"
+			(at 137.16 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 137.16 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 137.16 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "6cf73267-5772-5428-9ee6-223d6915491b")
+		)
+		(pin "B"
+			(uuid "d92f39af-266b-5941-a844-87e9cc7fa5e7")
+		)
+		(pin "C"
+			(uuid "cd737b7c-ad58-5564-bd25-56a97a243aab")
+		)
+		(pin "S1"
+			(uuid "81f3b654-0c77-542b-90b8-08bc7898399e")
+		)
+		(pin "S2"
+			(uuid "e2a6f8a2-dce5-5d35-8be6-b82c9d1fcfda")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC3_A"
+		(shape bidirectional)
+		(at 129.54 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "db8818c9-f82f-584b-bb12-c0d657aaf9da")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC3_B"
+		(shape bidirectional)
+		(at 129.54 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "85e507f7-b70e-53b5-a7f5-14669370e33b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 129.54 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eb49fd59-dc89-5471-bac9-af902116d89d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC3_SW"
+		(shape bidirectional)
+		(at 144.78 85.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "779588f9-94ac-5a1e-9ce1-dfb3495676be")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 144.78 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 144.78 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9a07f4e9-b8b9-5f9c-9bd3-145c7af7215e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 144.78 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 193.04 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "cabdb37e-73d3-561f-8525-60c5b7c5bfde")
+		(property "Reference" "ENC4"
+			(at 193.04 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_4"
+			(at 193.04 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 193.04 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 193.04 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "86f06bc4-3cc0-599a-9ed9-ebb0fd3d64b8")
+		)
+		(pin "B"
+			(uuid "c5f86f5e-a990-5739-a68d-daf7c271b37c")
+		)
+		(pin "C"
+			(uuid "0a6038a1-cbad-5c2f-8bdd-7148d8afe687")
+		)
+		(pin "S1"
+			(uuid "824ba45c-d3d6-50a5-8957-84dde806062b")
+		)
+		(pin "S2"
+			(uuid "7645a017-8e20-5050-8901-aa10f9909138")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC4_A"
+		(shape bidirectional)
+		(at 185.42 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b73de09e-ced9-56cc-9f08-84570423984d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC4_B"
+		(shape bidirectional)
+		(at 185.42 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7733ed3b-2b4e-548e-ba51-98ec21025a01")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 185.42 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a65a456e-a3e3-502d-8ec0-a8cc02cb48fd")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC4_SW"
+		(shape bidirectional)
+		(at 200.66 85.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ec272544-c961-5f9d-b8d2-f85a465fc1bf")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 200.66 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 200.66 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5c6e3f48-1f60-57bf-967f-ff2314c9ca8d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 200.66 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 27.94 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "4d0b753a-4b0a-50a1-891b-2ee1fada96e5")
+		(property "Reference" "ENC5"
+			(at 27.94 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_5"
+			(at 27.94 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 27.94 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 27.94 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "d461fd14-6438-5f4c-924c-be245206c99a")
+		)
+		(pin "B"
+			(uuid "6a8a4cf2-1b07-5c65-ba60-101cab9aa3d9")
+		)
+		(pin "C"
+			(uuid "16bb594c-8516-5af7-970c-8ae129fe5b9a")
+		)
+		(pin "S1"
+			(uuid "e14d8692-4c71-5571-9b05-a9e2fc7bc9ff")
+		)
+		(pin "S2"
+			(uuid "c00634a4-3e97-5704-a586-ba698710f65a")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC5_A"
+		(shape bidirectional)
+		(at 20.32 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8e498ac7-2fdd-50d9-b1ac-2b87dcaeb7c8")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC5_B"
+		(shape bidirectional)
+		(at 20.32 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a8b4c69b-e7cb-5386-b86f-cba501c478c2")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 20.32 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4ec695c9-9e8f-550a-9e88-72ddec4b696f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC5_SW"
+		(shape bidirectional)
+		(at 35.56 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8e9be298-0a4b-55f2-bf64-483ac875e650")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 35.56 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f25d457e-26f9-53d7-b67c-558c33d1c711")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 35.56 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 82.55 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "a69ec774-e853-5f31-9ab2-d2606be5e759")
+		(property "Reference" "ENC6"
+			(at 82.55 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_6"
+			(at 82.55 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 82.55 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 82.55 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "1d81db47-207c-5c3c-8ad0-3ff9d281b7b8")
+		)
+		(pin "B"
+			(uuid "40cfe65f-0918-5a63-8caf-fccdbf2e1941")
+		)
+		(pin "C"
+			(uuid "4e686744-0755-5a45-9ca5-e578a3d83f8b")
+		)
+		(pin "S1"
+			(uuid "3e896c1b-538a-55ca-a772-10253c21cb6d")
+		)
+		(pin "S2"
+			(uuid "37f85aca-74df-52e1-b92e-8ae3d85e4a00")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC6_A"
+		(shape bidirectional)
+		(at 74.93 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "96f37ac3-3f53-526c-b869-4a0c91a6bc8f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC6_B"
+		(shape bidirectional)
+		(at 74.93 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fd74f6e1-a336-5588-9f41-b58b1366449f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 74.93 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "738f0dbb-87e8-5db6-b580-e68a0f1302b5")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 74.93 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC6_SW"
+		(shape bidirectional)
+		(at 90.17 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "77a6873d-93a6-580b-a17e-3c7a277fba64")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 90.17 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 90.17 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a6072a88-ef02-5bee-8d3e-3eb83a1f37a8")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 90.17 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 137.16 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "62906df8-8b37-5830-b363-b30918347730")
+		(property "Reference" "ENC7"
+			(at 137.16 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_7"
+			(at 137.16 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 137.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 137.16 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "993194d7-29f2-5777-a386-16056e508689")
+		)
+		(pin "B"
+			(uuid "c8d9783c-51b3-5599-beb0-3d27644c9ace")
+		)
+		(pin "C"
+			(uuid "f6425046-d414-5cfb-928e-8f13c31dab8e")
+		)
+		(pin "S1"
+			(uuid "33791ea9-8f02-54e7-a9d2-edbde30cea4f")
+		)
+		(pin "S2"
+			(uuid "af30f94d-1227-55ae-8f3f-25b618df31c4")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC7_A"
+		(shape bidirectional)
+		(at 129.54 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e2cd4fc4-ca84-53e0-b70e-d641d81e3576")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC7_B"
+		(shape bidirectional)
+		(at 129.54 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "79dc96f2-9c40-5baa-8f39-f91e84f16c2d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 129.54 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "350e07d6-0836-5cab-8c4c-5d8293280c8f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 129.54 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC7_SW"
+		(shape bidirectional)
+		(at 144.78 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7b01be39-c9a8-5fd5-a897-5017e7c8a1de")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 144.78 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 144.78 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "83317c44-4fe9-5aca-8c09-bf1c600aa40f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 144.78 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:RotaryEncoder_Switch")
+		(at 193.04 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "b5147436-653d-540b-bfe9-ef3480b781fc")
+		(property "Reference" "ENC8"
+			(at 193.04 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EC11_8"
+			(at 193.04 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+			(at 193.04 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 193.04 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A"
+			(uuid "12d113e7-66f6-520d-b823-d798c3e88a8b")
+		)
+		(pin "B"
+			(uuid "9b3022ec-7c5a-5097-90e6-42b05356f10a")
+		)
+		(pin "C"
+			(uuid "95063f89-d307-51a5-a92e-35ccaa8e4c33")
+		)
+		(pin "S1"
+			(uuid "56179e8f-8f70-5306-9e9c-c7b1a58cde2d")
+		)
+		(pin "S2"
+			(uuid "e3c96127-e216-582f-b0e2-b348762f874f")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "ENC8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ENC8_A"
+		(shape bidirectional)
+		(at 185.42 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6b5ba560-7370-5f23-a181-db39c47af896")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC8_B"
+		(shape bidirectional)
+		(at 185.42 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b8bf1aa6-1411-5321-9303-0780abc9f13a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 185.42 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "19b6d325-e8a0-5e28-889d-e1ac6a1ff6a5")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 185.42 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "ENC8_SW"
+		(shape bidirectional)
+		(at 200.66 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "26698287-4169-5a05-8447-aae5d38c92ee")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 200.66 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 200.66 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "059a3a9b-a467-5876-99ed-d78fa976e8d1")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 200.66 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 25.40 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "325c69b6-5fe1-5263-ad5d-0a58e9fce124")
+		(property "Reference" "K1"
+			(at 25.40 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_1"
+			(at 25.40 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 25.40 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 25.40 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "497f2b5e-ea75-5978-bf26-3ebbb7983f03")
+		)
+		(pin "2"
+			(uuid "b30ad8c1-1914-5aac-9509-1303000d5187")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 20.32 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "49d2fc93-9afc-5029-bf5a-9d5d0937552b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_0"
+		(shape bidirectional)
+		(at 30.48 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a9935dc5-6234-5807-843b-ccff0bfa56ee")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 30.48 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 43.18 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3e4e39f0-b359-58b5-bfcc-61eb3d465ebd")
+		(property "Reference" "D10"
+			(at 43.18 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 43.18 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 43.18 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d1a5bd3a-8080-5896-bbc0-b1187e747adb")
+		)
+		(pin "2"
+			(uuid "536c4971-d378-5845-83c4-e9c4a16db1da")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C0"
+		(shape bidirectional)
+		(at 39.37 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f2514c1e-4f19-5bb5-b893-47d7d871d56e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 39.37 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_0"
+		(shape bidirectional)
+		(at 46.99 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d482e437-8edb-54bc-88bc-d1b6e1a2b107")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 46.99 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9896c976-3917-52b9-87bb-9d407037c936")
+		(property "Reference" "K2"
+			(at 73.66 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_2"
+			(at 73.66 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 73.66 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 73.66 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "69920e1a-7eba-5083-a2f0-93f0d4e94daf")
+		)
+		(pin "2"
+			(uuid "2d5d0f66-322e-5275-9a95-83c0e95a55b0")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 68.58 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d2779a8c-5953-500d-a9f9-48bbf9538588")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 68.58 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_1"
+		(shape bidirectional)
+		(at 78.74 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "01835bf4-74c9-57ff-8d55-08ad21c98bbf")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 78.74 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 91.44 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b1f1f226-5251-5a27-b2a1-b4e6ac574038")
+		(property "Reference" "D11"
+			(at 91.44 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 91.44 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 91.44 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 91.44 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ae569354-baa2-5033-8bee-e6aa81003d2f")
+		)
+		(pin "2"
+			(uuid "f5b49dcb-b9ad-5e38-b39e-a2b56803e997")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C1"
+		(shape bidirectional)
+		(at 87.63 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9e3bb82b-352d-5190-aa4a-1ff691d9dd77")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 87.63 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_1"
+		(shape bidirectional)
+		(at 95.25 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d7d15525-75c1-5a8d-8d95-bd1b0dd1e6a3")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 95.25 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 120.65 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1c3af7b2-a052-56be-80b3-ba348dddc985")
+		(property "Reference" "K3"
+			(at 120.65 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_3"
+			(at 120.65 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 120.65 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 120.65 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac0efd1c-3e52-5b8a-b0c8-71c3dd43499e")
+		)
+		(pin "2"
+			(uuid "7d6737bc-fe4a-5cc2-a9e1-b939f54c4f2b")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 115.57 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c8b398ce-87b2-5adf-9f3c-8e03a0f91544")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 115.57 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_2"
+		(shape bidirectional)
+		(at 125.73 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "905f0350-978a-5f35-822c-150e149d373d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 125.73 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 139.70 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1e9628ec-2262-50de-a4df-0206e398a611")
+		(property "Reference" "D12"
+			(at 139.70 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 139.70 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 139.70 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.70 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f174c950-9852-5241-b50b-fe744a47c190")
+		)
+		(pin "2"
+			(uuid "639aaed2-74a6-5e87-8d75-39505cd9ca42")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C2"
+		(shape bidirectional)
+		(at 135.89 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "03768712-4d56-56a9-a9e7-f9389c49984e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 135.89 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_2"
+		(shape bidirectional)
+		(at 143.51 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f348db49-6689-5de2-a0ea-9e9c86cc3265")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 143.51 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 168.91 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d1cf47e-f185-5b59-970c-d8162ee83b5f")
+		(property "Reference" "K4"
+			(at 168.91 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_4"
+			(at 168.91 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 168.91 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8ee2da30-dd25-5db9-8fb5-4dc3a87298d6")
+		)
+		(pin "2"
+			(uuid "b4ed7b3c-4721-5471-a9a5-843fdf1a0795")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 163.83 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d07e87c4-f329-5cdd-98c9-eaeadc9c7a12")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 163.83 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_3"
+		(shape bidirectional)
+		(at 173.99 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dc1c67d6-fca2-5956-a30b-c2f306649306")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 173.99 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 187.96 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f48d6223-c905-52b6-90cb-a13aec8b4937")
+		(property "Reference" "D13"
+			(at 187.96 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 187.96 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 187.96 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4b881c39-e0a5-5c57-b5bb-d5d05381d4d9")
+		)
+		(pin "2"
+			(uuid "db171398-3bee-53e9-9b69-631b6b74b0ee")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C3"
+		(shape bidirectional)
+		(at 184.15 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1243d244-b458-5c0c-80a7-06ed7674e7cd")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 184.15 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_3"
+		(shape bidirectional)
+		(at 191.77 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c8b6bd12-4c16-59d0-85ff-b5fd360f455b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 191.77 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 217.17 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "93b10c5d-9ad2-5872-98a5-fe8302233773")
+		(property "Reference" "K5"
+			(at 217.17 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_5"
+			(at 217.17 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 217.17 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 217.17 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e4019559-d058-5b82-90a6-4982d2d7bff9")
+		)
+		(pin "2"
+			(uuid "fb1da12a-bdad-5615-b535-b65dfdd5bd84")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 212.09 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a9175e86-ea43-56ee-9d10-0e144adc26ea")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 212.09 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_4"
+		(shape bidirectional)
+		(at 222.25 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "555d5301-df0a-5e58-9d52-92bead272537")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 236.22 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e76f3e02-db94-506f-aea3-33d0b42c7541")
+		(property "Reference" "D14"
+			(at 236.22 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 236.22 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 236.22 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d1724bd6-7161-5b47-b828-d2c0a5158350")
+		)
+		(pin "2"
+			(uuid "5242aba7-34e4-5960-bf0c-4cac7cd570fa")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C4"
+		(shape bidirectional)
+		(at 232.41 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "804b0a77-0bf6-5dcf-a58d-588e6bbc17c0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 232.41 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_4"
+		(shape bidirectional)
+		(at 240.03 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b764cde5-1582-5cc8-aeb8-2029a818932b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 240.03 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 265.43 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e433043a-4493-5b47-97c4-e7eaa9704240")
+		(property "Reference" "K6"
+			(at 265.43 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_6"
+			(at 265.43 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 265.43 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 265.43 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b5a1f4ed-5c7e-5975-b090-f91a9de866c4")
+		)
+		(pin "2"
+			(uuid "a0fb5c1c-6a97-5a9c-9106-16fe0810a5aa")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R0"
+		(shape bidirectional)
+		(at 260.35 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b0b08dbb-bf2e-507a-9326-0330fefa3226")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 260.35 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_5"
+		(shape bidirectional)
+		(at 270.51 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bf014e53-df72-5045-91e2-8fe3e328e6d6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 270.51 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 283.21 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "431152de-2988-5b61-b151-7773c84bff1f")
+		(property "Reference" "D15"
+			(at 283.21 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 283.21 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 283.21 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 283.21 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c2c8aff8-4102-5b88-b572-5dc4ef8966cf")
+		)
+		(pin "2"
+			(uuid "0ed469f4-2e9c-5630-b6a5-cacc74300103")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C5"
+		(shape bidirectional)
+		(at 279.40 195.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2d7a4581-fac6-58ec-95ce-e43791d1d452")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_0_5"
+		(shape bidirectional)
+		(at 287.02 195.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ed97905a-de18-5c4c-a34d-8dfad06958a8")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 287.02 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 25.40 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3edabc16-b7b2-518a-8ad3-ab7518244a5a")
+		(property "Reference" "K7"
+			(at 25.40 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_7"
+			(at 25.40 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 25.40 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 25.40 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "822ef021-da17-5379-b029-28762af61d0b")
+		)
+		(pin "2"
+			(uuid "bfc1f2a9-1bef-5eab-b9d3-742c54364f30")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 20.32 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c23aaf0a-d120-582f-b3a9-5285f561e449")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_0"
+		(shape bidirectional)
+		(at 30.48 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "966bbe75-6f62-543c-8e0e-dda6ea482bca")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 30.48 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 43.18 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b914d652-06e2-5225-8416-000d05037cee")
+		(property "Reference" "D16"
+			(at 43.18 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 43.18 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 43.18 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f96a7738-2528-5423-b665-074a69b6c0cd")
+		)
+		(pin "2"
+			(uuid "b47729f0-050d-5296-a285-c81dd0fdce24")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C0"
+		(shape bidirectional)
+		(at 39.37 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "96eb8dc6-da97-5f77-a664-c31e2c9164ba")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 39.37 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_0"
+		(shape bidirectional)
+		(at 46.99 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "57e28864-7ccf-5e91-aa62-94caf6452e5a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 46.99 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0fc4b32f-caa0-5274-96f5-bec58726935a")
+		(property "Reference" "K8"
+			(at 73.66 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_8"
+			(at 73.66 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 73.66 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 73.66 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "374f3572-7544-554a-a3db-84165d45a6f8")
+		)
+		(pin "2"
+			(uuid "54d13b86-6448-567a-af1d-d22e6893cb82")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 68.58 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6c766d95-a2d3-5091-8db7-c725c5a15f57")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 68.58 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_1"
+		(shape bidirectional)
+		(at 78.74 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78329523-5334-5546-9a8b-df5f44a55e64")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 78.74 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 91.44 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "36668b84-872d-50c7-bc78-bab8578e07d9")
+		(property "Reference" "D17"
+			(at 91.44 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 91.44 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 91.44 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 91.44 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c3348598-c572-5c9c-8d0d-b1a7fe81a9b6")
+		)
+		(pin "2"
+			(uuid "c8542782-7a5a-55ac-b649-72a9c6002b3e")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C1"
+		(shape bidirectional)
+		(at 87.63 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4f0ea4a3-f64f-58ec-8f91-7030a7bc3d92")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 87.63 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_1"
+		(shape bidirectional)
+		(at 95.25 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5670bbc-2e95-5013-be91-50bddd7f0306")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 95.25 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 120.65 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd4b1a9b-2715-5a12-a4e9-93188743dbe5")
+		(property "Reference" "K9"
+			(at 120.65 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_9"
+			(at 120.65 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 120.65 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 120.65 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "37921bdd-5b82-53c9-9427-944317dafc80")
+		)
+		(pin "2"
+			(uuid "9434f4e4-0e20-53d9-8530-33172913b382")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 115.57 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3d434e51-b656-5b53-9c0f-fec797697db6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 115.57 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_2"
+		(shape bidirectional)
+		(at 125.73 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fcf75280-4e33-5f25-94f2-0f214148feb2")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 125.73 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 139.70 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "96135400-fcef-5e4a-a6a9-eb4992717d5d")
+		(property "Reference" "D18"
+			(at 139.70 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 139.70 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 139.70 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.70 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6cee8da5-e513-57fd-b5e9-e962048effc5")
+		)
+		(pin "2"
+			(uuid "1b13fdee-a1c8-589e-929c-faa6e5ef6d98")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C2"
+		(shape bidirectional)
+		(at 135.89 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "db901d15-b611-5241-a7b2-3eaddbe94d9d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 135.89 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_2"
+		(shape bidirectional)
+		(at 143.51 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b10193c7-4a56-5d91-a611-5d8c86f61640")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 143.51 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 168.91 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8216bcd6-244a-53e3-bb2d-be5a7fc04e92")
+		(property "Reference" "K10"
+			(at 168.91 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_10"
+			(at 168.91 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 168.91 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "16d4273b-773e-5ca7-8460-a5493b8d0d95")
+		)
+		(pin "2"
+			(uuid "f56eb375-26d9-5e2d-b247-33284c4ab569")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 163.83 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4548b238-4a4f-549b-a357-d8c8d34113e1")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 163.83 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_3"
+		(shape bidirectional)
+		(at 173.99 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f07476b6-2c78-5ead-b583-452d547d737a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 173.99 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 187.96 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae632756-bb16-5015-a299-b188c2418ae3")
+		(property "Reference" "D19"
+			(at 187.96 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 187.96 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 187.96 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2cce86b3-347d-58e7-8ef1-2e0ae6f19969")
+		)
+		(pin "2"
+			(uuid "40b1466c-8ac3-53fc-8b58-44658ccdc87e")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C3"
+		(shape bidirectional)
+		(at 184.15 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5dff1440-859c-5d6e-9fde-70da4c25ca7d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 184.15 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_3"
+		(shape bidirectional)
+		(at 191.77 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cdd79aa0-a907-5d5b-a772-2ceda8d1b6ff")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 191.77 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 217.17 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f6bd4587-9f1f-545f-b87b-d4946d743781")
+		(property "Reference" "K11"
+			(at 217.17 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_11"
+			(at 217.17 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 217.17 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 217.17 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7e1d7342-4c35-5cd2-80d7-5a1b5dd8ed40")
+		)
+		(pin "2"
+			(uuid "7a761724-14ee-55f2-82ab-0b5ad6b6fe04")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 212.09 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6eb548b3-ae2b-59c6-b48c-fd9687653bb9")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 212.09 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_4"
+		(shape bidirectional)
+		(at 222.25 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e0fede48-2576-515a-9bd1-cf652f80cfd6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 236.22 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ee810684-24a1-5d87-82cc-dea6d7cbcff7")
+		(property "Reference" "D20"
+			(at 236.22 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 236.22 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 236.22 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ce399b54-3300-52c4-a10b-0ad5962c2041")
+		)
+		(pin "2"
+			(uuid "ed545eca-ed4b-5a1e-8b52-3b50cc3af01d")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C4"
+		(shape bidirectional)
+		(at 232.41 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5176f8fa-32c1-52c7-bde5-150027702872")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 232.41 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_4"
+		(shape bidirectional)
+		(at 240.03 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "951a1842-686f-5275-bd7a-6b403f621e92")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 240.03 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 265.43 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d184d84d-29a7-5787-bfe8-9353828988cc")
+		(property "Reference" "K12"
+			(at 265.43 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_12"
+			(at 265.43 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 265.43 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 265.43 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1ef4ea68-8681-5094-bf39-2c92708e1d31")
+		)
+		(pin "2"
+			(uuid "ef8835da-fb76-59a2-8d8d-5ae19bf63475")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R1"
+		(shape bidirectional)
+		(at 260.35 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ed6d5453-0886-5e44-ba53-abb084178902")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 260.35 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_5"
+		(shape bidirectional)
+		(at 270.51 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3472f9ca-a948-59db-9e12-e1e546cec3a0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 270.51 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 283.21 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d44765c5-4391-5a26-b1bf-59015210f450")
+		(property "Reference" "D21"
+			(at 283.21 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 283.21 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 283.21 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 283.21 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b4c8a56f-1713-5848-9d7e-a4ba921bbd24")
+		)
+		(pin "2"
+			(uuid "cfb22a93-79b8-542d-82cc-5ae8ebe44c8b")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C5"
+		(shape bidirectional)
+		(at 279.40 227.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "58b7e3e4-47e1-5863-b61e-356985af679c")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_1_5"
+		(shape bidirectional)
+		(at 287.02 227.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9c7cb9ed-3c9d-5a35-a14a-3e6cf9436f3f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 287.02 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 25.40 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5406fb5d-91a4-5ee0-b33d-739bc3249d4f")
+		(property "Reference" "K13"
+			(at 25.40 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_13"
+			(at 25.40 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 25.40 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 25.40 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "29b0d609-f87e-54a0-b0db-d858bca207f9")
+		)
+		(pin "2"
+			(uuid "e1e82e27-03dc-50cd-b697-0bd502819baf")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 20.32 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "62184104-7afe-536c-b6e8-56342caf438f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_0"
+		(shape bidirectional)
+		(at 30.48 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "49c506fa-51b0-59d8-bf8f-cc6c8600fe75")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 30.48 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 43.18 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aae821b2-9360-5662-a8a2-fa36401becd5")
+		(property "Reference" "D22"
+			(at 43.18 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 43.18 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 43.18 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6cb8ff8d-e456-50b5-baf1-b60f024c0ce3")
+		)
+		(pin "2"
+			(uuid "4b131db2-3a69-5849-97c2-dbe17c8ab8cb")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C0"
+		(shape bidirectional)
+		(at 39.37 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cd56dab3-8ab3-5713-8d9d-97c7dcb3b09a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 39.37 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_0"
+		(shape bidirectional)
+		(at 46.99 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "44f6d993-9de6-5690-8025-f8c5112b4b23")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 46.99 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d03c4969-cf62-5740-84ae-14ca80897313")
+		(property "Reference" "K14"
+			(at 73.66 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_14"
+			(at 73.66 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 73.66 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 73.66 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "390ead1b-2b0f-5853-bff9-9aac48815c8b")
+		)
+		(pin "2"
+			(uuid "8e33655a-9d22-5a19-a820-4846736554c6")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 68.58 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "37cbd5e7-12d5-5202-8a9d-d3278fa6142a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 68.58 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_1"
+		(shape bidirectional)
+		(at 78.74 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b022fef1-df95-5436-babc-6cb0fe72999b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 78.74 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 91.44 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "51f6f28f-08cf-556d-88e5-fd9c78f32aa7")
+		(property "Reference" "D23"
+			(at 91.44 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 91.44 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 91.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 91.44 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d0935a6b-9a55-5bd0-a0f6-4885903fec23")
+		)
+		(pin "2"
+			(uuid "6f8ce976-009e-5665-a552-af0a959eb00c")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C1"
+		(shape bidirectional)
+		(at 87.63 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9bd5a674-ed9b-5ff0-b2a3-ebb89037c206")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 87.63 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_1"
+		(shape bidirectional)
+		(at 95.25 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "69d645d0-6d6b-5be3-b23a-475c74fea684")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 95.25 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 120.65 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9a86cf8e-5315-522e-938d-36e2f254acc0")
+		(property "Reference" "K15"
+			(at 120.65 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_15"
+			(at 120.65 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 120.65 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 120.65 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "895b803b-7288-5f50-95ac-6c764bf773b5")
+		)
+		(pin "2"
+			(uuid "344e2e48-6b7a-5f54-be25-f605ddd3f0ee")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 115.57 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "130b0475-7249-5f0a-8638-f79d2251a7e4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 115.57 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_2"
+		(shape bidirectional)
+		(at 125.73 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7e29eb88-dfe6-58ec-9202-af3929bf269a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 125.73 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 139.70 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c31dd3cb-1806-59da-9a52-6f3d537e4e00")
+		(property "Reference" "D24"
+			(at 139.70 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 139.70 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 139.70 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.70 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4321f7fc-cf79-5fa3-bd0e-a3c53b62117e")
+		)
+		(pin "2"
+			(uuid "05175fa5-7ad9-57ae-a014-165802d0b4a5")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C2"
+		(shape bidirectional)
+		(at 135.89 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7cc53398-6ba5-5692-8111-b8d4060bb1e9")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 135.89 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_2"
+		(shape bidirectional)
+		(at 143.51 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "17fba5f6-c801-575d-a6d2-236393e816c4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 143.51 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 168.91 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f6fad4b-139f-570a-a01d-83964fadc2c0")
+		(property "Reference" "K16"
+			(at 168.91 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STEP_16"
+			(at 168.91 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 168.91 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5fabf6dd-1f08-5f45-bb70-2bedbdc8a83f")
+		)
+		(pin "2"
+			(uuid "1869d136-c22e-56ba-9002-72cf8bd7ef10")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 163.83 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7af89ba3-b4a0-591a-b056-7ff7ad469563")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 163.83 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_3"
+		(shape bidirectional)
+		(at 173.99 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "562128fd-429c-595f-850d-db30295d5262")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 173.99 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 187.96 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4d9b1de4-e8d2-5f36-9b7e-3cd93b95ab94")
+		(property "Reference" "D25"
+			(at 187.96 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 187.96 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 187.96 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4d46033a-89cf-5b49-8993-2d22d3395c44")
+		)
+		(pin "2"
+			(uuid "45ec59ad-ff42-5755-b72f-578450aff5e9")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C3"
+		(shape bidirectional)
+		(at 184.15 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "788e7231-c2dd-5036-a427-90c31dcf0365")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 184.15 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_3"
+		(shape bidirectional)
+		(at 191.77 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d73b4be5-27b6-5523-adf9-86accb5d4ec6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 191.77 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 217.17 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "35f19051-ad22-5235-a56d-45e33ebe02c1")
+		(property "Reference" "K17"
+			(at 217.17 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PLAY"
+			(at 217.17 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 217.17 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 217.17 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8eca73ff-526f-5949-8893-3fd2691a4b28")
+		)
+		(pin "2"
+			(uuid "f489a0e0-68f3-5054-be6d-b54a9ae2abac")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 212.09 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5ae1a5c2-76ff-5ecf-aae2-67dfd285683c")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 212.09 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_4"
+		(shape bidirectional)
+		(at 222.25 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7e009cc-f62a-565f-8a30-e00d37ae508e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 236.22 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8ec2637d-d3b0-5bc7-a0ce-c6a99b912503")
+		(property "Reference" "D26"
+			(at 236.22 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 236.22 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 236.22 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "07428315-afe4-5fbb-b559-0415eac4abec")
+		)
+		(pin "2"
+			(uuid "bccefc21-2608-5358-939c-098e3021c281")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C4"
+		(shape bidirectional)
+		(at 232.41 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7f6422f1-3f6c-5335-bb33-bef94e5a116f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 232.41 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_4"
+		(shape bidirectional)
+		(at 240.03 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f4387193-3969-57ba-8911-c2c7c23c6295")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 240.03 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 265.43 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "62f6555e-f32d-5617-ae9d-b5f293beed5b")
+		(property "Reference" "K18"
+			(at 265.43 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STOP"
+			(at 265.43 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 265.43 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 265.43 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d602628-d8de-5a2d-8d24-b7b2d2527fb5")
+		)
+		(pin "2"
+			(uuid "50704249-01a2-5d89-9043-c29b0879db96")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R2"
+		(shape bidirectional)
+		(at 260.35 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bc7c6610-236c-5339-9aac-a866659dbdf6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 260.35 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_5"
+		(shape bidirectional)
+		(at 270.51 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9695601a-7c07-554a-b4fa-b6d88568c838")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 270.51 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 283.21 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8fdfe4ed-2679-54c0-8a50-facc6e4912c9")
+		(property "Reference" "D27"
+			(at 283.21 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 283.21 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 283.21 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 283.21 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "629025a5-793a-56fa-9465-b53db2ab9259")
+		)
+		(pin "2"
+			(uuid "c3615a82-a18f-5e4a-9852-de8e0f74276a")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C5"
+		(shape bidirectional)
+		(at 279.40 259.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7297b40-49fb-5f81-8c47-dba8429e9c73")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_2_5"
+		(shape bidirectional)
+		(at 287.02 259.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "086cfe63-e0fe-5b64-9796-8308cbe306cb")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 287.02 259.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 25.40 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a0530e7f-c843-5f29-976f-949354f54369")
+		(property "Reference" "K19"
+			(at 25.40 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "REC"
+			(at 25.40 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 25.40 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 25.40 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "98d18a6e-bd4c-5436-9f74-d133dcf8bc51")
+		)
+		(pin "2"
+			(uuid "2b705cc2-5205-54b5-b437-7e7bbf16fe0a")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 20.32 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4f08099d-6c99-55dd-9961-30ccdbacfa53")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 20.32 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_0"
+		(shape bidirectional)
+		(at 30.48 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "17fef494-f6b4-5eac-a051-d8bf7d00e054")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 30.48 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 43.18 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d72cdf7-4746-59e3-a0bd-351fedf60260")
+		(property "Reference" "D28"
+			(at 43.18 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 43.18 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 43.18 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "46d9ab2e-16b8-5228-a06a-f17311f5841f")
+		)
+		(pin "2"
+			(uuid "1b421c44-02ac-5fce-b88a-ec014a064d33")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C0"
+		(shape bidirectional)
+		(at 39.37 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7e3ebc8e-c14d-5b94-8a7e-77750ac22a5d")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 39.37 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_0"
+		(shape bidirectional)
+		(at 46.99 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8e3e17a1-54ae-53db-ae22-ae77f0a67724")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 46.99 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5e079f0-b2d4-583b-9e99-513df57cc175")
+		(property "Reference" "K20"
+			(at 73.66 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FUNC"
+			(at 73.66 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 73.66 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 73.66 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ff42ba65-149b-5410-af4c-5f30dfdd82e9")
+		)
+		(pin "2"
+			(uuid "728a7433-c6a3-5ee3-93c0-1fcf70e0db18")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 68.58 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5ec26490-7474-51a2-83bf-747972a48862")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 68.58 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_1"
+		(shape bidirectional)
+		(at 78.74 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "005ea96b-e104-516f-977c-88c5d1271bdc")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 78.74 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 91.44 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "04dd00a3-da51-5411-b393-445ea0b75c32")
+		(property "Reference" "D29"
+			(at 91.44 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 91.44 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 91.44 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 91.44 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f77cf954-a1a4-5f30-b9d8-d8d997a55d5e")
+		)
+		(pin "2"
+			(uuid "742250bf-399d-5933-b01b-5795cd2cca19")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C1"
+		(shape bidirectional)
+		(at 87.63 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5d75eb16-92b3-580a-baab-fb785fcadc18")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 87.63 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_1"
+		(shape bidirectional)
+		(at 95.25 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e9fb6190-eabf-55ed-8a4d-a864cc585c82")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 95.25 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 120.65 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4160184e-3e38-55af-910e-ac8a0bd9ac66")
+		(property "Reference" "K21"
+			(at 120.65 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TRACK"
+			(at 120.65 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 120.65 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 120.65 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3e6b758e-423d-507c-8065-9177f0247fbc")
+		)
+		(pin "2"
+			(uuid "fcb4bef7-1b8e-5101-9c8f-4c4aba1fed72")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 115.57 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2f039a4e-0f2a-5371-947a-92d884be1813")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 115.57 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_2"
+		(shape bidirectional)
+		(at 125.73 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "79705695-ac13-5180-8806-106647a20614")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 125.73 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 139.70 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "117e8608-c0f8-5f4f-95bd-efba0e9c7663")
+		(property "Reference" "D30"
+			(at 139.70 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 139.70 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 139.70 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 139.70 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4d2b5f63-b766-5c3e-9a48-8c42daf8c87e")
+		)
+		(pin "2"
+			(uuid "2162fb62-38bb-53ee-8d39-2c65c6e19f21")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C2"
+		(shape bidirectional)
+		(at 135.89 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "13a4f4de-0b0a-5af3-9d07-30b1e4441b29")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 135.89 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_2"
+		(shape bidirectional)
+		(at 143.51 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ce13af4a-8ea4-5c74-b0dc-fb034ccf1186")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 143.51 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 168.91 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "59986db5-6c79-5cf3-8b2a-067bb952d06a")
+		(property "Reference" "K22"
+			(at 168.91 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PAGE"
+			(at 168.91 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 168.91 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "42778923-66bb-50e0-902e-a61483fd5ea7")
+		)
+		(pin "2"
+			(uuid "f3446dc8-cb67-5b2b-a134-9947e20d8a97")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 163.83 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ac78c6f8-ed19-5b3a-9cd2-98137aa4c567")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 163.83 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_3"
+		(shape bidirectional)
+		(at 173.99 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "082d18dc-9412-5a9e-a2cc-3e45fa8983b6")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 173.99 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 187.96 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e7b8ea98-9f59-578b-a49a-71a2618c4a05")
+		(property "Reference" "D31"
+			(at 187.96 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 187.96 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 187.96 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cc36936f-4632-536b-96ee-1689c7c5d52e")
+		)
+		(pin "2"
+			(uuid "4d75887c-b70c-5466-bf4f-b5684c305a81")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C3"
+		(shape bidirectional)
+		(at 184.15 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9bf2e2ad-1bba-5f3b-b1fa-97c9923c5940")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 184.15 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_3"
+		(shape bidirectional)
+		(at 191.77 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac387683-4a83-556a-8961-da83e17d45f8")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 191.77 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 217.17 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81d3fce6-96d3-5414-8412-ad9b4c15c7ae")
+		(property "Reference" "K23"
+			(at 217.17 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PAT"
+			(at 217.17 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 217.17 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 217.17 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1e81085b-aa2d-54a6-8977-33fc8b00ed70")
+		)
+		(pin "2"
+			(uuid "14507ba2-b1a5-56c5-8211-1ac894074f5f")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 212.09 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "efcf76af-5235-5f51-95be-e067efb4202a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 212.09 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_4"
+		(shape bidirectional)
+		(at 222.25 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fc9c0119-70fa-5bea-ad03-e1eccf8f10e4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 236.22 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "998a7efa-db9d-559f-8651-ace84b5ae47c")
+		(property "Reference" "D32"
+			(at 236.22 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 236.22 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 236.22 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2a3fe5e9-3cea-51c5-b54f-9d5df041df9f")
+		)
+		(pin "2"
+			(uuid "cf510d1f-7675-5af3-8fd2-d3826cb96c4d")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C4"
+		(shape bidirectional)
+		(at 232.41 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7b9a264-87f3-571e-a725-5d9bee3e09f3")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 232.41 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_4"
+		(shape bidirectional)
+		(at 240.03 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cc93ce11-d484-5ab5-96a5-e52bd1234700")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 240.03 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 265.43 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "15b3693b-585b-5de2-b8fc-0dd981a29435")
+		(property "Reference" "K24"
+			(at 265.43 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MOD"
+			(at 265.43 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 265.43 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 265.43 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3bb6ccbc-8193-523c-8ea3-8ea467f4411b")
+		)
+		(pin "2"
+			(uuid "7b8a7798-d2e3-5bb5-9c84-80048c0ea19a")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "K24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_R3"
+		(shape bidirectional)
+		(at 260.35 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "695183c0-ddb9-5cf5-a3d1-af8bd1d29f83")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 260.35 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_5"
+		(shape bidirectional)
+		(at 270.51 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7de4cb43-360f-5f6a-9c31-e05c5e169196")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 270.51 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 283.21 290.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5e83d614-c909-5a60-8f38-ad996a1218ab")
+		(property "Reference" "D33"
+			(at 283.21 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 283.21 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 283.21 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 283.21 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "60f89c56-4036-54d7-9ad8-b2861c683ce4")
+		)
+		(pin "2"
+			(uuid "4f501fbd-e726-5122-8fab-adde375b7449")
+		)
+		(instances
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/b8ccf541-004c-58ad-b7ef-1de8fe7e836c"
+					(reference "D33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "KEY_C5"
+		(shape bidirectional)
+		(at 279.40 290.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1e816e67-d338-51f3-8312-11213d08c0ea")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "KM_3_5"
+		(shape bidirectional)
+		(at 287.02 290.83 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8b5d7221-e272-5043-bd1c-c2a2d7d81582")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 287.02 290.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

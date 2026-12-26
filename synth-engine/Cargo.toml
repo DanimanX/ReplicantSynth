@@ -1,0 +1,16 @@
+[package]
+name = "replicant-synth-engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["Daniel Rojas (DanimanX)"]
+license = "MIT"
+description = "Real-time lock-free modular synthesizer engine (Elektron Syntakt + M-VAVE FM1 style) for ReplicantSynth RK3566"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

@@ -1379,7 +1379,7 @@
 		(embedded_fonts no)
 	)
 	)
-	(text "MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud exact from 24 MHz OSC). MIDI IN is galvanically isolated (Sleeve NC) via TLP2361 optocoupler; MIDI OUT is buffered via SN74LVC1G17."
+	(text "MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud). MIDI IN is galvanically isolated via TLP2361; MIDI OUT is buffered via SN74LVC1G17."
 		(exclude_from_sim no)
 		(at 10.00 8.00 0)
 		(effects
@@ -1443,8 +1443,8 @@
 			(uuid "00b7d29e-c06f-5b0a-ac9f-fb3fab91effc")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
 					(reference "J7")
 					(unit 1)
 				)
@@ -1505,8 +1505,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f4d68e7a-fd72-5242-a489-bef1495f6934")
-		(property "Reference" "R23"
+		(uuid "3e10eb07-4d20-5b48-b44b-cc187545de24")
+		(property "Reference" "R22"
 			(at 54.61 25.40 0)
 			(effects
 				(font
@@ -1541,15 +1541,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7cdf22a5-ffcf-5470-9477-3acf416d21aa")
+			(uuid "1b54a505-b6a2-5787-8179-8eedd3353aa2")
 		)
 		(pin "2"
-			(uuid "a98b85ac-0a18-5213-97f1-2acdc75306e6")
+			(uuid "22930568-e6f1-5c35-9f60-1a8112d5dddd")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "R23")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -1647,8 +1647,8 @@
 			(uuid "cfa407d7-6817-5ca8-b810-c9f4d6e8c668")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
 					(reference "D1")
 					(unit 1)
 				)
@@ -1756,8 +1756,8 @@
 			(uuid "d76623fe-39bc-54c8-ae56-506393d12033")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
 					(reference "U9")
 					(unit 1)
 				)
@@ -1870,106 +1870,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 144.78 29.21 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "529cd2dc-b8ae-545e-b20e-907bd5f9a923")
-		(property "Reference" "R24"
-			(at 144.78 25.40 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 144.78 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 144.78 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 144.78 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "941d22e4-ee36-53a5-971a-816b89a1dc81")
-		)
-		(pin "2"
-			(uuid "4df370fb-b0c1-5ff9-b1c3-8a7300bec27d")
-		)
-		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "R24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "MIDI_RX"
-		(shape bidirectional)
-		(at 144.78 25.40 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "56442256-f412-5c03-aeae-ebe9baaf9120")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 144.78 25.40 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "VCC_3V3"
-		(shape bidirectional)
-		(at 144.78 33.02 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c3cd1860-0d6e-58f7-813c-4fbc83dbdd57")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 144.78 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 157.48 29.21 0)
 		(unit 1)
@@ -1977,8 +1877,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d51375fa-f5e7-5237-880a-beffb9fa46e0")
-		(property "Reference" "C130"
+		(uuid "945f2965-a501-59c2-a1ac-0a3a2756053d")
+		(property "Reference" "C120"
 			(at 157.48 25.40 0)
 			(effects
 				(font
@@ -2013,15 +1913,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1942a38-1a13-542c-941f-a8a30989c7ac")
+			(uuid "661c250a-0960-50fd-a028-a5862a5b5b91")
 		)
 		(pin "2"
-			(uuid "30be5cbe-cb4e-56da-99a3-082074bc7c56")
+			(uuid "9c8be57a-a04e-5977-8d0b-92cae5ac2c10")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "C130")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+					(reference "C120")
 					(unit 1)
 				)
 			)
@@ -2037,7 +1937,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1cb3b56c-a955-58a5-8afa-9a908266d2ce")
+		(uuid "56442256-f412-5c03-aeae-ebe9baaf9120")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 157.48 25.40 0)
 			(effects
@@ -2058,7 +1958,7 @@
 			)
 			(justify right)
 		)
-		(uuid "605652aa-b09b-5b16-beec-15809c68525e")
+		(uuid "c3cd1860-0d6e-58f7-813c-4fbc83dbdd57")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 157.48 33.02 0)
 			(effects
@@ -2077,7 +1977,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f643fe2e-d2e4-55fc-838a-077cd7a16a8e")
+		(uuid "b79ece14-eda2-5a32-b4b4-fd86f759cd28")
 		(property "Reference" "U10"
 			(at 33.02 86.36 0)
 			(effects
@@ -2113,23 +2013,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "85af62cc-1532-59cf-8b45-b77494589993")
+			(uuid "cb1a8352-2821-5867-8d32-b34170c1a4ca")
 		)
 		(pin "2"
-			(uuid "931b190b-ba3e-563f-b821-504e3a32bcc8")
+			(uuid "801a1a7d-fc7f-5c7c-8b4e-80fd9bfd6566")
 		)
 		(pin "3"
-			(uuid "0f7e90db-80ae-5723-8fae-41e93a2b8a73")
+			(uuid "8d2262d8-3ea1-5d57-81ef-c08f6bb44ddd")
 		)
 		(pin "4"
-			(uuid "2847b5cd-a8d2-5a47-9d29-9f47e2ddce53")
+			(uuid "f5157897-cf29-5130-aa51-0d963723c0d9")
 		)
 		(pin "5"
-			(uuid "b9869523-ca3a-562e-8271-235b3d7fd03c")
+			(uuid "33ee6924-f1ef-5090-abf5-f0c81d627174")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
 					(reference "U10")
 					(unit 1)
 				)
@@ -2138,7 +2038,7 @@
 	)
 	(no_connect
 		(at 25.40 85.09)
-		(uuid "1e541aa8-3806-5d9c-b73c-c7fe517edac4")
+		(uuid "d3743f00-e935-5abc-8621-c4ba73cd9747")
 	)
 	(global_label "MIDI_TX"
 		(shape bidirectional)
@@ -2150,7 +2050,7 @@
 			)
 			(justify right)
 		)
-		(uuid "91347fbc-f1bd-53d1-b685-fa9765acde15")
+		(uuid "1cb3b56c-a955-58a5-8afa-9a908266d2ce")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 20.32 90.17 0)
 			(effects
@@ -2171,7 +2071,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1ac528fd-d1b2-5dfb-987d-64c32cec9ce9")
+		(uuid "605652aa-b09b-5b16-beec-15809c68525e")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 27.94 100.33 0)
 			(effects
@@ -2192,7 +2092,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ff49d7ab-3840-59d8-a317-2df51d43ee5c")
+		(uuid "169202c0-b48c-53a8-8a27-afc2bc4873bf")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 43.18 90.17 0)
 			(effects
@@ -2213,7 +2113,7 @@
 			)
 			(justify left)
 		)
-		(uuid "474471b4-a558-55f0-b464-6f2dc2887205")
+		(uuid "91347fbc-f1bd-53d1-b685-fa9765acde15")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 27.94 80.01 0)
 			(effects
@@ -2232,8 +2132,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0b6e0aa7-16d8-592c-adb8-ce83db2b3dbf")
-		(property "Reference" "C131"
+		(uuid "ec561ba0-4645-5cd2-8436-1aedec4e98e6")
+		(property "Reference" "C121"
 			(at 54.61 80.01 0)
 			(effects
 				(font
@@ -2268,15 +2168,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "890e8228-891f-59b9-ac5b-47fb3805b69e")
+			(uuid "3aef715d-a8b5-5962-b1ef-6c4dc2c67828")
 		)
 		(pin "2"
-			(uuid "c55c76a0-806b-53eb-a3a5-2ed6be28208d")
+			(uuid "14ae06d6-7dd9-59cf-82ce-83fbd59a4f64")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "C131")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+					(reference "C121")
 					(unit 1)
 				)
 			)
@@ -2292,7 +2192,7 @@
 			)
 			(justify left)
 		)
-		(uuid "05c55b06-4030-5b2d-84e0-502b96beb6ee")
+		(uuid "ff49d7ab-3840-59d8-a317-2df51d43ee5c")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 54.61 80.01 0)
 			(effects
@@ -2313,7 +2213,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2cacbda3-6da5-59c9-9d53-0f96302f95c3")
+		(uuid "474471b4-a558-55f0-b464-6f2dc2887205")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 54.61 87.63 0)
 			(effects
@@ -2332,8 +2232,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "09309807-0ecf-5182-aa13-cc553dc25946")
-		(property "Reference" "R25"
+		(uuid "7d6465a3-e8c0-5846-a23e-9ef857685e27")
+		(property "Reference" "R23"
 			(at 74.93 80.01 0)
 			(effects
 				(font
@@ -2368,15 +2268,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "71e57e0c-fc7e-594c-8fb0-03f8884749eb")
+			(uuid "9765a30d-253f-5671-b271-c100cfee9005")
 		)
 		(pin "2"
-			(uuid "46e50179-fda4-5e54-944f-c0d400409800")
+			(uuid "6c251f10-21fd-5bcb-b125-be42ae5a5823")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "R25")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -2392,7 +2292,7 @@
 			)
 			(justify left)
 		)
-		(uuid "461009fd-2978-58d5-a677-0d65cd68667f")
+		(uuid "05c55b06-4030-5b2d-84e0-502b96beb6ee")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 74.93 80.01 0)
 			(effects
@@ -2413,7 +2313,7 @@
 			)
 			(justify right)
 		)
-		(uuid "027195d8-fc58-5e65-9553-7d4e360b2aad")
+		(uuid "2cacbda3-6da5-59c9-9d53-0f96302f95c3")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 74.93 87.63 0)
 			(effects
@@ -2432,8 +2332,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c716fb62-ff5e-5db3-944e-895421b81a78")
-		(property "Reference" "R26"
+		(uuid "c69ff22a-d1bc-599c-be11-d34385241a61")
+		(property "Reference" "R24"
 			(at 95.25 80.01 0)
 			(effects
 				(font
@@ -2468,15 +2368,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b468d60e-d149-55d8-be7d-e28967aaf666")
+			(uuid "e62b45c2-787c-5088-9a66-5c7fb9fee42d")
 		)
 		(pin "2"
-			(uuid "9865efb2-ad90-5119-9d44-bd2e1dfc87b8")
+			(uuid "925e131b-0bbf-5f30-80e2-f42754bc09ab")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
-					(reference "R26")
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -2492,7 +2392,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c6dde2bf-7f32-553f-a812-7f6aee7dbc27")
+		(uuid "461009fd-2978-58d5-a677-0d65cd68667f")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 95.25 80.01 0)
 			(effects
@@ -2513,7 +2413,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fac3a9ff-29d0-5592-a312-4120fa906a51")
+		(uuid "027195d8-fc58-5e65-9553-7d4e360b2aad")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 95.25 87.63 0)
 			(effects
@@ -2532,7 +2432,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eb38f865-adc8-5976-87a4-06b180c0d6a0")
+		(uuid "85a16ea7-7b2b-5e0d-8195-c0474c2fb98b")
 		(property "Reference" "J8"
 			(at 114.30 78.74 0)
 			(effects
@@ -2568,17 +2468,17 @@
 			)
 		)
 		(pin "R"
-			(uuid "bab0dc72-4ba5-543d-9a7e-51b7b07e0b08")
+			(uuid "911cf8fe-56de-5116-869a-8f3808c6d945")
 		)
 		(pin "S"
-			(uuid "690b75ea-ffa5-5e69-81d2-03fdc169b648")
+			(uuid "f8b09195-7ba0-59db-8876-831a0020b0fd")
 		)
 		(pin "T"
-			(uuid "a928d556-90af-51a5-b2e3-1468d952eba9")
+			(uuid "d81e09b0-4a20-57d9-9bda-699b03f6146d")
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659/aa27be80-8330-5c9b-a2a1-feb989e7a45f"
 					(reference "J8")
 					(unit 1)
 				)
@@ -2595,7 +2495,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b8bca3ad-6f88-56d5-a9f3-dd79e8094f13")
+		(uuid "c6dde2bf-7f32-553f-a812-7f6aee7dbc27")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 119.38 82.55 0)
 			(effects
@@ -2616,7 +2516,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bd55fa17-6f4e-5746-989e-06d66ff2511c")
+		(uuid "fac3a9ff-29d0-5592-a312-4120fa906a51")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 119.38 80.01 0)
 			(effects
@@ -2637,7 +2537,7 @@
 			)
 			(justify left)
 		)
-		(uuid "27ab8dcf-7c19-5236-9480-a819ede0e96e")
+		(uuid "0f810bd1-8d14-5668-998c-a6d6f554ae35")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 119.38 85.09 0)
 			(effects

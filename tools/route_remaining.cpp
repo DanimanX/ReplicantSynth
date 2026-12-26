@@ -15,7 +15,7 @@
 #include <vector>
 
 static constexpr double RES = 0.025; // 25 um fine resolution!
-static constexpr int NL = 6;         // 0=F.Cu, 1=In2.Cu, 2=In3.Cu, 3=B.Cu
+static constexpr int NL = 6;         // 0=F.Cu, 1=In1.Cu, 2=In2.Cu, 3=In3.Cu, 4=In4.Cu, 5=B.Cu
 static constexpr double VIA_R = 0.13;          // 0.26 mm POFV via (0.055 mm annular ring >= 0.05 mm JLC 6L)
 static constexpr double VIA_H = 0.15;
 static constexpr double CLR_MIN = 0.092;       // > 0.090 mm JLCPCB 6L standard
@@ -50,8 +50,8 @@ static std::vector<Seg> g_segs;
 static std::unordered_map<int, Task> ddr_endpoints; // for re-routing ripped DDR blockers!
 
 static constexpr double BSIZE = 0.5;
-static constexpr int BX = 118;
-static constexpr int BY = 156;
+static constexpr int BX = 204;
+static constexpr int BY = 200;
 inline int toBX(double x) { return std::max(0, std::min(BX - 1, (int)std::floor(x / BSIZE))); }
 inline int toBY(double y) { return std::max(0, std::min(BY - 1, (int)std::floor(y / BSIZE))); }
 inline int bIdx(int bx, int by) { return by * BX + bx; }
@@ -102,9 +102,7 @@ static double distSegEdge(double px, double py, const Seg& s) {
 }
 
 static bool inBoard(double x, double y) {
-    if (x < 0.35 || x > 57.15 || y < 0.35 || y > 75.5) return false;
-    if (y > 63.65 && (x < 3.1 || x > 54.4)) return false;
-    return true;
+    return (x >= 0.45 && x <= 99.05 && y >= 0.45 && y <= 96.55);
 }
 
 // Returns: 0 = hard blocked (fixed obstacle or non-DDR or pad), 1 = free, 2 = soft blocked by DDR track/via
@@ -201,11 +199,11 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
                       bool soft_ddr = false, std::set<int>* blockers_out = nullptr) {
     out_segs.clear(); out_vias.clear();
     if (blockers_out) blockers_out->clear();
-    double pad_margin = 14.0;
+    double pad_margin = 22.0;
     double x0 = std::max(0.2, std::min(tk.x0, tk.x1) - pad_margin);
     double y0 = std::max(0.2, std::min(tk.y0, tk.y1) - pad_margin);
-    double x1 = std::min(57.3, std::max(tk.x0, tk.x1) + pad_margin);
-    double y1 = std::min(75.8, std::max(tk.y0, tk.y1) + pad_margin);
+    double x1 = std::min(99.3, std::max(tk.x0, tk.x1) + pad_margin);
+    double y1 = std::min(96.8, std::max(tk.y0, tk.y1) + pad_margin);
 
     int NX = (int)std::ceil((x1 - x0) / RES) + 2;
     int NY = (int)std::ceil((y1 - y0) / RES) + 2;

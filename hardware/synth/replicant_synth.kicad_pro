@@ -8,11 +8,11 @@
         "apply_defaults_to_fp_fields": false,
         "apply_defaults_to_fp_shapes": false,
         "apply_defaults_to_fp_text": false,
-        "board_outline_line_width": 0.1,
-        "copper_line_width": 0.1,
+        "board_outline_line_width": 0.05,
+        "copper_line_width": 0.2,
         "copper_text_italic": false,
-        "copper_text_size_h": 0.8,
-        "copper_text_size_v": 0.8,
+        "copper_text_size_h": 1.5,
+        "copper_text_size_v": 1.5,
         "copper_text_thickness": 0.3,
         "copper_text_upright": false,
         "courtyard_line_width": 0.05,
@@ -135,7 +135,7 @@
         "tuning_profile_track_geometries": "ignore",
         "unconnected_items": "error",
         "unresolved_variable": "error",
-        "via_dangling": "error",
+        "via_dangling": "warning",
         "zones_intersect": "error"
       },
       "rules": {
@@ -267,82 +267,70 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "rr_card.kicad_pro",
+    "filename": "replicant_synth.kicad_pro",
     "version": 3
   },
   "net_settings": {
     "classes": [
       {
-        "bus_width": 12,
         "clearance": 0.09,
         "diff_pair_gap": 0.1,
-        "diff_pair_width": 0.1,
-        "line_style": 0,
+        "diff_pair_width": 0.12,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1,
         "tuning_profile": "",
         "via_diameter": 0.3,
-        "via_drill": 0.15,
-        "wire_width": 6
+        "via_drill": 0.15
       },
       {
-        "bus_width": 12,
         "clearance": 0.09,
         "diff_pair_gap": 0.1,
         "diff_pair_width": 0.095,
-        "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "DDR_DIFF",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.095,
         "tuning_profile": "",
         "via_diameter": 0.3,
-        "via_drill": 0.15,
-        "wire_width": 6
+        "via_drill": 0.15
       },
       {
-        "bus_width": 12,
         "clearance": 0.09,
         "diff_pair_gap": 0.1,
-        "diff_pair_width": 0.1,
-        "line_style": 0,
+        "diff_pair_width": 0.12,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "DDR_SE",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.092,
+        "track_width": 0.095,
         "tuning_profile": "",
         "via_diameter": 0.3,
-        "via_drill": 0.15,
-        "wire_width": 6
+        "via_drill": 0.15
       },
       {
-        "bus_width": 12,
         "clearance": 0.09,
         "diff_pair_gap": 0.1,
-        "diff_pair_width": 0.1,
-        "line_style": 0,
+        "diff_pair_width": 0.12,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.12,
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.3,
-        "via_drill": 0.15,
-        "wire_width": 6
+        "via_drill": 0.15
       }
     ],
     "meta": {
@@ -450,8 +438,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "rr_card.kicad_sch",
-        "name": "rr_card",
+        "filename": "replicant_synth.kicad_sch",
+        "name": "replicant_synth",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

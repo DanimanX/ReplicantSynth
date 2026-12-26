@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: MIT
+// Device Tree for ReplicantSynth v1.0 (Rockchip RK3566 + 2GB LPDDR4X + RK817-5 + 2.0" ST7789 IPS TFT + MIDI UART8)
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+/ {
+	model = "DanimanX ReplicantSynth v1.0";
+	compatible = "danimanx,replicant-synth", "rockchip,rk3566";
+
+	chosen {
+		stdout-path = "serial2:1500000n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x00200000 0x0 0x7fe00000>;
+	};
+
+	/* 8x EC11 Rotary Encoders on GPIO3_A1..GPIO3_D0 (internal pull-ups) */
+	rotary_enc1: rotary-encoder-1 {
+		compatible = "rotary-encoder";
+		gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_LOW>,
+		        <&gpio3 RK_PA2 GPIO_ACTIVE_LOW>;
+		linux,axis = <0>;
+		rotary-encoder,relative-axis;
+	};
+};
+
+/* 2.0" IPS TFT 240x320 ST7789 on SPI3_M1 (40 MHz, 60 fps tinydrm) */
+&spi3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m1_pins>;
+
+	display@0 {
+		compatible = "sitronix,st7789v";
+		reg = <0>;
+		spi-max-frequency = <40000000>;
+		dc-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_LOW>;
+		backlight-gpios = <&gpio4 RK_PC7 GPIO_ACTIVE_HIGH>;
+		rotation = <270>;
+		width = <240>;
+		height = <320>;
+	};
+};
+
+/* MIDI 1.0 IN/OUT (31,250 baud) on UART8_M0 (GPIO2_C5 TX / GPIO2_C6 RX) */
+&uart8 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart8m0_xfer>;
+};
+
+/* RK817-5 PMIC + Stereo Audio Codec on I2C0 / I2S1 */
+&i2c0 {
+	status = "okay";
+	rk817: pmic@20 {
+		compatible = "rockchip,rk817";
+		reg = <0x20>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PA3 8>;
+		#sound-dai-cells = <0>;
+		codec {
+			mic-in-differential;
+		};
+	};
+};
+
+&i2s1_8ch {
+	status = "okay";
+};

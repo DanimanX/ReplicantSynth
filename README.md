@@ -1,75 +1,125 @@
 # ReplicantSynth
 
-**Standalone Modular Cyberpunk Groovebox & Synthesizer** inspired by the **Elektron Syntakt** workflow (16-step sequencer + 8 parameter encoders + MIDI IN/OUT + Audio Out) and **M-VAVE FM1** modular software architecture (hot-swappable synth/drum/FX "machines"), powered by **Rockchip RK3566 + 2 GB LPDDR4X + RK817-5**.
+**Standalone Modular Cyberpunk Groovebox & Synthesizer** combining the **Elektron Syntakt** hands-on workflow (8 parameter encoders + 16-step sequencer + MIDI IN/OUT + Stereo Audio Out) with an **M-VAVE FM1-inspired modular software architecture** (hot-swappable DSP synthesis "machines"), powered by **Rockchip RK3566 + 2 GB LPDDR4X + RK817-5**.
 
-Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and redesigned for **low-cost 6-layer single-sided JLCPCB manufacturing** (~$40–$45/unit in a 5-piece prototype run).
+Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and re-engineered from the ground up as a **6-layer 1.6 mm, Top-Side-Only PCBA** (`99.5 × 97.0 mm`, strictly `≤ 100 × 100 mm`) to slash JLCPCB prototype manufacturing costs by **~55%** (~$41–$45/unit in a 5-piece run vs. $94.64/unit on the original 8-layer dual-sided board).
 
-> **Author:** Daniel Rojas (`DanimanX`) · **License:** MIT
-> **Support:** [PayPal](https://paypal.me/DanimanX?locale.x=en_US&country.x=CL)
-
----
-
-## Project Goal
-
-1. **Syntakt-Style Hardware Workflow:** Compact standalone synthesizer/groovebox with **8 rotary encoders** (2×4 parameter matrix), **16-step sequencer trig keys** + transport/page keys, **MIDI IN & MIDI OUT** (TRS-A 3.5 mm), **Stereo Audio Out** (3.5 mm TRS via RK817-5), **USB-C** (power + USB Audio/MIDI), **microSD**, and LiPo battery support.
-2. **Modular Software Architecture (M-VAVE FM1 / Elektron "Machines" style):** Real-time Rust DSP host on RK3566 Linux where each track loads swappable synthesis modules (`FM`, `Wavetable`, `Acid 303`, `Drum Machines`, `FX`) and user sound packs from microSD / USB.
-3. **Validated Low-Cost Display:** **2.0" IPS TFT 240×320 (`ST7789`, SPI 8-pin, ~$2.50–$4.80 USD)** — full Cyberpunk color palette, native Linux `st7789v` driver at 60 fps, and pin-compatible with 1.3"/2.42" 128×64 OLED (`SH1106`/`SSD1309`).
-4. **Low-Cost Manufacturing:** **6-layer 1.6 mm**, `≤ 100 × 100 mm`, **Top-Side Only PCBA** on JLCPCB using consigned `CXDB4CBAM-MK-A` LPDDR4X RAM — targeting **~$200–$225 for 5 units** (down from $473.20).
+> **Author:** Daniel Rojas ([DanimanX](https://github.com/DanimanX)) · **License:** [MIT](LICENSE)
+> **Support this project:** [PayPal](https://paypal.me/DanimanX?locale.x=en_US&country.x=CL)
 
 ---
 
-## Why This Fork Exists
+## Visual Gallery
 
-The original 8-layer dual-sided Micro HDMI Analogue Pocket cartridge quoted at **$473.20 for 5 units** ($94.64/board) on JLCPCB due to:
-- 8-layer 1.2 mm PCB ($90) + paid ENIG ($17.20) + paid Impedance Control ($33.08)
-- Dual-sided Standard PCBA ($331.87: double setup fee, assembly fixture, double stencil, 48 unique parts)
+| Hero 3/4 View (2.0" IPS TFT + 8 Knobs + 24 Keys) | Exploded Enclosure & 6-Layer PCB Assembly |
+| :---: | :---: |
+| ![ReplicantSynth Hero](docs/media/synth_hero.png) | ![ReplicantSynth Exploded](docs/media/synth_exploded.png) |
 
-**ReplicantSynth** keeps the exact same compute core (**RK3566 + consigned CXMT LPDDR4X `CXDB4CBAM-MK-A` + RK817-5 PMIC/Audio Codec**) and drops everything tied to Analogue Pocket and HDMI to hit a **6-layer 1.6 mm, Top-Side Only PCBA** target (**~$195–$225 for 5 units**).
+| Top-Down Control Surface | 6-Layer ENIG PCB — Top Side (100% SMD) | 6-Layer ENIG PCB — Bottom Side (0 SMD) |
+| :---: | :---: | :---: |
+| ![ReplicantSynth Top](docs/media/synth_top.png) | ![PCB Top](docs/media/pcb_top_v1.png) | ![PCB Bottom](docs/media/pcb_bottom_v1.png) |
 
 ---
 
-## Hardware Architecture (Target v1.0)
+## Hardware Architecture
 
 ```mermaid
 flowchart LR
-    USB["USB-C (Power + USB Audio/MIDI)"] --> PMIC["RK817-5 PMIC + Audio Codec"]
-    BAT["LiPo Battery (JST-PH)"] <--> PMIC
-    PMIC --> SOC["Rockchip RK3566 (Quad A55)"]
+    USB["USB-C (5V Power + USB Audio/MIDI)"] --> PMIC["RK817-5 PMIC + Stereo Audio Codec"]
+    BAT["LiPo Battery (JST-PH 2P)"] <--> PMIC
+    PMIC --> SOC["Rockchip RK3566 (Quad Cortex-A55)"]
     SOC <--> DDR["CXDB4CBAM-MK-A 2GB LPDDR4X (Consigned)"]
-    SOC <--> SD["microSD (Linux + DSP Engine)"]
-    SOC <--> OLED["OLED Display (SPI/I2C Header)"]
-    SOC <--> UI["Encoders & Step Keys (GPIO / Expander)"]
-    SOC <--> MIDI["MIDI IN (TLP2361) + MIDI OUT (TRS-A 3.5mm)"]
-    PMIC --> AUDIO["Stereo Headphone / Line Out (3.5mm)"]
+    SOC <--> SD["microSD (Linux + DSP Engines + Packs)"]
+    SOC <--> TFT["2.0in IPS TFT 240x320 ST7789 (SPI 60fps)"]
+    SOC <--> ENC["8x EC11 Rotary Encoders (2x4 Syntakt Grid)"]
+    SOC <--> KEYS["24x Tactile Keys (4x6 N-Key Rollover Matrix)"]
+    SOC <--> MIDI["MIDI IN (TLP2361) + MIDI OUT (3.5mm TRS-A)"]
+    PMIC --> AUDIO["Stereo Audio Out (3.5mm TRS)"]
 ```
 
-### Core Specs
-- **SoC:** Rockchip RK3566 (4× Cortex-A55 @ 1.8 GHz, FCCSP-565) — runs real-time Rust/Linux synth engines (`ReplicantWave`, `ReplicantPeak`, `Replicant303` DSP engines)
-- **RAM:** 2 GB LPDDR4X (`CXDB4CBAM-MK-A`, LCSC `C20598565` — using consigned JLCPCB inventory)
-- **PMIC & Audio:** RK817-5 (power management, LiPo charger, RTC, and integrated stereo DAC + headphone/line driver)
-- **Storage:** microSD slot (Buildroot Linux + real-time audio kernel)
-- **Connectivity:** USB-C (5 V power + USB-MIDI / USB-Audio), MIDI IN (TLP2361 optocoupler) & MIDI OUT (3.5 mm TRS-A), 3.5 mm Stereo Audio Out
-- **Interface:** SPI/I2C OLED header (128×64 or 256×64 SSD1322), rotary encoders + tactile buttons (THT/header for DIY soldering to eliminate JLCPCB hand-soldering fees)
-- **PCB Target:** **6-layer 1.6 mm**, `≤ 100 × 100 mm`, **ENIG + Epoxy Filled & Capped vias** (JLCPCB 6L Special Offer), **Top-Side Only PCBA**
+### Key Hardware Specifications
+- **Compute Core:** Rockchip **RK3566** (4× ARM Cortex-A55 @ 1.8 GHz, FCCSP-565) + **2 GB LPDDR4X** (`CXDB4CBAM-MK-A`, LCSC `C20598565`, 200-ball TFBGA — uses consigned JLCPCB inventory)
+- **Power & Audio Codec:** **RK817-5** (QFN-68) — all SoC/DDR rails, 3.5 A LiPo battery charger, RTC, and integrated stereo DAC + capless headphone/line driver wired directly to **Stereo Audio Out** (`J2`, 3.5 mm TRS)
+- **MIDI I/O:** Galvanically isolated **MIDI IN** (`TLP2361` optocoupler) and buffered **MIDI OUT** (`SN74LVC1G17DBV`) over 3.5 mm **TRS Type A** jacks (`J7`, `J8`) on RK3566 `UART8_M0` (exact 31,250 baud)
+- **Display (Validated Low-Cost Option):** **2.0" IPS TFT 240×320 (`ST7789`, 8-pin SPI)** — **$2.50–$4.80 USD** on AliExpress ($1.50–$4.00 LCSC), full Cyberpunk color palette, native Linux `tinydrm` (`st7789v`) driver at 60 fps. The same 8-pin SPI header (`J9`) also supports 1.3" (`SH1106`, ~$2–$3) or 2.42" (`SSD1309`, ~$6.50–$9.50) monochrome 128×64 OLEDs.
+- **Syntakt-Style Control Surface:**
+  - **8× EC11 Rotary Encoders** with push-switch (`ENC1..ENC8`, 2×4 grid, DNP for DIY soldering to eliminate JLCPCB hand-soldering fees)
+  - **24× SMD Tactile Keys** (`K1..K24`: 16 step sequencer trigs + 8 transport/function keys) in a **4×6 diode-isolated N-key rollover matrix** using JLCPCB Basic parts (`TS-1187A-B-A-B` `C318884` + `1N4148WS` `C2128`)
+- **PCB Verification (`KiCad 10.0.9`):**
+  - **6 layers (`JLC06161H-3313`, 1.6 mm), `99.5 × 97.0 mm`**, ENIG + Epoxy Filled & Capped vias (POFV)
+  - **0 ERC errors · 0 DRC errors · 0 unconnected nets (499/499 routed, 68/68 LPDDR4X routed) · 0 schematic parity errors**
+  - **100% Top-Side (`F.Cu`) SMD placement** — **34 unique BOM lines, 213 placed parts**, 0 bottom-side placements, 0 THT hand-soldering fees
 
 ---
 
-## Repository Structure
+## Cost Optimization vs. Original 8-Layer Prototype (5 Units, JLCPCB)
 
-| Path | Description |
-|---|---|
-| `docs/REPLICANTSYNTH_ARCHITECTURE.md` | Cost-reduction breakdown, 6-layer stackup plan, and pinout budget |
-| `hardware/rr_card/` | Inherited KiCad schematic & PCB baseline (to be refactored to 6L single-sided `replicant_synth`) |
-| `hardware/memory/` | RK3566 ↔ LPDDR4X ballmap and net tables (reused verbatim) |
-| `hardware/rk3566/` | RK3566 FCCSP-565 ball coordinates |
-| `tools/` | Python/C++ KiCad schematic, PCB, DDR router, and JLCPCB export scripts |
-| `arm/` | Buildroot Linux image, RK3566 device tree (`dts`), and native launcher/DSP host |
+| Cost Driver | Original 8L Dual-Side Quote | ReplicantSynth 6L Top-Side Target |
+|---|---:|---:|
+| **PCB Fabrication (5 pcs)** | $90.00 (8L, 1.2 mm) | **$2.00 – $5.00** (6L, 1.6 mm, `≤100×100 mm` promo) |
+| **ENIG + Epoxy Filled & Capped Vias** | $17.20 | **$0.00** (included in 6L promo) |
+| **Impedance Control (±10%)** | $33.08 | **$0.00** (no HDMI; standard 6L stackup) |
+| **PCBA Setup + Stencil + Fixture** | $84.58 (Both Sides + Fixture) | **~$33.00** (Top-Side Only, 1 stencil, no fixture) |
+| **Feeders & Extended Parts** | $71.30 (48 unique parts) | **~$48.00** (34 unique parts, Audio shares MIDI jack) |
+| **Components (with consigned `U2` RAM)** | $141.30 | **~$100 – $115** (Pocket shifters, HDMI & ESD removed) |
+| **X-Ray (BGA) + SMT + Hand-Soldering** | $34.10 (incl. $4.17 THT) | **~$28.00** ($0.00 hand-soldering) |
+| **Estimated Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **~$210 – $229** (**~$42 – $46 / synth**) |
+
+Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
+- [`ReplicantSynth_v1.0_6L_gerbers.zip`](hardware/jlcpcb/ReplicantSynth_v1.0_6L_gerbers.zip)
+- [`bom_jlcpcb.csv`](hardware/jlcpcb/bom_jlcpcb.csv)
+- [`cpl_jlcpcb.csv`](hardware/jlcpcb/cpl_jlcpcb.csv)
+- [`drc_report.json`](hardware/jlcpcb/drc_report.json)
 
 ---
 
-## Roadmap
+## 3D-Printable Enclosure (`hardware/shell/`)
 
-1. **Phase 1 — 6-Layer Single-Sided Schematic:** Strip Pocket level shifters (`U3–U7`), edge connector (`J5`), and Wi-Fi pad; add OLED header, encoder/button interface, and 3.5 mm Stereo Audio Out from RK817-5.
-2. **Phase 2 — 6-Layer ≤100×100 mm PCB & DDR Routing:** Update `set_stackup.py` to `JLC06161H-3313` (1.6 mm), move all SMD components to `F.Cu` (top side only), route LPDDR4X + RK3566 cleanly, verify DRC = 0.
-3. **Phase 3 — JLCPCB Quote Verification:** Re-quote 5 units on JLCPCB and confirm total ≤ $225 (excl. shipping).
-4. **Phase 4 — Synth Firmware & Enclosure:** Buildroot real-time audio image + OLED UI + 3D-printable Cyberpunk desktop/pocket enclosure.
+Parametric two-piece desktop/pocket enclosure aligned 1:1 with the `99.5 × 97.0 mm` PCB, featuring a recessed bezel for the **2.0" IPS TFT (`ST7789`)**, 8 encoder cutouts, 24 keycap openings, rear I/O ports (USB-C, microSD, MIDI IN/OUT, Stereo Audio Out, Power), passive RK3566 cooling vents, M2.5 corner screw bosses, and an internal LiPo battery bay.
+
+- [`replicant_synth_front.stl`](hardware/shell/replicant_synth_front.stl) — Top control panel
+- [`replicant_synth_back.stl`](hardware/shell/replicant_synth_back.stl) — Bottom tray & LiPo battery bay
+- [`replicant_synth_pair.stl`](hardware/shell/replicant_synth_pair.stl) — Side-by-side print plate
+- [`replicant_synth_shell.scad`](hardware/shell/replicant_synth_shell.scad) — Parametric OpenSCAD source
+
+**Recommended Print Settings:** PLA/PETG/ASA, 0.20 mm layer height, 3 perimeters, 20% gyroid infill, print front shell face-down for a clean matte texture.
+
+---
+
+## Modular Software Architecture (`synth-engine/` & `arm/`)
+
+Inspired by the **M-VAVE FM1** and **Elektron Syntakt "Machines"**, `synth-engine/` implements a real-time, lock-free, zero-allocation **Rust DSP host** where every track dynamically loads hot-swappable synthesis engines implementing `SynthMachine`:
+
+- **`Fm4OpMachine`** — 4-operator FM synthesizer with 4 algorithms, ratio, mod index, feedback, and envelope (M-VAVE FM1 style)
+- **`Acid303Machine`** — Saw/Square oscillator + resonant ZDF lowpass filter + overdrive (Replicant303 style)
+- **`DrumSynthMachine`** — Syntakt-style analog/FM kick, snare, and percussion synthesizer with pitch sweep and noise/click layers
+- **`ReplicantSynthHost`** — Multi-track 16-step sequencer with per-step **parameter locks (p-locks)** and master soft-clipper
+
+```bash
+cd synth-engine
+cargo test
+```
+
+Linux Device Tree for RK3566 + 2.0" `ST7789` SPI display + `RK817-5` audio codec + `UART8` MIDI is in [`arm/dts/rk3566-replicant-synth.dts`](arm/dts/rk3566-replicant-synth.dts).
+
+---
+
+## Reproducing Hardware & Visual Assets
+
+```bash
+# 1. Regenerate KiCad schematic & run ERC
+python3 tools/gen_schematic.py
+kicad-cli sch erc --severity-error --exit-code-violations hardware/synth/replicant_synth.kicad_sch
+
+# 2. Export verified 6-layer JLCPCB Gerbers, BOM & CPL
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_jlcpcb.py
+
+# 3. Regenerate 3D-printable STLs & Cyberpunk Blender renders
+blender --background --python tools/blender_synth_shell.py
+```
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

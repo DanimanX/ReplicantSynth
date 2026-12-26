@@ -1,11 +1,11 @@
 (kicad_sch
 	(version 20250114)
-	(generator "rr_gen_sch")
+	(generator "rsynth_gen_sch")
 	(generator_version "1.0")
-	(uuid "337cf3ce-89e0-5328-9954-4654a547f687")
+	(uuid "a5f2e76e-1639-53b6-952b-188bc5ba3659")
 	(paper "A3")
 	(title_block
-		(title "Replicant Recompiled Card")
+		(title "ReplicantSynth v1.0")
 		(company "DanimanX")
 	)
 	(lib_symbols)
@@ -43,8 +43,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "2")
 				)
 			)
@@ -65,7 +65,7 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "fa39420c-cdbe-571f-84f1-278d9fe072a3")
-		(property "Sheetname" "LPDDR4X 2 GB"
+		(property "Sheetname" "LPDDR4X 2 GB (Consigned)"
 			(at 110 39 0)
 			(effects
 				(font
@@ -84,8 +84,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "3")
 				)
 			)
@@ -106,7 +106,7 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "040d2dab-b4de-59c4-ab35-7a3689295133")
-		(property "Sheetname" "Power: RK817-5, USB-C, battery"
+		(property "Sheetname" "Power & Audio: RK817-5, USB-C, LiPo, Stereo Out"
 			(at 190 39 0)
 			(effects
 				(font
@@ -125,8 +125,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "4")
 				)
 			)
@@ -146,8 +146,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "3d9779ee-416b-5752-a62b-775ca26626c6")
-		(property "Sheetname" "Analogue Pocket cartridge interface"
+		(uuid "fcd47f5b-f992-50cc-8571-9875c98257f3")
+		(property "Sheetname" "microSD"
 			(at 30 79 0)
 			(effects
 				(font
@@ -156,7 +156,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "pocket.kicad_sch"
+		(property "Sheetfile" "storage.kicad_sch"
 			(at 30 101 0)
 			(effects
 				(font
@@ -166,8 +166,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "5")
 				)
 			)
@@ -187,8 +187,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "fcd47f5b-f992-50cc-8571-9875c98257f3")
-		(property "Sheetname" "microSD"
+		(uuid "aa27be80-8330-5c9b-a2a1-feb989e7a45f")
+		(property "Sheetname" "MIDI IN/OUT (3.5mm TRS Type A)"
 			(at 110 79 0)
 			(effects
 				(font
@@ -197,7 +197,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "storage.kicad_sch"
+		(property "Sheetfile" "midi.kicad_sch"
 			(at 110 101 0)
 			(effects
 				(font
@@ -207,8 +207,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "6")
 				)
 			)
@@ -228,8 +228,8 @@
 		(fill
 			(color 0 0 0 0.0000)
 		)
-		(uuid "aa27be80-8330-5c9b-a2a1-feb989e7a45f")
-		(property "Sheetname" "MIDI IN/OUT (3.5mm TRS Type A)"
+		(uuid "b8ccf541-004c-58ad-b7ef-1de8fe7e836c")
+		(property "Sheetname" "Syntakt-Style UI: 2.0in IPS TFT, 8 Encoders, 24-Key Matrix"
 			(at 190 79 0)
 			(effects
 				(font
@@ -238,7 +238,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "midi.kicad_sch"
+		(property "Sheetfile" "ui.kicad_sch"
 			(at 190 101 0)
 			(effects
 				(font
@@ -248,8 +248,8 @@
 			)
 		)
 		(instances
-			(project "rr_card"
-				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+			(project "replicant_synth"
+				(path "/a5f2e76e-1639-53b6-952b-188bc5ba3659"
 					(page "7")
 				)
 			)

@@ -18,3 +18,5 @@ arm/.dl/
 arm/launcher/rr-launcher
 arm/launcher/test_rrproto
 arm/launcher/test_launcher
+
+synth-engine/target/
