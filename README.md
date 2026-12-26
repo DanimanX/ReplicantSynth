@@ -11,13 +11,24 @@ Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Re
 
 ## Visual Gallery
 
-| Hero 3/4 View (2.0" IPS TFT + 8 Knobs + 24 Keys) | Exploded Enclosure & 6-Layer PCB Assembly |
-| :---: | :---: |
-| ![ReplicantSynth Hero](docs/media/synth_hero.png) | ![ReplicantSynth Exploded](docs/media/synth_exploded.png) |
+[![ReplicantSynth assembled](docs/media/synth_hero.png)](assets/ReplicantSynth.glb)
 
-| Top-Down Control Surface | 6-Layer ENIG PCB — Top Side (100% SMD) | 6-Layer ENIG PCB — Bottom Side (0 SMD) |
-| :---: | :---: | :---: |
-| ![ReplicantSynth Top](docs/media/synth_top.png) | ![PCB Top](docs/media/pcb_top_v1.png) | ![PCB Bottom](docs/media/pcb_bottom_v1.png) |
+[Download the 3D assembly (.glb)](assets/ReplicantSynth.glb) · [Fabrication review](docs/VALIDATION.md)
+
+| 360° view | Exploded assembly |
+| --- | --- |
+| ![Turntable](docs/media/synth_spin.gif) | ![Exploded assembly](docs/media/synth_exploded.png) |
+| **Control surface** | **Rear connectors and card slot** |
+| ![Controls](docs/media/synth_top.png) | ![Rear](docs/media/synth_rear.png) |
+| **Display and encoder fit** | **Assembled board** |
+| ![Display and shafts](docs/media/synth_open.png) | ![Populated PCB](docs/media/pcb_assembled.png) |
+| **PCB front** | **PCB back** |
+| ![PCB front](docs/media/pcb_top_v1.png) | ![PCB back](docs/media/pcb_bottom_v1.png) |
+
+The visual assembly includes 213 machine placements and 10 hand-fitted parts. Blender
+uses 186 KiCad component models and 37 simplified bodies for the eight EC11s, 25 switches,
+three TRS sockets and USB-C. The display, keycaps, knob markings, interface and battery
+are illustrative. Wiring and flex routing are omitted.
 
 ---
 
@@ -47,7 +58,7 @@ flowchart LR
   - **24× SMD Tactile Keys** (`K1..K24`: 16 step sequencer trigs + 8 transport/function keys) in a **4×6 diode-isolated N-key rollover matrix** using JLCPCB Basic parts (`TS-1187A-B-A-B` `C318884` + `1N4148WS` `C2128`)
 - **PCB Verification (`KiCad 10.0.9`):**
   - **6 layers (`JLC06161H-3313`, 1.6 mm), `88.0 × 88.0 mm`** (`98 × 88 mm` with PCBA edge rails), ENIG + Epoxy Filled & Capped vias (POFV)
-  - **0 ERC errors · 0 DRC errors · 0 unconnected nets (499/499 routed, 68/68 LPDDR4X routed) · 0 schematic parity errors**
+  - **KiCad 10.0.9 with project rules · 0 ERC/DRC errors or warnings · 0 unconnected items · 0 parity errors**
   - **100% Top-Side (`F.Cu`) SMD placement** — **34 unique BOM lines, 213 placed parts**, 0 bottom-side placements, 0 THT hand-soldering fees
 
 ---
@@ -63,7 +74,9 @@ flowchart LR
 | **X-Ray + SMT + Hand-Soldering + Pack** | $34.69 (incl. $4.17 THT) | **$29.42** ($0.00 hand-soldering) | **-$5.27** |
 | **Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **$294.54** (**$58.91 / synth**) | **-$178.66 (-37.8%)** |
 
-Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
+**Fabrication hold.** All six clock and strobe pairs meet the geometric matching goal. Both command/address groups and all four byte groups exceed the routing targets. See [validation results](docs/VALIDATION.md) before ordering.
+
+Files for JLCPCB manufacturing review are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
 - [`ReplicantSynth_v1.0_6L_gerbers.zip`](hardware/jlcpcb/ReplicantSynth_v1.0_6L_gerbers.zip)
 - [`bom_jlcpcb.csv`](hardware/jlcpcb/bom_jlcpcb.csv)
 - [`cpl_jlcpcb.csv`](hardware/jlcpcb/cpl_jlcpcb.csv)
@@ -73,12 +86,21 @@ Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/
 
 ## 3D-Printable Enclosure (`hardware/shell/`)
 
-Parametric two-piece desktop/pocket enclosure aligned 1:1 with the `88.0 × 88.0 mm` PCB, featuring a recessed bezel for the **2.0" IPS TFT (`ST7789`)**, 8 encoder cutouts, 24 keycap openings, rear I/O ports (USB-C, MIDI IN/OUT, Stereo Audio Out, Power), left-edge microSD slot, passive RK3566 cooling vents, M2.5 corner screw bosses, and an internal LiPo battery bay.
+The 94.8 × 94.8 × 24.3 mm enclosure fits the 88 × 88 mm board. The power button
+is on top. The left side has a microSD slot. The rear has USB-C and three TRS ports.
+
+**Check the panel before printing.** The portrait ST7789 model assumes a 34 × 44 × 2 mm
+glass assembly with a 30.6 × 40.8 mm active area. Its underside sits 8.1 mm above
+the PCB. The EC11 shaft centers come from the rotated footprint circles. The modeled
+clearance is 0.65 mm from panel to shaft opening, 1.20 mm from active area to knob
+and 1.60 mm above the encoder body. The knob skirt clears the panel top by 2.30 mm.
+The recess leaves a 0.45 mm web beside the shaft opening. Confirm the panel outline, flex bend, retention,
+actual shaft collar, battery and print tolerances with the purchased parts.
 
 - [`replicant_synth_front.stl`](hardware/shell/replicant_synth_front.stl) — Top control panel
 - [`replicant_synth_back.stl`](hardware/shell/replicant_synth_back.stl) — Bottom tray & LiPo battery bay
 - [`replicant_synth_pair.stl`](hardware/shell/replicant_synth_pair.stl) — Side-by-side print plate
-- [`replicant_synth_shell.scad`](hardware/shell/replicant_synth_shell.scad) — Parametric OpenSCAD source
+- [`replicant_synth_shell.scad`](hardware/shell/replicant_synth_shell.scad) — OpenSCAD geometry generated from the same operations as the STLs
 
 **Recommended Print Settings:** PLA/PETG/ASA, 0.20 mm layer height, 3 perimeters, 20% gyroid infill, print front shell face-down for a clean matte texture.
 
@@ -107,13 +129,19 @@ Linux Device Tree for RK3566 + 2.0" `ST7789` SPI display + `RK817-5` audio codec
 ```bash
 # 1. Regenerate KiCad schematic & run ERC
 python3 tools/gen_schematic.py
-kicad-cli sch erc --severity-error --exit-code-violations hardware/synth/replicant_synth.kicad_sch
+kicad-cli sch erc --severity-all --exit-code-violations hardware/synth/replicant_synth.kicad_sch
 
-# 2. Export verified 6-layer JLCPCB Gerbers, BOM & CPL
+# 2. Review DDR length mismatches before releasing the manufacturing package
+python3 tools/check_ddr_lengths.py
+
+# Export 6-layer JLCPCB Gerbers, BOM & CPL for review
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_jlcpcb.py
 
 # 3. Regenerate 3D-printable STLs & Cyberpunk Blender renders
+python3 tools/synth_fit.py
 blender --background --python tools/blender_synth_shell.py
+EXPORT_GLB=1 blender --background --python tools/blender_synth_shell.py
+SPIN=1 blender --background --python tools/blender_synth_shell.py  # requires ffmpeg
 ```
 
 ---

@@ -1,32 +1,188 @@
-// ReplicantSynth v1.0 — Parametric 3D-Printable Enclosure (OpenSCAD)
-// 99.5 x 92.0 mm 6-layer PCB + 2.0" IPS TFT (ST7789) + 8x EC11 + 24x Keys + LiPo bay
-PCB_W = 88.0; PCB_H = 88.0; PCB_T = 1.6;
-WALL = 3.0; CLR = 0.4; OX = 3.4; OY = 3.4;
-OUT_W = 94.8; OUT_H = 94.8;
-FRONT_Z = 10.5; BACK_Z = 12.5;
-
+// ReplicantSynth 88 mm board. Dimensions in mm. Regenerate with blender_synth_shell.py.
 module front_shell() {
-  difference() {
-    cube([OUT_W, OUT_H, FRONT_Z]);
-    translate([WALL, WALL, -0.5]) cube([OUT_W - 2*WALL, OUT_H - 2*WALL, FRONT_Z - 2.2 + 0.5]);
-    // 2.0" IPS TFT 240x320 ST7789 window (40.8 x 30.6 mm)
-    translate([OX + 5.0, OUT_H - (OY + 29.5) - 15.3, FRONT_Z - 2.2 - 0.5]) cube([40.8, 30.6, 4.0]);
-    // 8x EC11 rotary encoders (2x4 Syntakt grid)
-    for (r = [0:1], c = [0:3])
-      translate([OX + 52.5 + c*13.0, OUT_H - (OY + 26.5 + r*17.0), FRONT_Z - 2.2 - 0.5]) cylinder(d=7.6, h=4.0, $fn=32);
-    // 24x Syntakt step/function keys (3x8)
-    for (r = [0:2], c = [0:7])
-      translate([OX + 9.0 + c*11.6 - 3.6, OUT_H - (OY + 62.5 + r*11.0) - 3.6, FRONT_Z - 2.2 - 0.5]) cube([7.2, 7.2, 4.0]);
-  }
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+translate([0,0,0]) cube([94.8,94.8,11.8]);
+translate([3,3,-0.5]) cube([88.8,88.8,10.1]);
 }
-
+translate([3.65,41,9]) cube([30.6,40.8,4]);
+}
+translate([1.75,39.2,7.9]) cube([34.4,44.4,2.4]);
+}
+translate([40.4,59.4,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([54.7,59.4,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([69,59.4,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([83.3,59.4,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([40.4,41.8,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([54.7,41.8,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([69,41.8,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([83.3,41.8,9]) cylinder(r=3.8,h=4,$fn=64);
+}
+translate([6.4,12.2,9]) cube([7,7,4]);
+}
+translate([17,12.2,9]) cube([7,7,4]);
+}
+translate([27.6,12.2,9]) cube([7,7,4]);
+}
+translate([38.2,12.2,9]) cube([7,7,4]);
+}
+translate([48.8,12.2,9]) cube([7,7,4]);
+}
+translate([59.4,12.2,9]) cube([7,7,4]);
+}
+translate([70,12.2,9]) cube([7,7,4]);
+}
+translate([80.6,12.2,9]) cube([7,7,4]);
+}
+translate([6.4,4,9]) cube([7,7,4]);
+}
+translate([17,4,9]) cube([7,7,4]);
+}
+translate([27.6,4,9]) cube([7,7,4]);
+}
+translate([38.2,4,9]) cube([7,7,4]);
+}
+translate([48.8,4,9]) cube([7,7,4]);
+}
+translate([59.4,4,9]) cube([7,7,4]);
+}
+translate([70,4,9]) cube([7,7,4]);
+}
+translate([80.6,4,9]) cube([7,7,4]);
+}
+translate([6.4,20.4,9]) cube([7,7,4]);
+}
+translate([17,20.4,9]) cube([7,7,4]);
+}
+translate([27.6,20.4,9]) cube([7,7,4]);
+}
+translate([38.2,20.4,9]) cube([7,7,4]);
+}
+translate([48.8,20.4,9]) cube([7,7,4]);
+}
+translate([59.4,20.4,9]) cube([7,7,4]);
+}
+translate([70,20.4,9]) cube([7,7,4]);
+}
+translate([80.6,20.4,9]) cube([7,7,4]);
+}
+translate([83.4,85.9,9]) cylinder(r=2.8,h=4,$fn=32);
+}
+translate([28.15,91.3,-0.5]) cube([11.5,4.2,5.7]);
+}
+translate([43.7,91.3,-0.5]) cube([7.4,4.2,6.7]);
+}
+translate([55.7,91.3,-0.5]) cube([7.4,4.2,6.7]);
+}
+translate([67.7,91.3,-0.5]) cube([7.4,4.2,6.7]);
+}
+translate([-0.5,66.9,-0.5]) cube([4.2,16,4.5]);
+}
+}
 module back_shell() {
-  difference() {
-    cube([OUT_W, OUT_H, BACK_Z]);
-    translate([WALL, WALL, 2.2]) cube([OUT_W - 2*WALL, OUT_H - 2*WALL, BACK_Z]);
-    for (i = [0:5]) translate([OX + 14.0, OUT_H - (OY + 22.0 + i*4.0), -0.5]) cube([28.0, 1.4, 4.0]);
-  }
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+difference() {
+union() {
+difference() {
+union() {
+difference() {
+union() {
+difference() {
+union() {
+difference() {
+translate([0,0,0]) cube([94.8,94.8,12.5]);
+translate([3,3,2.2]) cube([88.8,88.8,11.3]);
 }
-
-front_shell();
-translate([OUT_W + 10, 0, 0]) back_shell();
+translate([5.5,5.5,2]) cylinder(r=2.8,h=8.9,$fn=32);
+}
+translate([5.5,5.5,-0.5]) cylinder(r=1.35,h=14,$fn=32);
+}
+translate([89.3,5.5,2]) cylinder(r=2.8,h=8.9,$fn=32);
+}
+translate([89.3,5.5,-0.5]) cylinder(r=1.35,h=14,$fn=32);
+}
+translate([5.5,89.3,2]) cylinder(r=2.8,h=8.9,$fn=32);
+}
+translate([5.5,89.3,-0.5]) cylinder(r=1.35,h=14,$fn=32);
+}
+translate([89.3,89.3,2]) cylinder(r=2.8,h=8.9,$fn=32);
+}
+translate([89.3,89.3,-0.5]) cylinder(r=1.35,h=14,$fn=32);
+}
+translate([17.4,69.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([17.4,65.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([17.4,61.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([17.4,57.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([17.4,53.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([17.4,49.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([28.15,91.3,10.1]) cube([11.5,4.2,3]);
+}
+translate([43.7,91.3,10.1]) cube([7.4,4.2,3]);
+}
+translate([55.7,91.3,10.1]) cube([7.4,4.2,3]);
+}
+translate([67.7,91.3,10.1]) cube([7.4,4.2,3]);
+}
+}
+front_shell(); translate([104.8,0,0]) back_shell();

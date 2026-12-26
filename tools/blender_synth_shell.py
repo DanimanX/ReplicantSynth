@@ -7,6 +7,8 @@ Usage:
 """
 import math
 import os
+import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -15,6 +17,12 @@ import bmesh
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from synth_fit import (PCB, DISPLAY, ACTIVE, PANEL, PANEL_BOTTOM, PANEL_HEIGHT,
+                       BODY_HEIGHT, BORE, KNOB, KNOB_LIFT, FRONT_Z, POCKET_GAP, positions, validate)
+
+PARTS = positions()
+validate(PARTS)
 SHELL_DIR = ROOT / "hardware" / "shell"
 MEDIA_DIR = ROOT / "docs" / "media"
 SHELL_DIR.mkdir(parents=True, exist_ok=True)
@@ -26,9 +34,8 @@ WALL = 3.0
 CLR = 0.4
 OX = WALL + CLR         # 3.4 mm
 OY = WALL + CLR         # 3.4 mm
-OUT_W = PCB_W + 2 * OX  # 106.3 mm
-OUT_H = PCB_H + 2 * OY  # 98.8 mm
-FRONT_Z = 10.5
+OUT_W = PCB_W + 2 * OX
+OUT_H = PCB_H + 2 * OY
 BACK_Z = 12.5
 TOP_WALL = 2.2
 BOT_WALL = 2.2
@@ -38,10 +45,14 @@ def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
+csg = {}
+
 def make_box(name, x, y, z, w, d, h):
+    csg[name] = f"translate([{x:g},{y:g},{z:g}]) cube([{w:g},{d:g},{h:g}]);\n"
     mesh = bpy.data.meshes.new(name)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
+    csg[obj.name] = csg[name]
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
@@ -54,9 +65,11 @@ def make_box(name, x, y, z, w, d, h):
 
 
 def make_cyl(name, cx, cy, z0, r, h, segs=32):
+    csg[name] = f"translate([{cx:g},{cy:g},{z0:g}]) cylinder(r={r:g},h={h:g},$fn={segs});\n"
     mesh = bpy.data.meshes.new(name)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
+    csg[obj.name] = csg[name]
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs,
                           radius1=r, radius2=r, depth=h)
@@ -70,6 +83,7 @@ def make_cyl(name, cx, cy, z0, r, h, segs=32):
 
 
 def bool_op(target, cutter, operation="DIFFERENCE"):
+    csg[target.name] = operation.lower()+"() {\n"+csg[target.name]+csg[cutter.name]+"}\n"
     mod = target.modifiers.new(name="Bool", type="BOOLEAN")
     mod.operation = operation
     mod.solver = "EXACT"
@@ -96,42 +110,29 @@ def build_front_shell():
     # Hollow interior leaving TOP_WALL roof
     bool_op(front, make_box("cut_cav", WALL, WALL, -0.5, OUT_W - 2 * WALL, OUT_H - 2 * WALL, FRONT_Z - TOP_WALL + 0.5))
 
-    # 2.0" IPS TFT 240x320 ST7789 window (40.8 x 30.6 mm landscape over left compute core)
-    # Note: PCB Y=0 is rear edge -> in Blender Y=OUT_H is rear edge, Y=0 is front edge
-    def py(pcb_y):
-        return OUT_H - (OY + pcb_y)
-
-    disp_cx = OX + 20.5
-    disp_cy = py(27.5)
-    bool_op(front, make_box("cut_disp", disp_cx - 20.4, disp_cy - 15.3, FRONT_Z - TOP_WALL - 0.5, 40.8, 30.6, TOP_WALL + 1.5))
-    bool_op(front, make_box("cut_disp_recess", disp_cx - 23.0, disp_cy - 18.2, FRONT_Z - TOP_WALL - 0.8, 46.0, 36.4, 1.8))
-
-    # 8x EC11 Rotary Encoders (2x4 Syntakt grid, D=7.6 mm)
-    for i in range(8):
-        col, row = i % 4, i // 4
-        ex = OX + 34.5 + col * 14.3
-        ey = py(39.5 + row * 17.6)
-        bool_op(front, make_cyl(f"cut_enc_{i}", ex, ey, FRONT_Z - TOP_WALL - 1.0, 3.8, TOP_WALL + 2.0))
-
-    # 24x Syntakt Keys (3 rows x 8 cols, 7.0 x 7.0 mm cutouts)
-    for row in range(3):
-        for col in range(8):
-            kx = OX + 6.5 + col * 10.6
-            ky = py(67.5 + row * 8.2)
-            bool_op(front, make_box(f"cut_k_{row}_{col}", kx - 3.5, ky - 3.5, FRONT_Z - TOP_WALL - 1.0, 7.0, 7.0, TOP_WALL + 2.0))
-
+    # Leave a lip around the portrait glass and mill a pocket into the left wall.
+    x, y = center(DISPLAY)
+    bool_op(front, make_box("window", x-ACTIVE[0]/2, y-ACTIVE[1]/2, 9, *ACTIVE, 4))
+    bool_op(front, make_box("pocket", x-PANEL[0]/2-POCKET_GAP, y-PANEL[1]/2-POCKET_GAP, PANEL_BOTTOM-POCKET_GAP,
+                             PANEL[0]+2*POCKET_GAP, PANEL[1]+2*POCKET_GAP, PANEL_HEIGHT+2*POCKET_GAP))
+    for i in range(1, 9):
+        bool_op(front, make_cyl("shaft", *center(PARTS[f"ENC{i}"]), 9, BORE, 4, 64))
+    for i in range(1, 25):
+        x, y = center(PARTS[f"K{i}"])
+        bool_op(front, make_box("key", x-3.5, y-3.5, 9, 7, 7, 4))
+    bool_op(front, make_cyl("power", *center(PARTS["SW1"]), 9, 2.8, 4))
     # Rear I/O cutouts along Y = OUT_H wall
     rear_ports = [
         (OX + 30.5, 11.5, 5.2),  # USB-C
         (OX + 44.0, 7.4, 6.2),   # MIDI IN
         (OX + 56.0, 7.4, 6.2),   # MIDI OUT
         (OX + 68.0, 7.4, 6.2),   # AUDIO OUT
-        (OX + 80.0, 6.0, 4.2),   # POWER
+
     ]
     for idx, (px, pw, ph) in enumerate(rear_ports):
         bool_op(front, make_box(f"cut_io_{idx}", px - pw / 2, OUT_H - WALL - 0.5, -0.5, pw, WALL + 1.2, ph + 0.5))
-    # Left-edge microSD cutout (at Y = py(16.5))
-    bool_op(front, make_box("cut_sd_left", -0.5, py(16.5) - 8.0, -0.5, WALL + 1.2, 16.0, 4.5))
+    # Left-edge microSD cutout (at Y = center(PARTS["J6"])[1])
+    bool_op(front, make_box("cut_sd_left", -0.5, center(PARTS["J6"])[1] - 8.0, -0.5, WALL + 1.2, 16.0, 4.5))
 
     return front
 
@@ -153,46 +154,22 @@ def build_back_shell():
 
     # Rear I/O relief notches
     for idx, (px, pw) in enumerate([(OX + 30.5, 11.5), (OX + 44.0, 7.4),
-                                    (OX + 56.0, 7.4), (OX + 68.0, 7.4), (OX + 80.0, 6.0)]):
+                                    (OX + 56.0, 7.4), (OX + 68.0, 7.4)]):
         bool_op(back, make_box(f"bio_{idx}", px - pw / 2, OUT_H - WALL - 0.5, BACK_Z - 2.4, pw, WALL + 1.2, 3.0))
 
     return back
 
 
-def write_scad(path: Path):
-    path.write_text(f"""// ReplicantSynth v1.0 — Parametric 3D-Printable Enclosure (OpenSCAD)
-// 99.5 x 92.0 mm 6-layer PCB + 2.0" IPS TFT (ST7789) + 8x EC11 + 24x Keys + LiPo bay
-PCB_W = {PCB_W}; PCB_H = {PCB_H}; PCB_T = {PCB_T};
-WALL = {WALL}; CLR = {CLR}; OX = {OX}; OY = {OY};
-OUT_W = {OUT_W}; OUT_H = {OUT_H};
-FRONT_Z = {FRONT_Z}; BACK_Z = {BACK_Z};
+def center(pos):
+    return OX + pos[0], OUT_H - OY - pos[1]
 
-module front_shell() {{
-  difference() {{
-    cube([OUT_W, OUT_H, FRONT_Z]);
-    translate([WALL, WALL, -0.5]) cube([OUT_W - 2*WALL, OUT_H - 2*WALL, FRONT_Z - {TOP_WALL} + 0.5]);
-    // 2.0" IPS TFT 240x320 ST7789 window (40.8 x 30.6 mm)
-    translate([OX + 5.0, OUT_H - (OY + 29.5) - 15.3, FRONT_Z - {TOP_WALL} - 0.5]) cube([40.8, 30.6, 4.0]);
-    // 8x EC11 rotary encoders (2x4 Syntakt grid)
-    for (r = [0:1], c = [0:3])
-      translate([OX + 52.5 + c*13.0, OUT_H - (OY + 26.5 + r*17.0), FRONT_Z - {TOP_WALL} - 0.5]) cylinder(d=7.6, h=4.0, $fn=32);
-    // 24x Syntakt step/function keys (3x8)
-    for (r = [0:2], c = [0:7])
-      translate([OX + 9.0 + c*11.6 - 3.6, OUT_H - (OY + 62.5 + r*11.0) - 3.6, FRONT_Z - {TOP_WALL} - 0.5]) cube([7.2, 7.2, 4.0]);
-  }}
-}}
 
-module back_shell() {{
-  difference() {{
-    cube([OUT_W, OUT_H, BACK_Z]);
-    translate([WALL, WALL, {BOT_WALL}]) cube([OUT_W - 2*WALL, OUT_H - 2*WALL, BACK_Z]);
-    for (i = [0:5]) translate([OX + 14.0, OUT_H - (OY + 22.0 + i*4.0), -0.5]) cube([28.0, 1.4, 4.0]);
-  }}
-}}
-
-front_shell();
-translate([OUT_W + 10, 0, 0]) back_shell();
-""")
+def write_scad(path):
+    # Emit the same ordered CSG operations used by Blender.
+    path.write_text("// ReplicantSynth 88 mm board. Dimensions in mm. Regenerate with blender_synth_shell.py.\n"
+                    + "module front_shell() {\n" + csg["ReplicantSynth_Front"] + "}\n"
+                    + "module back_shell() {\n" + csg["ReplicantSynth_Back"] + "}\n"
+                    + f"front_shell(); translate([{OUT_W + 10},0,0]) back_shell();\n")
 
 
 def make_mat(name, color, metallic=0.1, roughness=0.35, emission=None, emit_strength=0.0):
@@ -260,12 +237,9 @@ def make_screen_texture(path: Path):
 
 
 def setup_render_scene(front, back, exploded=False):
-    def py(pcb_y):
-        return OUT_H - (OY + pcb_y)
 
     # Materials (DanimanX Replicant Cyberpunk palette)
     mat_shell = make_mat("ShellDark", (0.04, 0.03, 0.07), metallic=0.25, roughness=0.42)
-    mat_pcb = make_mat("PCBMatteBlack", (0.02, 0.025, 0.04), metallic=0.15, roughness=0.35)
     mat_gold = make_mat("ENIGGold", (0.88, 0.72, 0.25), metallic=0.95, roughness=0.20)
     mat_ic = make_mat("ICBlack", (0.05, 0.05, 0.06), metallic=0.1, roughness=0.45)
     mat_knob = make_mat("KnobGunmetal", (0.09, 0.09, 0.12), metallic=0.75, roughness=0.28)
@@ -276,7 +250,7 @@ def setup_render_scene(front, back, exploded=False):
     mat_bat = make_mat("LiPoSilver", (0.65, 0.68, 0.72), metallic=0.85, roughness=0.25)
 
     # Screen emission material with generated UI texture
-    tex_path = MEDIA_DIR / "_tft_ui_tex.png"
+    tex_path = Path(work) / "tft.png"
     img = make_screen_texture(tex_path)
     mat_tft = bpy.data.materials.new("IPS_TFT_Screen")
     mat_tft.use_nodes = True
@@ -289,83 +263,26 @@ def setup_render_scene(front, back, exploded=False):
     bsdf.inputs["Emission Strength"].default_value = 2.2
     bsdf.inputs["Roughness"].default_value = 0.08
 
-    dz_front = 30.0 if exploded else BACK_Z
-    dz_pcb = 16.0 if exploded else (BACK_Z - PCB_T)
-    dz_bat = 3.5 if exploded else 3.0
+    dz_front = 73.0 if exploded else BACK_Z
+    dz_pcb = 27.0 if exploded else (BACK_Z - PCB_T)
 
-    back.data.materials.append(mat_shell)
-    front.data.materials.append(mat_shell)
+
+    for panel in (front, back):
+        panel.data.materials.clear()
+        panel.data.materials.append(mat_shell)
+        for poly in panel.data.polygons:
+            poly.material_index = 0
     front.location = (0, 0, dz_front)
 
-    # PCB assembly inside
-    pcb = make_box("PCB_6L", OX, OY, dz_pcb, PCB_W, PCB_H, PCB_T)
-    pcb.data.materials.append(mat_pcb)
-
-    # Major ICs on PCB (RK3566, LPDDR4X, RK817-5)
-    u1 = make_box("RK3566", OX + 28.75 - 7.75, py(36.0) - 7.2, dz_pcb + PCB_T, 15.5, 14.4, 1.3)
-    u1.data.materials.append(mat_ic)
-    u2 = make_box("LPDDR4X", OX + 37.0 - 7.25, py(21.0) - 5.0, dz_pcb + PCB_T, 14.5, 10.0, 1.1)
-    u2.data.materials.append(mat_ic)
-    u8 = make_box("RK817", OX + 11.0 - 3.5, py(36.0) - 3.5, dz_pcb + PCB_T, 7.0, 7.0, 0.9)
-    u8.data.materials.append(mat_ic)
-
-    # Rear metallic connectors (USB-C, microSD, 3x 3.5mm TRS)
-    for cname, px, pw, pd, ph in [
-        ("USBC", 11.0, 9.0, 7.4, 3.3), ("SD", 26.5, 13.8, 14.5, 1.8),
-        ("MIDI_IN", 50.0, 6.0, 14.0, 5.0), ("MIDI_OUT", 63.0, 6.0, 14.0, 5.0), ("AUDIO_OUT", 76.0, 6.0, 14.0, 5.0)
-    ]:
-        co = make_box(cname, OX + px - pw / 2, OUT_H - OY - pd, dz_pcb + PCB_T, pw, pd, ph)
-        co.data.materials.append(mat_gold if "MIDI" not in cname and "AUDIO" not in cname else mat_ic)
-
-    # LiPo Battery pack inside bottom shell
-    bat = make_box("LiPo_Battery", OX + 16.0, OY + 12.0, dz_bat, 65.0, 48.0, 6.5)
-    bat.data.materials.append(mat_bat)
-
-    # 2.0" IPS TFT Display panel (UV mapped)
-    disp_z = (dz_front + FRONT_Z - TOP_WALL - 0.1) if not exploded else (dz_front - 6.0)
-    disp_cx, disp_cy = OX + 20.5, py(27.5)
-    tft_glass = make_box("IPS_TFT_2in", disp_cx - 20.4, disp_cy - 15.3, disp_z, 40.8, 30.6, 1.4)
-    # Assign clean top-face UVs
-    uv_layer = tft_glass.data.uv_layers.new(name="UVMap")
-    for poly in tft_glass.data.polygons:
-        for li in poly.loop_indices:
-            v = tft_glass.data.vertices[tft_glass.data.loops[li].vertex_index].co
-            uv_layer.data[li].uv = ((v.x - (disp_cx - 20.4)) / 40.8, (v.y - (disp_cy - 15.3)) / 30.6)
-    tft_glass.data.materials.append(mat_tft)
-
-    # 8x Syntakt-style rotary encoder knobs with glowing neon indicator rings
-    knob_z = (dz_front + FRONT_Z + 0.5) if not exploded else (dz_front + FRONT_Z + 8.0)
-    for i in range(8):
-        col, row = i % 4, i // 4
-        ex = OX + 34.5 + col * 14.3
-        ey = py(39.5 + row * 17.6)
-        k = make_cyl(f"Knob_{i}", ex, ey, knob_z, 4.9, 10.5, 32)
-        k.data.materials.append(mat_knob)
-        ring = make_cyl(f"KnobRing_{i}", ex, ey, knob_z + 9.8, 4.95, 0.85, 32)
-        ring.data.materials.append(mat_cyan if row == 0 else mat_mag)
-
-    # 24x Syntakt tactile keycaps (Row 0 = Function/Transport, Rows 1-2 = 16-step sequencer)
-    key_z = (dz_front + FRONT_Z - 0.5) if not exploded else (dz_pcb + PCB_T + 2.0)
-    for row in range(3):
-        for col in range(8):
-            kx = OX + 6.5 + col * 10.6
-            ky = py(67.5 + row * 8.2)
-            kc = make_box(f"Keycap_{row}_{col}", kx - 3.3, ky - 3.3, key_z, 6.6, 6.6, 3.6)
-            kc.data.materials.append(mat_key)
-            led = make_box(f"KeyLED_{row}_{col}", kx - 2.2, ky + 1.8, key_z + 3.4, 4.4, 0.9, 0.35)
-            if row == 0:
-                led.data.materials.append(mat_amber if col < 3 else mat_cyan)
-            else:
-                step_idx = (row - 1) * 8 + col
-                led.data.materials.append(mat_mag if step_idx in (0, 4, 8, 12) else mat_cyan)
+    populate(dz_pcb, dz_front, exploded, locals())
 
     # Dark Cyberpunk floor + studio lighting
-    floor = make_box("Floor", -150, -150, -2.0, 400, 400, 2.0)
+    floor = make_box("Floor", -500, -500, -2.0, 1100, 1100, 2.0)
     floor.data.materials.append(make_mat("FloorDark", (0.015, 0.01, 0.025), metallic=0.1, roughness=0.55))
 
     def add_light(name, loc, energy, color, size=60.0):
         ld = bpy.data.lights.new(name, type="AREA")
-        ld.energy = energy
+        ld.energy = energy * 3.8
         ld.color = color
         ld.size = size
         lo = bpy.data.objects.new(name, ld)
@@ -376,13 +293,18 @@ def setup_render_scene(front, back, exploded=False):
 
     add_light("KeyLight", (-35, -75, 145), 32000, (0.90, 0.96, 1.0), 90.0)
     add_light("FillLight", (150, -60, 120), 22000, (0.85, 0.90, 1.0), 85.0)
+    add_light("Front", (-45,-68,46), 12500, (.72,.81,1), 80)
     add_light("CyanRim", (170, 130, 90), 22000, (0.0, 0.95, 1.0), 65.0)
     add_light("MagRim", (-50, 140, 80), 18000, (1.0, 0.10, 0.55), 65.0)
 
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items else "BLENDER_EEVEE"
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 800
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = int(os.getenv("SAMPLES", "8"))
+    scene.cycles.max_bounces = 4
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = 1600
+    scene.render.resolution_y = 1280
+    scene.render.resolution_percentage = int(os.getenv("SCALE", "100"))
     scene.render.image_settings.file_format = "PNG"
     world = bpy.data.worlds.new("CyberWorld")
     scene.world = world
@@ -392,7 +314,8 @@ def setup_render_scene(front, back, exploded=False):
     bg.inputs["Strength"].default_value = 0.6
 
     cam_data = bpy.data.cameras.new("Cam")
-    cam_data.lens = 48.0
+    cam_data.type = "ORTHO"
+    cam_data.ortho_scale = 173
     cam = bpy.data.objects.new("Cam", cam_data)
     bpy.context.collection.objects.link(cam)
     scene.camera = cam
@@ -403,6 +326,187 @@ def aim_camera(cam, loc, target):
     cam.location = loc
     direction = Vector(target) - Vector(loc)
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+
+
+def finish(obj, mat, bevel=0):
+    obj.data.materials.append(mat)
+    if bevel:
+        mod = obj.modifiers.new("Edge", "BEVEL")
+        mod.width, mod.segments = bevel, 3
+        mod.harden_normals = True
+    return obj
+
+
+def label(text, x, y, z, size, mat):
+    data = bpy.data.curves.new(text, "FONT")
+    data.body, data.align_x, data.align_y, data.size = text, "CENTER", "CENTER", size
+    obj = bpy.data.objects.new(text, data)
+    bpy.context.collection.objects.link(obj)
+    obj.location = x, y, z
+    finish(obj, mat)
+
+
+def populate(base, face, exploded, mats):
+    global board_objects
+    black, steel, gold, cyan, pink, amber, key, ink = (
+        mats["mat_"+k] for k in ("ic", "bat", "gold", "cyan", "mag", "amber", "key", "knob"))
+    white = make_mat("Legend", (.87, .89, .98), 0, .6)
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(board_file))
+    imported = set(bpy.data.objects) - before
+    for obj in imported:
+        if not obj.parent:
+            obj.scale *= 1000
+            obj.location = OX, OUT_H-OY, base
+    mounted = {o.name for o in imported}
+    z = base + 1.571
+    # Fallback models for parts missing from the local KiCad STEP installation.
+    for ref, pos in PARTS.items():
+        if ref in mounted or ref.startswith("TP"):
+            continue
+        x, y = center(pos)
+        if ref.startswith("ENC"):
+            finish(make_box(ref, x-5.8, y-6.25, z, 11.6, 12.5, BODY_HEIGHT), steel, .38)
+            finish(make_cyl("Bushing", x, y, z+BODY_HEIGHT, 3.5, 4), gold, .12)
+            finish(make_cyl("Spindle", x, y, z+10.5, 3, 9.5), steel, .18)
+            for dx, dy in [(i, -7.5) for i in (-2.5, 0, 2.5)] + [(-2.5, 7), (2.5, 7), (-5.6, 0), (5.6, 0)]:
+                finish(make_cyl("Terminal", x+dx, y+dy, z-3.1, .32, 3.5, 12), steel)
+        elif ref.startswith(("K","SW")):
+            finish(make_box(ref, x-2.6, y-2.6, z, 5.2, 5.2, 1.45), black, .28)
+            finish(make_box("SwitchPlate", x-2.5, y-2.5, z+1.45, 5, 5, .25), steel, .12)
+            finish(make_cyl("Plunger", x, y, z+1.7, 1.55, .8), black, .14)
+        elif ref in ("J7","J8","J2"):
+            finish(make_box(ref,x-3, y-6, z, 6, 13, 5.6), black,.25)
+            for radius, depth, mat in [(2.7, 3.2, steel), (1.8, 3.3, ink)]:
+                obj = finish(make_cyl("Jack",0,0,0,radius,depth),mat,.08)
+                obj.rotation_euler.x = -math.pi/2
+                obj.location = x,y+7,z+2.8
+        elif ref == "J4":
+            finish(make_box(ref,x-4.5,y-3,z,9,8.8,3.25),steel,.55)
+            finish(make_box("USB socket",x-3.9,y+5.62,z+.42,7.8,.23,2.36),black,.10)
+        else:
+            raise RuntimeError(f"Missing model for {ref}")
+        mounted.add(ref)
+    print("Board components:", len(set(PARTS) & mounted))
+    board_objects = set(bpy.data.objects) - before
+    finish(make_box("LiPo", OX+16, OY+12, 2.45, 65, 48, 6.5), steel, 1.6)
+    finish(make_box("Battery tape", OX+16, OY+12, 8.95, 65, 4, .15), gold)
+    x,y = center(DISPLAY)
+    if exploded:
+        x -= 25
+    glass = z+PANEL_BOTTOM if not exploded else 57
+    finish(make_box("ST7789",x-PANEL[0]/2,y-PANEL[1]/2,glass,*PANEL,1.6),black,.28)
+    screen = finish(make_box("240x320",x-15.3,y-20.4,glass+1.6,*ACTIVE,.4),mats["mat_tft"])
+    uv = screen.data.uv_layers.new()
+    for i, loop in enumerate(screen.data.loops):
+        v = screen.data.vertices[loop.vertex_index].co
+        uv.data[i].uv = ((v.x-x)/30.6+.5,(v.y-y)/40.8+.5)
+    top = face+FRONT_Z
+    label("F M   /   0 1         128.0", x, y+17.2, glass+2.03, 1.9, white)
+    for panel in ("ReplicantSynth_Front","ReplicantSynth_Back"):
+        mod = bpy.data.objects[panel].modifiers.new("Machined edges","BEVEL")
+        mod.width,mod.segments,mod.harden_normals = .42,4,True
+    label("R E P L I C A N T", OX+54, OUT_H-13, top+.02, 4.1, white)
+    label("S Y N T H    /    0 1", OX+54, OUT_H-18, top+.02, 2.25, cyan)
+    for px, text in [(30.5,"USB"), (44,"MIDI IN"),(56,"MIDI OUT"),(68,"AUDIO")]:
+        label(text, OX+px,OUT_H-3.4,top+.02,1.7,white)
+    lift = 10 if exploded else 0
+    x,y = center(PARTS["SW1"])
+    finish(make_cyl("PWR",x,y,z+2.5,2.4,10.7),ink,.28)
+    finish(make_cyl("Power mark",x,y,z+13.2,1.1,.08),amber)
+    for i, name in enumerate(("TUNE","DECAY","COLOR","DRIVE","CUT","RES","DELAY","MIX")):
+        x,y = center(PARTS[f"ENC{i+1}"])
+        tint = cyan if i<4 else pink
+        bottom = top+KNOB_LIFT+lift
+        label(name,x,y-7.4,top+.02,1.65,white)
+        finish(make_cyl("Knob",x,y,bottom,KNOB,10.4,64),ink,.36)
+        finish(make_cyl("Trim",x,y,bottom+9.6,KNOB,.35,64),tint,.05)
+        finish(make_cyl("Cap",x,y,bottom+10.3,4.48,.4,64),black,.15)
+        a = (i*1.7-1.1)%4.4-2.2
+        mark = finish(make_box("Index",-.21,1,0,.42,3,.08),tint)
+        mark.location = x,y,bottom+10.71
+        mark.rotation_euler.z = a
+        for j in range(11):
+            a = (j-5)*.44
+            finish(make_cyl("Tick",x+5.98*math.sin(a),y+5.98*math.cos(a),top+.02,.14,.025,10),white)
+    for i in range(1,25):
+        x,y = center(PARTS[f"K{i}"])
+        cap = top-.45+lift
+        finish(make_cyl("Key stem",x,y,z+2.5,1.55,8.9),black,.13)
+        finish(make_box("Key",x-3.23,y-3.23,cap,6.46,6.46,3.25),key,.55)
+        text = str(i).zfill(2) if i<=16 else ("REC","PLAY","STOP","FX","SEQ","KIT","ALT","FN")[i-17]
+        label(text,x,y-.35,cap+3.28,2.42 if i<=16 else 1.62,white)
+        tint = pink if i in (1,5,9,13,17) else amber if i in (18,19) else cyan
+        finish(make_box("Stripe",x-1.7,y+1.84,cap+3.26,3.4,.36,.05),tint)
+
+
+def render_all(front, back):
+    cam, scene = setup_render_scene(front, back)
+    def shot(name, loc, target, scale):
+        cam.data.ortho_scale = scale
+        aim_camera(cam, loc, target)
+        scene.render.filepath = str(MEDIA_DIR / (name+".png"))
+        bpy.ops.render.render(write_still=True)
+    c = OUT_W/2
+    if os.getenv("EXPORT_GLB"):
+        # Preserve the KiCad hierarchy and convert scene millimeters to glTF meters.
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in list(scene.objects):
+            if obj.type == "FONT":
+                obj.select_set(True)
+                bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.select_all(action="DESELECT")
+        assembly = bpy.data.objects.new("ReplicantSynth", None)
+        scene.collection.objects.link(assembly)
+        for obj in list(scene.objects):
+            if obj.name != "Floor" and obj.type in ("EMPTY", "MESH"):
+                obj.select_set(True)
+                if obj != assembly and obj.parent is None:
+                    obj.parent = assembly
+        assembly.scale = (.001,)*3
+        bpy.ops.export_scene.gltf(filepath=str(ROOT/"assets/ReplicantSynth.glb"),
+                                  use_selection=True, export_apply=True, export_format="GLB")
+        return
+    if os.getenv("SPIN"):
+        scene.render.resolution_x = scene.render.resolution_y = 640
+        scene.render.resolution_percentage = 100
+        scene.cycles.samples = 3
+        scene.render.use_persistent_data = True
+        for frame in range(48):
+            a = math.tau * frame / 48
+            shot(str(Path(work)/f"frame{frame:02d}"),
+                 (c+180*math.sin(a),c-180*math.cos(a),154),(c,c,16),158)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "12",
+                        "-i", str(Path(work)/"frame%02d.png"), "-filter_complex",
+                        "split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
+                        "-loop", "0", str(MEDIA_DIR/"synth_spin.gif")], check=True)
+        return
+    shot("synth_hero", (-28,-125,189), (c,c,16), 168)
+    shot("synth_top", (c,c,200), (c,c,10), 137)
+    shot("synth_rear", (-50,210,120), (c,c,16), 166)
+    for obj in bpy.data.objects:
+        if obj.type in ("FONT", "MESH") and obj.name.startswith(("ReplicantSynth_Front","Knob","Cap","Index","Key","Stripe","Tick","Trim")):
+            obj.hide_render = True
+        if obj.type == "FONT" and not obj.name.startswith("F M"):
+            obj.hide_render = True
+    shot("synth_open",(-35,-130,212),(c,c,18),158)
+    for obj in bpy.data.objects:
+        if obj not in board_objects and obj.type in ("MESH","FONT"):
+            obj.hide_render = True
+    shot("pcb_top_v1",(c,c,200),(c,c,13),125)
+    light = bpy.data.objects["KeyLight"]
+    light.location.z *= -1
+    light.rotation_euler = (Vector((c,c,12))-light.location).to_track_quat("-Z","Y").to_euler()
+    light.data.energy *= 2
+    shot("pcb_bottom_v1",(c,c,-200),(c,c,13),125)
+    light.data.energy /= 2
+    light.location.z *= -1
+    light.rotation_euler = (Vector((c,c,12))-light.location).to_track_quat("-Z","Y").to_euler()
+    shot("pcb_assembled",(131,-128,150),(c,c,18),159)
+    clear_scene()
+    cam,scene = setup_render_scene(build_front_shell(),build_back_shell(),True)
+    shot("synth_exploded",(-65,-180,151),(c-5,c,50),210)
 
 
 def main():
@@ -426,32 +530,14 @@ def main():
     write_scad(SHELL_DIR / "replicant_synth_shell.scad")
     print(f"Wrote {SHELL_DIR / 'replicant_synth_shell.scad'}")
 
-    # 2. Render Hero 3/4 view (assembled)
-    cam, scene = setup_render_scene(front, back, exploded=False)
-    aim_camera(cam, (OUT_W * 0.52, -98.0, 125.0), (OUT_W * 0.5, OUT_H * 0.48, 12.0))
-    scene.render.filepath = str(MEDIA_DIR / "synth_hero.png")
-    bpy.ops.render.render(write_still=True)
-
-    # 3. Render Top-Down view
-    aim_camera(cam, (OUT_W * 0.5, OUT_H * 0.48, 175.0), (OUT_W * 0.5, OUT_H * 0.5, 10.0))
-    scene.render.filepath = str(MEDIA_DIR / "synth_top.png")
-    bpy.ops.render.render(write_still=True)
-
-    # 4. Render Exploded View
-    clear_scene()
-    front2 = build_front_shell()
-    back2 = build_back_shell()
-    cam2, scene2 = setup_render_scene(front2, back2, exploded=True)
-    aim_camera(cam2, (OUT_W + 68.0, -88.0, 108.0), (OUT_W * 0.5, OUT_H * 0.5, 22.0))
-    scene2.render.filepath = str(MEDIA_DIR / "synth_exploded.png")
-    bpy.ops.render.render(write_still=True)
-
-    # Remove temp screen texture
-    tex_tmp = MEDIA_DIR / "_tft_ui_tex.png"
-    if tex_tmp.exists():
-        tex_tmp.unlink()
-    print("All ReplicantSynth STLs and Cyberpunk 3D renders completed!")
+    render_all(front, back)
 
 
 if __name__ == "__main__":
-    main()
+    with tempfile.TemporaryDirectory() as work:
+        board_file = Path(work) / "board.glb"
+        # Build a clean mechanical assembly. Missing library models are handled below.
+        subprocess.run(["kicad-cli", "pcb", "export", "glb", "--include-pads",
+                        "--include-silkscreen", "--include-soldermask", "-o", str(board_file),
+                        str(PCB)], check=True)
+        main()
