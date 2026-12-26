@@ -1,8 +1,8 @@
 // ReplicantSynth v1.0 — Parametric 3D-Printable Enclosure (OpenSCAD)
 // 99.5 x 92.0 mm 6-layer PCB + 2.0" IPS TFT (ST7789) + 8x EC11 + 24x Keys + LiPo bay
-PCB_W = 99.5; PCB_H = 97.0; PCB_T = 1.6;
+PCB_W = 88.0; PCB_H = 88.0; PCB_T = 1.6;
 WALL = 3.0; CLR = 0.4; OX = 3.4; OY = 3.4;
-OUT_W = 106.3; OUT_H = 103.8;
+OUT_W = 94.8; OUT_H = 94.8;
 FRONT_Z = 10.5; BACK_Z = 12.5;
 
 module front_shell() {

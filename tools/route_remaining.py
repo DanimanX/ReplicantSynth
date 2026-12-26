@@ -28,7 +28,7 @@ LAYERS = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_C
 LAYER_MAP = {l: i for i, l in enumerate(LAYERS)}
 
 def is_ddr_net(nn: str) -> bool:
-    return nn.startswith("LPDDR4_") or nn == "DRAM_ZQ"
+    return nn.startswith("LPDDR4_")
 
 def main():
     ddr_only = "--ddr-only" in sys.argv
@@ -107,13 +107,12 @@ def main():
         p0, p1 = items[0]["pos"], items[1]["pos"]
         x0, y0 = float(p0["x"]), float(p0["y"])
         x1, y1 = float(p1["x"]), float(p1["y"])
-        # Snap only to a via on the exact pad (< 0.12 mm) for non-DDR, or to the dogbone via (< 1.15 mm) for 2-pin DDR nets
-        snap_r = 0.08
+        # Snap to a same-net fanout via within 0.65 mm if it stays well clear of the other endpoint
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x0, vy - y0) < snap_r:
+            if math.hypot(vx - x0, vy - y0) < 0.65 and math.hypot(vx - x1, vy - y1) > 0.70:
                 x0, y0 = vx, vy; break
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x1, vy - y1) < snap_r:
+            if math.hypot(vx - x1, vy - y1) < 0.65 and math.hypot(vx - x0, vy - y0) > 0.70:
                 x1, y1 = vx, vy; break
         l0 = find_layer_at(nn, x0, y0, items[0].get("description", ""))
         l1 = find_layer_at(nn, x1, y1, items[1].get("description", ""))
@@ -142,8 +141,7 @@ def main():
             nn = p.GetNetname()
             nid = get_nid(nn) if nn else 0
             lines.append(f"PAD {lmask} {toMM(pos.x):.4f} {toMM(pos.y):.4f} {toMM(sz.x):.4f} {toMM(sz.y):.4f} {rot:.2f} {drill:.4f} {is_rnd} {nid}")
-    # Keep F.Cu clear of J6 microSD internal rule area (around X=27.5..29.5, Y=15..18)
-    lines.append("PAD 1 28.2000 16.5000 3.5000 3.5000 0.00 0.0000 0 0")
+    # Actual J6 pads are already indexed with exact geometry
 
     for t in b.GetTracks():
         nn = t.GetNetname()

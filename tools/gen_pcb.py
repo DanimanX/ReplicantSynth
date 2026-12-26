@@ -45,7 +45,7 @@ for n in sch.find(sch.find(root, "nets")[0], "net"):
 FD = sch.STOCK.parent / "footprints"
 board = pcbnew.BOARD()
 mm = pcbnew.FromMM
-W, H = 99.5, 97.0  # Strictly <= 100 x 100 mm for JLCPCB 6L 1.6mm ENIG + POFV promo
+W, H = 88.0, 88.0  # Compacted to 88x88 mm so PCB + 5mm PCBA edge rails stay <= 100x100 mm promo!
 
 def seg(a, b):
     s = pcbnew.PCB_SHAPE(board); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.Edge_Cuts)
@@ -75,40 +75,40 @@ def net(name):
     return netcache[name]
 
 # Fixed top-side placements: ref -> (x, y, rot)
+# U1 & U2 shifted by (-9.25, -3.0) preserving exact relative offset (+8.25, -15.0) for ddr_router.cpp!
 pos = {
-    # Compute core (exact ddr_router.cpp coordinates for U1 & U2!)
-    "U1": (28.75, 36.0, 0),
-    "U2": (37.0, 21.0, 90),
-    "U8": (11.0, 36.0, 0),
-    # Rear I/O edge (Y=0 is rear edge)
-    "J4": (7.2, 5.2, 180),      # USB-C
-    "J6": (21.0, 11.8, 180),    # microSD (clears J4 left & U2 right!)
-    "J7": (50.5, 9.5, 180),     # MIDI IN 3.5mm TRS-A
-    "J8": (64.0, 9.5, 180),     # MIDI OUT 3.5mm TRS-A
-    "J2": (77.5, 9.5, 180),     # AUDIO OUT STEREO 3.5mm TRS
-    "SW1": (91.0, 5.5, 0),      # Power button
-    "J1": (92.5, 14.5, 90),     # Battery JST-PH 2P (DNP)
+    "U1": (19.5, 33.0, 0),
+    "U2": (27.75, 18.0, 90),
+    "U8": (6.2, 33.0, 0),
+    # Rear & left I/O edges
+    "J4": (30.5, 5.2, 180),     # USB-C (rear edge, cleanly above U2!)
+    "J6": (10.2, 16.5, 270),    # microSD (left edge, clears X=0 and U2!)
+    "J7": (44.0, 9.5, 180),     # MIDI IN 3.5mm TRS-A
+    "J8": (56.0, 9.5, 180),     # MIDI OUT 3.5mm TRS-A
+    "J2": (68.0, 9.5, 180),     # AUDIO OUT STEREO 3.5mm TRS
+    "SW1": (80.0, 5.5, 0),      # Power button
+    "J1": (82.0, 14.5, 90),     # Battery JST-PH 2P (DNP)
     # MIDI active ICs cleanly below U1
-    "U9": (34.0, 49.0, 0),      # TLP2361
-    "U10": (28.0, 53.0, 0),     # SN74LVC1G17DBV
+    "U9": (25.0, 46.5, 0),      # TLP2361
+    "U10": (18.5, 49.5, 0),     # SN74LVC1G17DBV
     # Crystals near U1 & U8
-    "Y1": (21.5, 47.0, 0),      # 24 MHz near U1
-    "Y2": (5.0, 27.5, 90),      # 32.768 kHz near U8
+    "Y1": (13.0, 44.5, 0),      # 24 MHz near U1
+    "Y2": (4.0, 26.5, 90),      # 32.768 kHz near U8
     # Buck inductors near U8
-    "L1": (5.0, 45.5, 0),
-    "L2": (10.0, 45.5, 0),
-    "L3": (15.0, 45.5, 0),
-    "L4": (5.0, 51.0, 0),
-    "L5": (10.0, 51.0, 0),
+    "L1": (4.0, 42.5, 0),
+    "L2": (9.0, 42.5, 0),
+    "L3": (4.0, 48.0, 0),
+    "L4": (9.0, 48.0, 0),
+    "L5": (14.0, 50.0, 0),
     # 2.0" IPS TFT ST7789 8-pin SPI Display Header (DNP, horizontal below U1)
-    "J9": (18.5, 58.0, 90),
+    "J9": (7.5, 57.5, 90),
 }
 
-# 8x EC11 Rotary Encoders in Syntakt 2x4 grid (clears U1 left, U2 top, J7/J8/J2 top, edge right!)
+# 8x EC11 Rotary Encoders in Syntakt 2x4 grid (fits cleanly in 88x88 mm!)
 for i in range(1, 9):
     col = (i - 1) % 4
     row = (i - 1) // 4
-    pos[f"ENC{i}"] = (45.0 + col * 14.5, 42.5 + row * 17.6, 90)
+    pos[f"ENC{i}"] = (34.5 + col * 14.3, 39.5 + row * 17.6, 90)
 
 # 24x Tactile Keys in Syntakt 3x8 layout (lower third)
 for idx in range(24):
@@ -118,10 +118,10 @@ for idx in range(24):
         row, col = 1, idx
     else:
         row, col = 2, idx - 8
-    kx = 9.0 + col * 11.6
-    ky = 74.0 + row * 9.8
+    kx = 6.5 + col * 10.6
+    ky = 67.5 + row * 8.2
     pos[f"K{idx + 1}"] = (kx, ky, 0)
-    pos[f"D{idx + 10}"] = (kx, ky - 4.4, 0)  # SOD-323 diode cleanly above each key on F.Cu
+    pos[f"D{idx + 10}"] = (kx + 5.2, ky, 90)  # SOD-323 diode tucked vertically between keys!
 
 DNP_REFS = {"J1", "J9"} | {f"ENC{i}" for i in range(1, 9)}
 
@@ -162,8 +162,8 @@ for ref in sorted(pos):
         add(ref, *pos[ref])
 
 # Reserve U1/U2 DDR routing corridor so passives don't crowd the BGA fan-out
-rects.append((28.75, 36.0, 18.2, 17.2))
-rects.append((37.0, 21.0, 16.5, 12.2))
+rects.append((19.5, 33.0, 18.0, 17.0))
+rects.append((27.75, 18.0, 16.5, 12.2))
 
 # BGA / QFN fan-out (exact same proven fan-out as Replicant-Recompiled-Card)
 VIA_D, VIA_H, TR_W = 0.30, 0.15, 0.10
@@ -234,14 +234,14 @@ for ref, f in fps.items():
 
 def comp_size(fpid):
     n = fpid.split(":")[1]
-    if "0603" in n: return 2.5, 1.5
-    if "SOD-323" in n: return 3.2, 1.8
-    return 2.0, 1.2  # 0402
+    if "0603" in n: return 2.25, 1.35
+    if "SOD-323" in n: return 3.0, 1.7
+    return 1.75, 1.05  # 0402
 
 def free(x, y, w, h):
-    if not (2.2 < x < W - 2.2 and 2.2 < y < H - 2.2):
+    if not (1.6 < x < W - 1.6 and 1.6 < y < H - 1.6):
         return False
-    return all(abs(x - rx) > (w + rw) / 2 + 0.35 or abs(y - ry) > (h + rh) / 2 + 0.35
+    return all(abs(x - rx) > (w + rw) / 2 + 0.18 or abs(y - ry) > (h + rh) / 2 + 0.18
                for rx, ry, rw, rh in rects)
 
 use = {}
@@ -289,7 +289,7 @@ for layer in (pcbnew.In1_Cu, pcbnew.In4_Cu, pcbnew.B_Cu):
 t = pcbnew.PCB_TEXT(board)
 t.SetText("ReplicantSynth v1.0 // DanimanX")
 t.SetLayer(pcbnew.F_SilkS)
-t.SetPosition(pcbnew.VECTOR2I(mm(25.0), mm(56.2)))
+t.SetPosition(pcbnew.VECTOR2I(mm(18.0), mm(59.2)))
 t.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
 t.SetTextThickness(mm(0.22))
 board.Add(t)

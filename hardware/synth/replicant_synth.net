@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/danimanx/code/ReplicantSynth/hardware/synth/replicant_synth.kicad_sch")
-		(date "2026-12-26T16:20:27")
+		(date "2026-12-26T17:12:13")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-26T16:48:35",
+    "date": "2026-12-26T17:24:37",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -47,645 +47,15 @@
     "unconnected_items": [],
     "violations": [
         {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [GND] en (F.Cu), longitud 0.0112 mm",
-                    "pos": {
-                        "x": 27.595,
-                        "y": 25.4
-                    },
-                    "uuid": "ec2e795e-082c-4f9c-8d6c-76ba2225eca7"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [GND] en (In3.Cu), longitud 0.1414 mm",
-                    "pos": {
-                        "x": 29.14,
-                        "y": 21.96
-                    },
-                    "uuid": "2489b50a-7138-400c-aca9-045d63cffe0d"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [GND] en (In3.Cu), longitud 0.2828 mm",
-                    "pos": {
-                        "x": 29.575,
-                        "y": 18.425
-                    },
-                    "uuid": "85f186e5-e785-49ff-906d-1df2a6836241"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [USB_DM] en F.Cu - B.Cu",
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 37.15,
-                        "y": 34.8
+                        "x": 21.125,
+                        "y": 31.375
                     },
-                    "uuid": "e06243db-0e3d-4ec2-859f-00f8cc3f80a6"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 29.725,
-                        "y": 38.925
-                    },
-                    "uuid": "27a0fdd1-3c34-4391-93d0-6bcb3b9343ba"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 9.25,
-                        "y": 40.45
-                    },
-                    "uuid": "3fb7ed57-57b0-4c26-9c02-48f3de365678"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 24.525,
-                        "y": 35.025
-                    },
-                    "uuid": "4f2df180-7641-4514-a546-ad5c4aac3660"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.675,
-                        "y": 32.424999
-                    },
-                    "uuid": "725384d0-3d68-47fe-9139-bb3bbc700dbb"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 27.775,
-                        "y": 38.925
-                    },
-                    "uuid": "e51388c0-949c-41cb-8692-343d85b743ed"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [SD_D1] en (In2.Cu), longitud 0.1500 mm",
-                    "pos": {
-                        "x": 28.725,
-                        "y": 16.524999
-                    },
-                    "uuid": "73c21e37-9edb-4be9-9ee2-878fa836b5eb"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCC_1V1] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 39.275,
-                        "y": 25.4
-                    },
-                    "uuid": "2afe8a2c-1f05-48d7-9900-98bcc746f6e9"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCC_1V1] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 33.424999,
-                        "y": 22.2
-                    },
-                    "uuid": "a26eaa16-b00b-4bfe-b206-2c3d49443a1c"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCC_1V1] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 40.575,
-                        "y": 22.2
-                    },
-                    "uuid": "c20296f8-811a-4004-8923-c6dea8219173"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [I2C0_SDA] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 6.55,
-                        "y": 33.549999
-                    },
-                    "uuid": "f3bc713e-a52d-4215-981d-149bbd0b087e"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VSYS] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 11.35,
-                        "y": 31.549999
-                    },
-                    "uuid": "30998500-124c-45ae-82e3-5b7888654523"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VSYS] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 6.55,
-                        "y": 34.25
-                    },
-                    "uuid": "7e255e53-b068-4c30-b855-6926cd4749d4"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VSYS] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 8.9,
-                        "y": 31.549999
-                    },
-                    "uuid": "8e2b8cb8-ed57-420f-8718-6514ed3d24db"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VSYS] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 6.55,
-                        "y": 36.35
-                    },
-                    "uuid": "93d3d09c-55b6-439b-9972-c5e5c895ec3c"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 27.775,
-                        "y": 36.975
-                    },
-                    "uuid": "15ceed69-521d-49ef-9987-51981a4c9f25"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 28.425,
-                        "y": 35.025
-                    },
-                    "uuid": "3f0855a6-6611-49b1-8d75-65ec053139a9"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 28.425,
-                        "y": 36.325
-                    },
-                    "uuid": "416dc2b0-e343-465e-9225-78b0eb3307e8"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 27.125,
-                        "y": 36.975
-                    },
-                    "uuid": "41a7cf60-01c5-46bb-b324-f698e87fd177"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.475,
-                        "y": 36.975
-                    },
-                    "uuid": "50a0351e-33ca-4bc2-8fd9-869016beae4d"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.675,
-                        "y": 35.675
-                    },
-                    "uuid": "6751380d-c57d-41fc-9644-5f46853f707e"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.025,
-                        "y": 35.025
-                    },
-                    "uuid": "6cfcaec5-0a5c-4187-af90-1f386aa0a241"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 27.125,
-                        "y": 35.025
-                    },
-                    "uuid": "91bf0734-d51e-415d-b2a5-ff4d43aca4db"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.475,
-                        "y": 36.325
-                    },
-                    "uuid": "9816dd61-f6df-48ff-9473-0a04f74093ff"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.675,
-                        "y": 35.025
-                    },
-                    "uuid": "af135de0-b7ed-445a-9efa-2097f2a5ab47"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 27.775,
-                        "y": 35.025
-                    },
-                    "uuid": "b01c1abf-69ed-4657-9f84-4403bbc720af"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 6.55,
-                        "y": 35.65
-                    },
-                    "uuid": "b5416dfb-ff2d-4b70-b414-87e2d59fc785"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.475,
-                        "y": 37.625
-                    },
-                    "uuid": "baf029a4-0699-456a-886b-4c5ac99e18c3"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.475,
-                        "y": 35.675
-                    },
-                    "uuid": "c4a6b730-2f24-4192-93f8-1c9cc322b223"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.675,
-                        "y": 34.375
-                    },
-                    "uuid": "cbb6c58d-3f90-4b94-9f9f-d65d51c91d24"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 28.425,
-                        "y": 35.675
-                    },
-                    "uuid": "f0b1e4e6-b015-43e3-94ef-5a9d793227fb"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 29.075,
-                        "y": 38.925
-                    },
-                    "uuid": "291f4976-7adf-4f9a-ae0e-982b9fa50b91"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 30.375,
-                        "y": 38.275
-                    },
-                    "uuid": "b0dd564b-c9bc-4417-abe2-2b69936712e5"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 28.425,
-                        "y": 38.275
-                    },
-                    "uuid": "bb3f8b6e-c1e6-4f5d-be9d-49a2b4821a21"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 32.325,
-                        "y": 36.325
-                    },
-                    "uuid": "e9a699fd-0120-45fc-aeec-d8f97412e1a7"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 32.975,
-                        "y": 35.025
-                    },
-                    "uuid": "f53b951a-ac92-4077-ad6e-173afef189fc"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [KEY_C4] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 23.225,
-                        "y": 36.975
-                    },
-                    "uuid": "8f10fc4f-49ad-4bba-8380-237a6313b1e7"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [VCC_1V8] en (F.Cu), longitud 0.8500 mm",
-                    "pos": {
-                        "x": 11.7,
-                        "y": 39.35
-                    },
-                    "uuid": "6af8d568-e6c8-4385-8b12-06b41d5e6eb1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [VCC_1V8] en (In1.Cu), longitud 0.4243 mm",
-                    "pos": {
-                        "x": 40.225,
-                        "y": 19.3
-                    },
-                    "uuid": "379b7233-2b42-4a8c-bda8-b2c54260b4b9"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Vía [KEY_C1] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 20.35,
-                        "y": 40.4
-                    },
-                    "uuid": "cbdc7b27-d023-48e5-bd6e-6ccf9b17488c"
+                    "uuid": "18ae0d02-8f83-4ac9-9ec1-3a4538011f76"
                 }
             ],
             "severity": "warning",
@@ -697,10 +67,10 @@
                 {
                     "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 29.075,
-                        "y": 33.725
+                        "x": 19.825,
+                        "y": 30.075
                     },
-                    "uuid": "2abdfde1-c54e-4aee-89bf-101626471dc3"
+                    "uuid": "4d4a297a-08fd-4468-a4be-c59ee35f37fb"
                 }
             ],
             "severity": "warning",
@@ -710,12 +80,942 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [MIDI_RX] en F.Cu - B.Cu",
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 36.699999,
-                        "y": 29.6
+                        "x": 2.25,
+                        "y": 34.4
                     },
-                    "uuid": "a9a14e12-f7be-4418-8769-9966c614a70e"
+                    "uuid": "711fd2ed-5362-4992-a6cf-fc235535adc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.825,
+                        "y": 29.425
+                    },
+                    "uuid": "74c3d532-0643-49e5-96cd-d23a06887868"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.475,
+                        "y": 30.725
+                    },
+                    "uuid": "8c67c62a-c808-4ea3-928e-1046d5a08ef6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.125,
+                        "y": 30.075
+                    },
+                    "uuid": "938f17e3-8aa6-433f-9567-42289e0fe01f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.775,
+                        "y": 30.725
+                    },
+                    "uuid": "9ba34003-bbbe-4e65-ab30-1000868c49ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.125,
+                        "y": 30.725
+                    },
+                    "uuid": "d7076a12-9224-4fa7-96a8-9f7d54ab0b2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_CPU] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.475,
+                        "y": 30.075
+                    },
+                    "uuid": "e66424fa-8634-4eaa-98dc-5604fa68abad"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [GND] en (F.Cu), longitud 0.5500 mm",
+                    "pos": {
+                        "x": 12.1,
+                        "y": 26.2
+                    },
+                    "uuid": "d78edb57-93ef-4392-817a-ba7d4b5fa47e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCC_3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 4.8,
+                        "y": 28.549999
+                    },
+                    "uuid": "3a46bf74-05fe-4e37-86f5-8720e1951d7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCC_3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.075,
+                        "y": 30.075
+                    },
+                    "uuid": "5137637f-0b92-43d4-b518-6171e4822172"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCC_3V3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.725,
+                        "y": 30.725
+                    },
+                    "uuid": "84cb1851-96dd-4810-8d74-129a398a107e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCC_1V8] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.9,
+                        "y": 36.95
+                    },
+                    "uuid": "5e96b2d8-b4f1-4d99-bb0b-b7710edc05bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCC_1V1] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.5,
+                        "y": 1.5
+                    },
+                    "uuid": "7303d725-17d4-44c0-bbf5-2724ea7fd475"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [SW2] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.25,
+                        "y": 33.0
+                    },
+                    "uuid": "eb43eb1a-9a22-44b7-8c71-64a6037a0a92"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.75,
+                        "y": 32.65
+                    },
+                    "uuid": "467c9fc9-278b-41b9-be3b-0fe9cee5f6b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 33.975
+                    },
+                    "uuid": "723761aa-4093-42bc-a4d1-7866c6e4323d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.875,
+                        "y": 32.025
+                    },
+                    "uuid": "7750e8e1-e15c-4f75-aaf6-a86cee2c334c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.875,
+                        "y": 33.975
+                    },
+                    "uuid": "78e1fcf0-451a-4b07-a857-29e3e6af3fcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.875,
+                        "y": 34.625
+                    },
+                    "uuid": "7df3494a-48e1-4382-a78d-b1c455c2b038"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.775,
+                        "y": 32.025
+                    },
+                    "uuid": "7fb5ec4b-50fa-431a-93f9-8ab2f9f5c117"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 18.525,
+                        "y": 32.025
+                    },
+                    "uuid": "8262f2be-58ab-48ee-9989-cb4cb87b5f51"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 33.325
+                    },
+                    "uuid": "a06e03e8-417d-4da1-a557-8143e964cf29"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 32.674999
+                    },
+                    "uuid": "ab326ac1-fc69-4536-a287-97569b99ec98"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.175,
+                        "y": 33.325
+                    },
+                    "uuid": "b4f2c866-965e-4072-a394-63b6ca2ce306"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.425,
+                        "y": 32.025
+                    },
+                    "uuid": "bd662e52-4f12-476b-9c4b-79ff59c8e870"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 18.525,
+                        "y": 34.625
+                    },
+                    "uuid": "dec7923c-ed4f-4e17-b60c-a7e66e7d04fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.175,
+                        "y": 32.025
+                    },
+                    "uuid": "edc678f9-fbc9-4a00-84c8-eddad89876a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 32.025
+                    },
+                    "uuid": "faa62a37-7f38-4542-88a7-8432fd7f5104"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDD_LOGIC] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 18.525,
+                        "y": 33.975
+                    },
+                    "uuid": "fb81b379-b1e5-47cd-b534-a34616c2efa6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.925,
+                        "y": 30.725
+                    },
+                    "uuid": "2cd90d64-0085-4dbf-8d8d-aa8ba31c9e93"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.275,
+                        "y": 30.725
+                    },
+                    "uuid": "965b67c6-d8f4-44ec-b361-e0ad72ebe8fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.275,
+                        "y": 30.075
+                    },
+                    "uuid": "9f0f6cde-764f-4b53-b1dd-0fbd431621ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 30.075
+                    },
+                    "uuid": "ac933733-8d71-43c0-940b-d3a720abd628"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 29.425
+                    },
+                    "uuid": "d6f78094-6a5e-4847-819a-1b19b3f760fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 18.525,
+                        "y": 30.075
+                    },
+                    "uuid": "dfd1a11b-bdeb-4489-abe9-0293098fc0ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 12.15,
+                        "y": 70.55
+                    },
+                    "uuid": "e783afd9-e755-4767-bc58-41af32763bcc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.75,
+                        "y": 33.35
+                    },
+                    "uuid": "284092ac-da5f-4b6e-ad83-c366383faf24"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.55,
+                        "y": 28.549999
+                    },
+                    "uuid": "33f6d99a-8836-4822-b7f2-89941e678eb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 8.65,
+                        "y": 36.95
+                    },
+                    "uuid": "53a89108-e6f2-4e09-9754-f687cfcbb48f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.25,
+                        "y": 33.7
+                    },
+                    "uuid": "66ce4796-74d8-403b-8ac5-e75311b4b1c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.9,
+                        "y": 29.049999
+                    },
+                    "uuid": "7aa9b5a9-cde1-4493-8969-24f6d7c5c1a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 36.95
+                    },
+                    "uuid": "b4b3094f-9dfa-4285-ac09-826ccb1d4a74"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.75,
+                        "y": 31.25
+                    },
+                    "uuid": "b7e42b0d-44f1-4570-94dd-0e1749723b95"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 4.099999,
+                        "y": 28.549999
+                    },
+                    "uuid": "bd383048-b12a-4828-9663-f366d6b4ae6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VSYS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 7.6,
+                        "y": 36.95
+                    },
+                    "uuid": "d0f6f75a-fdfc-4a68-a696-3c5f298e64e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [USB_VBUSDET] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.45,
+                        "y": 32.2
+                    },
+                    "uuid": "1d487969-f033-479d-9b53-8329cd475b42"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [KEY_C1] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.1,
+                        "y": 37.4
+                    },
+                    "uuid": "41d04357-18b9-488b-8a84-652bedfcba5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.075,
+                        "y": 33.325
+                    },
+                    "uuid": "01873bdf-9974-49d3-83b0-9c551eaf9fbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.825,
+                        "y": 35.925
+                    },
+                    "uuid": "09d7ae43-bfe1-4ed2-b613-417b797e33a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 5.15,
+                        "y": 37.45
+                    },
+                    "uuid": "429b8225-6fef-490b-b711-30d16abc1cce"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.925,
+                        "y": 32.025
+                    },
+                    "uuid": "a77d23f5-3dd7-4828-8866-7b3b558d4514"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.725,
+                        "y": 32.674999
+                    },
+                    "uuid": "adeeed30-caa5-42ff-bf00-ccebdc44b468"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.125,
+                        "y": 35.275
+                    },
+                    "uuid": "ba817b94-0fdd-4a6a-921b-73868681add6"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_0V9] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.175,
+                        "y": 35.275
+                    },
+                    "uuid": "d0ea6f9e-6f2a-483b-b534-d7dd243c26ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.175,
+                        "y": 36.575
+                    },
+                    "uuid": "658a8fa7-dcf7-4408-8f0d-f13d022b83cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [VCCA_1V8] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.475,
+                        "y": 35.925
+                    },
+                    "uuid": "eacb8b75-2ce7-4d37-8fbb-bc027e33d622"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [SD_CLK] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 28.6
+                    },
+                    "uuid": "5716f125-21b7-4ada-90a6-92c058d4c1c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [I2C0_SCL] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.25,
+                        "y": 30.2
+                    },
+                    "uuid": "bd59c36e-6134-4f93-8a89-1196d8d7bec4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [I2C0_SDA] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.75,
+                        "y": 30.55
+                    },
+                    "uuid": "59ed4efb-bd40-44fa-a6e2-d4a0aa313085"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [I2C0_SDA] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.45,
+                        "y": 37.8
+                    },
+                    "uuid": "e13a9df4-d926-43b6-83ff-63407f2cac6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LDO7_OUT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.25,
+                        "y": 30.9
+                    },
+                    "uuid": "32a7e1ab-25d6-4145-800e-d25645baab80"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LDO8_OUT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 2.25,
+                        "y": 31.6
+                    },
+                    "uuid": "8bf87f43-8e58-4abe-993c-7b9bb2cc81ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LDO9_OUT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 1.75,
+                        "y": 31.95
+                    },
+                    "uuid": "0f44bc7c-208c-4a5e-9c87-8ad0550ae668"
                 }
             ],
             "severity": "warning",
@@ -727,10 +1027,10 @@
                 {
                     "description": "Vía [SW1] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 6.55,
-                        "y": 37.05
+                        "x": 1.75,
+                        "y": 34.05
                     },
-                    "uuid": "5f5adcd5-d076-4290-9583-62c6fa0ad1c0"
+                    "uuid": "d45ea257-0239-4769-8ec1-fd21144fa252"
                 }
             ],
             "severity": "warning",
@@ -740,12 +1040,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Pista [I2S1_SCLK] en (In1.Cu), longitud 2.8000 mm",
+                    "description": "Pista [I2S1_SCLK] en (In1.Cu), longitud 0.2500 mm",
                     "pos": {
-                        "x": 23.6,
-                        "y": 28.9
+                        "x": 10.15,
+                        "y": 29.85
                     },
-                    "uuid": "1c720be5-9ff7-4c70-b394-0f23af84d83d"
+                    "uuid": "5382f2c5-8577-47ba-a15d-4aa1e3cb5af3"
                 }
             ],
             "severity": "warning",
@@ -757,10 +1057,100 @@
                 {
                     "description": "Vía [I2S1_MCLK] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 30.15,
-                        "y": 28.2
+                        "x": 20.9,
+                        "y": 25.2
                     },
-                    "uuid": "7f0ec82a-e26b-4e6e-89f4-9d768f233543"
+                    "uuid": "bc20c823-d913-434f-90ec-c19b0660e61c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [FB3] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 6.55,
+                        "y": 37.45
+                    },
+                    "uuid": "66d700da-928b-4e9e-a24a-1c4c048f3598"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LDO6_OUT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 7.95,
+                        "y": 37.45
+                    },
+                    "uuid": "77ffc478-4042-4bb8-9383-f1b20e3ecfe9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [CPVSS] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.65,
+                        "y": 35.8
+                    },
+                    "uuid": "23faa93e-2173-4bfc-b9ab-67900b51aa8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [CPN] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 35.45
+                    },
+                    "uuid": "bf9fd9aa-f80a-417d-ab84-b9488075a2d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [CPP] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.65,
+                        "y": 35.1
+                    },
+                    "uuid": "57eefb35-f505-4caf-bc91-e7fdb864b27a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [CPVDD] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 34.75
+                    },
+                    "uuid": "f5a6e1cc-543f-4fb9-86e4-179168fbe4db"
                 }
             ],
             "severity": "warning",
@@ -770,12 +1160,27 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Pista [I2S1_SDO] en (In1.Cu), longitud 3.8000 mm",
+                    "description": "Pista [VCC_1P8A] en (In1.Cu), longitud 0.9000 mm",
                     "pos": {
-                        "x": 23.5,
-                        "y": 28.7
+                        "x": 12.925,
+                        "y": 31.5
                     },
-                    "uuid": "7cd055f1-64de-4b19-9ab0-e6f4c54a00cd"
+                    "uuid": "63509354-f8a1-4e65-96da-8d6e6052184f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [VCC_1P8A] en (In1.Cu), longitud 0.2828 mm",
+                    "pos": {
+                        "x": 11.375,
+                        "y": 30.15
+                    },
+                    "uuid": "f0ecbb1a-d152-433d-a489-40cf196d0d8e"
                 }
             ],
             "severity": "warning",
@@ -785,12 +1190,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [CPVSS] en F.Cu - B.Cu",
+                    "description": "Vía [VCC_RTC] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 15.45,
-                        "y": 38.8
+                        "x": 10.65,
+                        "y": 32.299999
                     },
-                    "uuid": "f2cca9d0-c132-4afd-8d6a-3d68d5cc1cd3"
+                    "uuid": "4605ac67-e794-4e0a-b851-9e8e71567ac0"
                 }
             ],
             "severity": "warning",
@@ -800,12 +1205,72 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
+                    "description": "Vía [PMIC_SLEEP] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.65,
+                        "y": 30.9
+                    },
+                    "uuid": "b9d9116e-88a6-42c7-ae44-b64e5b71b064"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [RTC_XIN] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 10.15,
+                        "y": 30.55
+                    },
+                    "uuid": "559e6f26-4da0-463e-8a84-17aead8b6dae"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [RTC_XIN] en (In4.Cu), longitud 0.5750 mm",
+                    "pos": {
+                        "x": 9.175,
+                        "y": 30.18
+                    },
+                    "uuid": "40413bf0-4b09-4d44-a5a1-3df61591284e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
                     "description": "Vía [RTC_XOUT] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 15.45,
-                        "y": 33.2
+                        "x": 10.65,
+                        "y": 30.2
                     },
-                    "uuid": "abe49888-7d2e-47e8-81eb-0454469e9bb5"
+                    "uuid": "213216c2-6ad8-433f-8dbd-91b5ca211328"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [PMIC_PWRON] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 83.0,
+                        "y": 3.62
+                    },
+                    "uuid": "5f573b70-31fb-499b-a4e9-92781ba97022"
                 }
             ],
             "severity": "warning",
@@ -817,10 +1282,10 @@
                 {
                     "description": "Vía [SW5] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 13.45,
-                        "y": 31.549999
+                        "x": 8.65,
+                        "y": 28.549999
                     },
-                    "uuid": "1dd39845-251c-4d40-bad5-0f3608a0017a"
+                    "uuid": "af7507a2-5a54-4027-b2b3-fd49b8c717fc"
                 }
             ],
             "severity": "warning",
@@ -832,10 +1297,10 @@
                 {
                     "description": "Vía [VBAT] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 12.4,
-                        "y": 32.049999
+                        "x": 82.0,
+                        "y": 17.65
                     },
-                    "uuid": "6a7082af-0528-4d1e-814e-52b8dba029bd"
+                    "uuid": "75d6f43e-21ae-4d4e-9048-7bd97169ef6b"
                 }
             ],
             "severity": "warning",
@@ -847,239 +1312,104 @@
                 {
                     "description": "Vía [VBAT] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 12.05,
-                        "y": 31.549999
+                        "x": 7.25,
+                        "y": 28.549999
                     },
-                    "uuid": "d86d97b7-e877-42b2-a173-1bdbee6fc9c1"
+                    "uuid": "eb427915-d317-41fb-b769-68d9d293febd"
                 }
             ],
             "severity": "warning",
             "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [SD_CLK] en (F.Cu), longitud 5.4447 mm",
-                    "pos": {
-                        "x": 23.225,
-                        "y": 18.875
-                    },
-                    "uuid": "f728a88f-0dc8-4ab8-9f67-51922430b67c"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_A_DQ15] en (F.Cu), longitud 0.4243 mm",
-                    "pos": {
-                        "x": 29.85,
-                        "y": 19.65
-                    },
-                    "uuid": "b4bfdb09-9138-4d4a-924b-cc0d5d08daa3"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_A_DQ6] en (In3.Cu), longitud 1.2021 mm",
-                    "pos": {
-                        "x": 23.0,
-                        "y": 30.8
-                    },
-                    "uuid": "a31e7dbb-9ab9-4133-897e-24bcc1674a5c"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_A_DM1] en (In2.Cu), longitud 0.6500 mm",
-                    "pos": {
-                        "x": 22.9,
-                        "y": 32.525
-                    },
-                    "uuid": "223cf293-6277-4785-a8eb-99d13eb5f84c"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
         },
         {
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [LPDDR4_A_DQS0_P] en F.Cu - B.Cu",
+                    "description": "Vía [BAT_N] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 21.75,
-                        "y": 32.0
+                        "x": 5.5,
+                        "y": 28.549999
                     },
-                    "uuid": "7dab35ec-b6e1-4b05-965a-ba24f0a943d5"
+                    "uuid": "7d2910a2-9828-4355-bb7c-e81c02dcb89d"
                 }
             ],
             "severity": "warning",
             "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
+            "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Pista [LPDDR4_A_DQS1_P] en (F.Cu), longitud 4.8083 mm",
+                    "description": "Vía [SW4] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 25.95,
-                        "y": 22.8
+                        "x": 4.45,
+                        "y": 29.049999
                     },
-                    "uuid": "3b238a53-2681-42c8-be33-9d408ba1df11"
+                    "uuid": "b4d7db34-2856-4522-97be-6f416c5f4842"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
+            "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
+            "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Pista [LPDDR4_A_DQ3] en (In4.Cu), longitud 1.2000 mm",
+                    "description": "Vía [nPOR] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 25.7,
-                        "y": 30.7
+                        "x": 3.75,
+                        "y": 29.049999
                     },
-                    "uuid": "e1542ea1-13d6-4120-ba0d-ff24a9713eda"
+                    "uuid": "6d00f976-b090-4d11-a96e-09ee04288dd6"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
+            "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
+            "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Pista [LPDDR4_A_A3] en (In1.Cu), longitud 0.4243 mm",
+                    "description": "Vía [CLK32K] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 34.4,
-                        "y": 19.675
+                        "x": 3.4,
+                        "y": 28.549999
                     },
-                    "uuid": "ffa4716d-1639-4f88-bab0-cf722ffc8bfd"
+                    "uuid": "d26e2d44-cd1e-41d2-9524-d652ea143654"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
+            "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
+            "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Pista [LPDDR4_A_A3] en (In2.Cu), longitud 0.4500 mm",
+                    "description": "Vía [ENC2_A] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 25.8,
-                        "y": 30.675
+                        "x": 15.3,
+                        "y": 40.349999
                     },
-                    "uuid": "c7461ff8-9b9a-4d5e-a2db-1e060d42e721"
+                    "uuid": "a55288a0-61bf-4d4f-90de-ccf4526ed3fd"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
+            "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
+            "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Pista [LPDDR4_A_A4] en (In2.Cu), longitud 0.1500 mm",
+                    "description": "Vía [ENC2_B] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 23.35,
-                        "y": 30.3
+                        "x": 15.3,
+                        "y": 39.4
                     },
-                    "uuid": "3e3d6eed-2071-40d7-8a50-22c7bc5be5c7"
+                    "uuid": "1a219d4f-e3f7-4715-9332-b2a511541f34"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_A_A1] en (B.Cu), longitud 1.6971 mm",
-                    "pos": {
-                        "x": 21.45,
-                        "y": 29.45
-                    },
-                    "uuid": "b2a2858f-066e-4983-906c-f0750859e539"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_B_CS0n] en (In3.Cu), longitud 0.1000 mm",
-                    "pos": {
-                        "x": 27.4,
-                        "y": 29.8
-                    },
-                    "uuid": "0875a6e4-7457-4650-a07f-84d24a079e19"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_RESETn] en (In2.Cu), longitud 0.5000 mm",
-                    "pos": {
-                        "x": 40.25,
-                        "y": 19.9
-                    },
-                    "uuid": "604c5cee-ecda-427a-b6f7-77c71ac8bced"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_RESETn] en (In2.Cu), longitud 0.0500 mm",
-                    "pos": {
-                        "x": 40.85,
-                        "y": 17.6
-                    },
-                    "uuid": "9e34a29a-e291-48e4-a62a-e9ead1257ec8"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Pista [LPDDR4_B_DQ4] en (F.Cu), longitud 1.0253 mm",
-                    "pos": {
-                        "x": 26.3,
-                        "y": 29.425
-                    },
-                    "uuid": "5ab1eb9a-3cc9-4b87-aac6-f33abb33fdcb"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
+            "type": "via_dangling"
         },
         {
             "description": "Via is not connected or connected on only one layer",
@@ -1087,10 +1417,10 @@
                 {
                     "description": "Vía [ENC1_A] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 25.175,
-                        "y": 40.875
+                        "x": 15.925,
+                        "y": 37.875
                     },
-                    "uuid": "cf038362-f475-4963-adf2-13f59e9b50fd"
+                    "uuid": "5002148e-6d94-416a-869a-a8852bc1f24a"
                 }
             ],
             "severity": "warning",
@@ -1100,12 +1430,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [ENC8_A] en F.Cu - B.Cu",
+                    "description": "Vía [ENC1_B] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 23.225,
-                        "y": 40.225
+                        "x": 15.7,
+                        "y": 40.349999
                     },
-                    "uuid": "bd230cbf-2d1c-4f63-a307-70dfd104d2cf"
+                    "uuid": "62c2f1a5-86fd-4e15-ba51-300843924639"
                 }
             ],
             "severity": "warning",
@@ -1115,12 +1445,42 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [DISP_SCLK] en F.Cu - B.Cu",
+                    "description": "Vía [ENC1_SW] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 26.475,
-                        "y": 40.875
+                        "x": 15.7,
+                        "y": 39.4
                     },
-                    "uuid": "6f44a362-46b1-49b8-b800-915285d3eee9"
+                    "uuid": "18b29465-211e-4a27-af36-32832e2e064d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [ENC3_SW] en (In1.Cu), longitud 0.4500 mm",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 39.4
+                    },
+                    "uuid": "e84fee22-6edd-439f-8689-7ad881946ef4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [ENC6_A] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 13.3,
+                        "y": 40.8
+                    },
+                    "uuid": "b2d8fe28-0037-4360-8283-ffceeb857388"
                 }
             ],
             "severity": "warning",
@@ -1130,16 +1490,121 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Vía [ENC4_A] en F.Cu - B.Cu",
+                    "description": "Vía [KEY_R3] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 23.35,
-                        "y": 43.8
+                        "x": 12.5,
+                        "y": 37.4
                     },
-                    "uuid": "86a51f61-c27b-489e-a259-d3b0054be4ae"
+                    "uuid": "e75e1724-9bc3-4255-95ec-264646c1c59d"
                 }
             ],
             "severity": "warning",
             "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [KEY_C4] en (In4.Cu), longitud 0.2475 mm",
+                    "pos": {
+                        "x": 11.525,
+                        "y": 68.375
+                    },
+                    "uuid": "a440a04e-ef09-4596-b5d3-5f058d1f568e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [ENC4_B] en (In3.Cu), longitud 0.0500 mm",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 39.55
+                    },
+                    "uuid": "d3ee62b3-3d29-457e-983d-9e7ff0c6ff82"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [DISP_BL] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 16.5,
+                        "y": 40.349999
+                    },
+                    "uuid": "4220de09-578f-4841-baf1-53b58556f52b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [XOUT24M] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.45,
+                        "y": 35.4
+                    },
+                    "uuid": "bf0485bc-6eb1-4591-a85b-9713162d3a98"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [MIDI_RX] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.45,
+                        "y": 26.6
+                    },
+                    "uuid": "793d95e2-642d-4a6b-adbb-bf901a0bc8df"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [DDR_RZQ] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.42,
+                        "y": 64.819999
+                    },
+                    "uuid": "3674f631-8646-47d4-a51f-42da976cca66"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DM1] en (In1.Cu), longitud 1.1314 mm",
+                    "pos": {
+                        "x": 12.25,
+                        "y": 28.825
+                    },
+                    "uuid": "74555728-c56d-4142-97f7-f37d828d395f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
         },
         {
             "description": "Via is not connected or connected on only one layer",
@@ -1147,10 +1612,10 @@
                 {
                     "description": "Vía [UART2_TX] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 33.625,
-                        "y": 40.875
+                        "x": 24.375,
+                        "y": 37.875
                     },
-                    "uuid": "d186a5db-f4f7-48be-8dc6-c4707d3bde40"
+                    "uuid": "93903636-14d9-46a2-a4b4-1d94f2f560c3"
                 }
             ],
             "severity": "warning",
@@ -1162,10 +1627,265 @@
                 {
                     "description": "Vía [UART2_RX] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 34.275,
-                        "y": 41.525
+                        "x": 25.025,
+                        "y": 38.525
                     },
-                    "uuid": "e6e8b6c5-5ee5-4b77-828e-95996b6ab512"
+                    "uuid": "1508f2e5-e263-4bb5-9f77-56f3576aa987"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_CS0n] en (B.Cu), longitud 0.0707 mm",
+                    "pos": {
+                        "x": 22.35,
+                        "y": 18.925
+                    },
+                    "uuid": "fa6ce147-c2c7-4e4f-8b7c-2070ae55a03e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_A_CKE0] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 24.5,
+                        "y": 16.5
+                    },
+                    "uuid": "40e73315-7dde-4af9-884a-985e6aa5137c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_B_A5] en (F.Cu), longitud 5.9397 mm",
+                    "pos": {
+                        "x": 15.9,
+                        "y": 25.25
+                    },
+                    "uuid": "fa3331b7-3d67-427e-8615-baf397c2f76b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_B_DQ0] en (In4.Cu), longitud 3.0500 mm",
+                    "pos": {
+                        "x": 20.125,
+                        "y": 24.2
+                    },
+                    "uuid": "e4ff7956-3cea-4113-9e85-abc7b28cf8d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_B_DQ4] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 31.3,
+                        "y": 23.65
+                    },
+                    "uuid": "684ac459-9469-46ba-8d31-9d8ff9483292"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_B_DQ4] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 13.7,
+                        "y": 29.1
+                    },
+                    "uuid": "6da14c22-261a-4027-a767-71ff31dcb0b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_A0] en (In2.Cu), longitud 0.4243 mm",
+                    "pos": {
+                        "x": 20.1,
+                        "y": 19.8
+                    },
+                    "uuid": "308e1161-f77a-4df4-94c2-acdb249c38e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_A_DQ2] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.8,
+                        "y": 25.75
+                    },
+                    "uuid": "42fe6f7d-4c67-4c57-a28f-b741de38e418"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_A_DQ2] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 16.399999
+                    },
+                    "uuid": "56d37000-e6fc-484a-898d-8416ece34f3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DQ1] en (In3.Cu), longitud 0.2828 mm",
+                    "pos": {
+                        "x": 20.15,
+                        "y": 21.6
+                    },
+                    "uuid": "07625dde-e797-4cc6-a8db-777041f4a10e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DQ1] en (In3.Cu), longitud 0.3536 mm",
+                    "pos": {
+                        "x": 21.05,
+                        "y": 21.4
+                    },
+                    "uuid": "64e17bc1-ec30-4202-8d61-e9dafdd735f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_A_DQ5] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 11.549999,
+                        "y": 29.8
+                    },
+                    "uuid": "11ed674f-738a-4ab1-9158-694b14382a5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [LPDDR4_A_DQ6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 13.0,
+                        "y": 28.975
+                    },
+                    "uuid": "55809d02-b475-418d-8ebe-faaeb2f8b413"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DQS1_N] en (B.Cu), longitud 0.5000 mm",
+                    "pos": {
+                        "x": 11.8,
+                        "y": 30.75
+                    },
+                    "uuid": "3fd9bde4-17ac-4d93-967e-bcae88e17c7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DQ8] en (In3.Cu), longitud 0.1500 mm",
+                    "pos": {
+                        "x": 12.5,
+                        "y": 31.3
+                    },
+                    "uuid": "87f6815f-2452-4af4-8023-cbcbdee1f263"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [LPDDR4_A_DQ9] en (In2.Cu), longitud 0.7500 mm",
+                    "pos": {
+                        "x": 12.1,
+                        "y": 31.8
+                    },
+                    "uuid": "5322bd1d-5a8f-43f9-8620-cd5c95223175"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Vía [USB_DM] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 31.8
+                    },
+                    "uuid": "3ce31122-ef99-4e1d-a3f2-73b0a8ea9f27"
                 }
             ],
             "severity": "warning",
@@ -1175,66 +1895,20 @@
             "description": "Drilled holes co-located",
             "items": [
                 {
-                    "description": "Vía [GND] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 25.35,
-                        "y": 29.6
-                    },
-                    "uuid": "03e11003-7933-472b-94c9-cca11f451131"
-                },
-                {
-                    "description": "Vía [GND] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 25.35,
-                        "y": 29.6
-                    },
-                    "uuid": "dc6c6c52-81c6-40a3-ba26-20d79922087b"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
-        {
-            "description": "Drilled holes co-located",
-            "items": [
-                {
-                    "description": "Vía [GND] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.55,
-                        "y": 29.6
-                    },
-                    "uuid": "805eaefc-25ea-4663-aa98-09f7c08427b7"
-                },
-                {
-                    "description": "Vía [GND] en F.Cu - B.Cu",
-                    "pos": {
-                        "x": 26.55,
-                        "y": 29.6
-                    },
-                    "uuid": "d2b4b8b0-9f7b-4c1e-9b33-8382c3addbd4"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
-        {
-            "description": "Drilled holes co-located",
-            "items": [
-                {
                     "description": "Vía [LPDDR4_A_DM0] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 31.3,
-                        "y": 23.725
+                        "x": 22.225,
+                        "y": 20.8
                     },
-                    "uuid": "e7a88dd6-1f71-4f1c-9490-c87a09df1c89"
+                    "uuid": "b8f381a8-a629-4048-b3b1-b3c0f1852964"
                 },
                 {
                     "description": "Vía [LPDDR4_A_DM0] en F.Cu - B.Cu",
                     "pos": {
-                        "x": 31.3,
-                        "y": 23.725
+                        "x": 22.225,
+                        "y": 20.8
                     },
-                    "uuid": "efa9f4e5-5e68-4eb5-8a4f-046a08a49a8e"
+                    "uuid": "db01187f-3eea-499d-b747-5fd0884b4338"
                 }
             ],
             "severity": "warning",

@@ -102,7 +102,7 @@ static double distSegEdge(double px, double py, const Seg& s) {
 }
 
 static bool inBoard(double x, double y) {
-    return (x >= 0.45 && x <= 99.05 && y >= 0.45 && y <= 96.55);
+    return (x >= 0.45 && x <= 87.55 && y >= 0.45 && y <= 87.55);
 }
 
 // Returns: 0 = hard blocked (fixed obstacle or non-DDR or pad), 1 = free, 2 = soft blocked by DDR track/via
@@ -199,11 +199,11 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
                       bool soft_ddr = false, std::set<int>* blockers_out = nullptr) {
     out_segs.clear(); out_vias.clear();
     if (blockers_out) blockers_out->clear();
-    double pad_margin = 22.0;
+    double pad_margin = 30.0;
     double x0 = std::max(0.2, std::min(tk.x0, tk.x1) - pad_margin);
     double y0 = std::max(0.2, std::min(tk.y0, tk.y1) - pad_margin);
-    double x1 = std::min(99.3, std::max(tk.x0, tk.x1) + pad_margin);
-    double y1 = std::min(96.8, std::max(tk.y0, tk.y1) + pad_margin);
+    double x1 = std::min(87.8, std::max(tk.x0, tk.x1) + pad_margin);
+    double y1 = std::min(87.8, std::max(tk.y0, tk.y1) + pad_margin);
 
     int NX = (int)std::ceil((x1 - x0) / RES) + 2;
     int NY = (int)std::ceil((y1 - y0) / RES) + 2;
@@ -235,7 +235,8 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
     auto heur = [&](int x, int y, int l) -> float {
         int dx = std::abs(x - tx), dy = std::abs(y - ty);
-        return (float)(std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * 1.15f + ((tk.l1 >= 0 && l != tk.l1) ? 15.0f : 0.0f);
+        float hw = tk.is_ddr ? 1.25f : 4.0f;
+        return (float)(std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * hw + ((tk.l1 >= 0 && l != tk.l1) ? 15.0f : 0.0f);
     };
 
     std::priority_queue<PQItem, std::vector<PQItem>, std::greater<PQItem>> pq;
@@ -252,7 +253,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
     };
 
     int exp = 0;
-    const int MAX_EXP = 6000000;
+    const int MAX_EXP = 24000000;
     int32_t goal = -1;
     bool found = false;
 
@@ -266,7 +267,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
         int dist_s = std::max(std::abs(ux - sx), std::abs(uy - sy));
         int dist_t = std::max(std::abs(ux - tx), std::abs(uy - ty));
-        int step = (dist_s < 16 || dist_t < 16) ? 1 : ((dist_s > 28 && dist_t > 28 && ux % 4 == 0 && uy % 4 == 0) ? 4 : 2);
+        int step = (dist_s < 40 || dist_t < 40) ? 1 : ((dist_s > 60 && dist_t > 60 && ux % 4 == 0 && uy % 4 == 0) ? 4 : 2);
         uint8_t pd = pdir[u];
 
         for (int d = 0; d < 8; ++d) {

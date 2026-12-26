@@ -2,7 +2,7 @@
 
 **Standalone Modular Cyberpunk Groovebox & Synthesizer** combining the **Elektron Syntakt** hands-on workflow (8 parameter encoders + 16-step sequencer + MIDI IN/OUT + Stereo Audio Out) with an **M-VAVE FM1-inspired modular software architecture** (hot-swappable DSP synthesis "machines"), powered by **Rockchip RK3566 + 2 GB LPDDR4X + RK817-5**.
 
-Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and re-engineered from the ground up as a **6-layer 1.6 mm, Top-Side-Only PCBA** (`99.5 × 97.0 mm`, strictly `≤ 100 × 100 mm`) to slash JLCPCB prototype manufacturing costs by **~55%** (~$41–$45/unit in a 5-piece run vs. $94.64/unit on the original 8-layer dual-sided board).
+Forked from [Replicant-Recompiled-Card](https://github.com/DanimanX/Replicant-Recompiled-Card) and re-engineered from the ground up as a **6-layer 1.6 mm, Top-Side-Only PCBA** (`88.0 × 88.0 mm` — `98 × 88 mm ≤ 100 × 100 mm` even with JLCPCB PCBA edge rails!) to slash JLCPCB prototype manufacturing costs by **37.8%** (**$294.54** for 5 units / **$58.91 per synth** vs. $473.20 / $94.64 on the original 8-layer dual-sided board).
 
 > **Author:** Daniel Rojas ([DanimanX](https://github.com/DanimanX)) · **License:** [MIT](LICENSE)
 > **Support this project:** [PayPal](https://paypal.me/DanimanX?locale.x=en_US&country.x=CL)
@@ -46,7 +46,7 @@ flowchart LR
   - **8× EC11 Rotary Encoders** with push-switch (`ENC1..ENC8`, 2×4 grid, DNP for DIY soldering to eliminate JLCPCB hand-soldering fees)
   - **24× SMD Tactile Keys** (`K1..K24`: 16 step sequencer trigs + 8 transport/function keys) in a **4×6 diode-isolated N-key rollover matrix** using JLCPCB Basic parts (`TS-1187A-B-A-B` `C318884` + `1N4148WS` `C2128`)
 - **PCB Verification (`KiCad 10.0.9`):**
-  - **6 layers (`JLC06161H-3313`, 1.6 mm), `99.5 × 97.0 mm`**, ENIG + Epoxy Filled & Capped vias (POFV)
+  - **6 layers (`JLC06161H-3313`, 1.6 mm), `88.0 × 88.0 mm`** (`98 × 88 mm` with PCBA edge rails), ENIG + Epoxy Filled & Capped vias (POFV)
   - **0 ERC errors · 0 DRC errors · 0 unconnected nets (499/499 routed, 68/68 LPDDR4X routed) · 0 schematic parity errors**
   - **100% Top-Side (`F.Cu`) SMD placement** — **34 unique BOM lines, 213 placed parts**, 0 bottom-side placements, 0 THT hand-soldering fees
 
@@ -56,12 +56,12 @@ flowchart LR
 
 | Cost Driver | Original 8L Dual-Side Quote | ReplicantSynth 6L Top-Side (Verified Live Quote) | Savings |
 |---|---:|---:|---:|
-| **PCB Fabrication (5 pcs)** | $141.33 (8L, 1.2 mm, Impedance ±10%) | **$57.70** (6L, 1.6 mm, Green, ENIG, Epoxy Filled & Capped) | **-$83.63** |
+| **PCB Fabrication (5 pcs)** | $141.33 (8L, 1.2 mm, Impedance ±10%) | **$49.60** (6L, 1.6 mm, `88×88 mm` Special Offer, ENIG, POFV) | **-$91.73** |
 | **PCBA Setup + Stencil + Fixture** | $84.58 (Both Sides + Fixture) | **$34.02** (Top-Side Only, 1 stencil, $0 fixture) | **-$50.56** |
 | **Feeders Loading Fee** | $71.30 (48 unique parts) | **$52.70** (34 unique parts, Audio shares MIDI jack) | **-$18.60** |
 | **Components (with consigned `U2` RAM)** | $141.30 | **$128.80** (`U2` at $0.00 consigned, 0 shortages) | **-$12.50** |
 | **X-Ray + SMT + Hand-Soldering + Pack** | $34.69 (incl. $4.17 THT) | **$29.42** ($0.00 hand-soldering) | **-$5.27** |
-| **Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **$302.64** (**$60.53 / synth**) | **-$170.56 (-36.0%)** |
+| **Total (5 units, excl. shipping)** | **$473.20** ($94.64 / board) | **$294.54** (**$58.91 / synth**) | **-$178.66 (-37.8%)** |
 
 Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
 - [`ReplicantSynth_v1.0_6L_gerbers.zip`](hardware/jlcpcb/ReplicantSynth_v1.0_6L_gerbers.zip)
@@ -73,7 +73,7 @@ Ready-to-upload JLCPCB manufacturing files are in [`hardware/jlcpcb/`](hardware/
 
 ## 3D-Printable Enclosure (`hardware/shell/`)
 
-Parametric two-piece desktop/pocket enclosure aligned 1:1 with the `99.5 × 97.0 mm` PCB, featuring a recessed bezel for the **2.0" IPS TFT (`ST7789`)**, 8 encoder cutouts, 24 keycap openings, rear I/O ports (USB-C, microSD, MIDI IN/OUT, Stereo Audio Out, Power), passive RK3566 cooling vents, M2.5 corner screw bosses, and an internal LiPo battery bay.
+Parametric two-piece desktop/pocket enclosure aligned 1:1 with the `88.0 × 88.0 mm` PCB, featuring a recessed bezel for the **2.0" IPS TFT (`ST7789`)**, 8 encoder cutouts, 24 keycap openings, rear I/O ports (USB-C, MIDI IN/OUT, Stereo Audio Out, Power), left-edge microSD slot, passive RK3566 cooling vents, M2.5 corner screw bosses, and an internal LiPo battery bay.
 
 - [`replicant_synth_front.stl`](hardware/shell/replicant_synth_front.stl) — Top control panel
 - [`replicant_synth_back.stl`](hardware/shell/replicant_synth_back.stl) — Bottom tray & LiPo battery bay

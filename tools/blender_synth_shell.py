@@ -20,8 +20,8 @@ MEDIA_DIR = ROOT / "docs" / "media"
 SHELL_DIR.mkdir(parents=True, exist_ok=True)
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 
-# Exact PCB & enclosure dimensions (mm) — 1:1 with tools/gen_pcb.py
-PCB_W, PCB_H, PCB_T = 99.5, 97.0, 1.6
+# Exact PCB & enclosure dimensions (mm) — 1:1 with tools/gen_pcb.py (88x88 mm compact promo edition)
+PCB_W, PCB_H, PCB_T = 88.0, 88.0, 1.6
 WALL = 3.0
 CLR = 0.4
 OX = WALL + CLR         # 3.4 mm
@@ -101,36 +101,37 @@ def build_front_shell():
     def py(pcb_y):
         return OUT_H - (OY + pcb_y)
 
-    disp_cx = OX + 25.4
-    disp_cy = py(29.5)
+    disp_cx = OX + 20.5
+    disp_cy = py(27.5)
     bool_op(front, make_box("cut_disp", disp_cx - 20.4, disp_cy - 15.3, FRONT_Z - TOP_WALL - 0.5, 40.8, 30.6, TOP_WALL + 1.5))
     bool_op(front, make_box("cut_disp_recess", disp_cx - 23.0, disp_cy - 18.2, FRONT_Z - TOP_WALL - 0.8, 46.0, 36.4, 1.8))
 
     # 8x EC11 Rotary Encoders (2x4 Syntakt grid, D=7.6 mm)
     for i in range(8):
         col, row = i % 4, i // 4
-        ex = OX + 45.0 + col * 14.5
-        ey = py(42.5 + row * 17.6)
+        ex = OX + 34.5 + col * 14.3
+        ey = py(39.5 + row * 17.6)
         bool_op(front, make_cyl(f"cut_enc_{i}", ex, ey, FRONT_Z - TOP_WALL - 1.0, 3.8, TOP_WALL + 2.0))
 
-    # 24x Syntakt Keys (3 rows x 8 cols, 7.2 x 7.2 mm cutouts)
+    # 24x Syntakt Keys (3 rows x 8 cols, 7.0 x 7.0 mm cutouts)
     for row in range(3):
         for col in range(8):
-            kx = OX + 9.0 + col * 11.6
-            ky = py(74.0 + row * 9.8)
-            bool_op(front, make_box(f"cut_k_{row}_{col}", kx - 3.6, ky - 3.6, FRONT_Z - TOP_WALL - 1.0, 7.2, 7.2, TOP_WALL + 2.0))
+            kx = OX + 6.5 + col * 10.6
+            ky = py(67.5 + row * 8.2)
+            bool_op(front, make_box(f"cut_k_{row}_{col}", kx - 3.5, ky - 3.5, FRONT_Z - TOP_WALL - 1.0, 7.0, 7.0, TOP_WALL + 2.0))
 
     # Rear I/O cutouts along Y = OUT_H wall
     rear_ports = [
-        (OX + 7.2, 11.5, 5.2),   # USB-C
-        (OX + 21.0, 16.0, 4.2),  # microSD
-        (OX + 50.5, 7.4, 6.2),   # MIDI IN
-        (OX + 64.0, 7.4, 6.2),   # MIDI OUT
-        (OX + 77.5, 7.4, 6.2),   # AUDIO OUT
-        (OX + 91.0, 6.0, 4.2),   # POWER
+        (OX + 30.5, 11.5, 5.2),  # USB-C
+        (OX + 44.0, 7.4, 6.2),   # MIDI IN
+        (OX + 56.0, 7.4, 6.2),   # MIDI OUT
+        (OX + 68.0, 7.4, 6.2),   # AUDIO OUT
+        (OX + 80.0, 6.0, 4.2),   # POWER
     ]
     for idx, (px, pw, ph) in enumerate(rear_ports):
         bool_op(front, make_box(f"cut_io_{idx}", px - pw / 2, OUT_H - WALL - 0.5, -0.5, pw, WALL + 1.2, ph + 0.5))
+    # Left-edge microSD cutout (at Y = py(16.5))
+    bool_op(front, make_box("cut_sd_left", -0.5, py(16.5) - 8.0, -0.5, WALL + 1.2, 16.0, 4.5))
 
     return front
 
@@ -151,8 +152,8 @@ def build_back_shell():
         bool_op(back, make_box(f"vent_{i}", OX + 14.0, OUT_H - (OY + 22.0 + i * 4.0), -0.5, 28.0, 1.4, BOT_WALL + 1.5))
 
     # Rear I/O relief notches
-    for idx, (px, pw) in enumerate([(OX + 7.2, 11.5), (OX + 21.0, 16.0), (OX + 50.5, 7.4),
-                                    (OX + 64.0, 7.4), (OX + 77.5, 7.4), (OX + 91.0, 6.0)]):
+    for idx, (px, pw) in enumerate([(OX + 30.5, 11.5), (OX + 44.0, 7.4),
+                                    (OX + 56.0, 7.4), (OX + 68.0, 7.4), (OX + 80.0, 6.0)]):
         bool_op(back, make_box(f"bio_{idx}", px - pw / 2, OUT_H - WALL - 0.5, BACK_Z - 2.4, pw, WALL + 1.2, 3.0))
 
     return back
@@ -322,7 +323,7 @@ def setup_render_scene(front, back, exploded=False):
 
     # 2.0" IPS TFT Display panel (UV mapped)
     disp_z = (dz_front + FRONT_Z - TOP_WALL - 0.1) if not exploded else (dz_front - 6.0)
-    disp_cx, disp_cy = OX + 25.4, py(29.5)
+    disp_cx, disp_cy = OX + 20.5, py(27.5)
     tft_glass = make_box("IPS_TFT_2in", disp_cx - 20.4, disp_cy - 15.3, disp_z, 40.8, 30.6, 1.4)
     # Assign clean top-face UVs
     uv_layer = tft_glass.data.uv_layers.new(name="UVMap")
@@ -336,8 +337,8 @@ def setup_render_scene(front, back, exploded=False):
     knob_z = (dz_front + FRONT_Z + 0.5) if not exploded else (dz_front + FRONT_Z + 8.0)
     for i in range(8):
         col, row = i % 4, i // 4
-        ex = OX + 45.0 + col * 14.5
-        ey = py(42.5 + row * 17.6)
+        ex = OX + 34.5 + col * 14.3
+        ey = py(39.5 + row * 17.6)
         k = make_cyl(f"Knob_{i}", ex, ey, knob_z, 4.9, 10.5, 32)
         k.data.materials.append(mat_knob)
         ring = make_cyl(f"KnobRing_{i}", ex, ey, knob_z + 9.8, 4.95, 0.85, 32)
@@ -347,8 +348,8 @@ def setup_render_scene(front, back, exploded=False):
     key_z = (dz_front + FRONT_Z - 0.5) if not exploded else (dz_pcb + PCB_T + 2.0)
     for row in range(3):
         for col in range(8):
-            kx = OX + 9.0 + col * 11.6
-            ky = py(74.0 + row * 9.8)
+            kx = OX + 6.5 + col * 10.6
+            ky = py(67.5 + row * 8.2)
             kc = make_box(f"Keycap_{row}_{col}", kx - 3.3, ky - 3.3, key_z, 6.6, 6.6, 3.6)
             kc.data.materials.append(mat_key)
             led = make_box(f"KeyLED_{row}_{col}", kx - 2.2, ky + 1.8, key_z + 3.4, 4.4, 0.9, 0.35)

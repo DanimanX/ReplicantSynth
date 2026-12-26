@@ -18,8 +18,8 @@
 #include <string>
 #include <vector>
 
-static constexpr double X0 = 15.0;
-static constexpr double Y0 = 12.0;
+static constexpr double X0 = 5.75;
+static constexpr double Y0 = 9.0;
 static constexpr double RES = 0.050; // 50 um grid (4x smaller, exact for U1 outer & U2 Y, 0.025 mm snap inside BGA pads)
 static constexpr int NX = 680;       // x in [15.0, 49.0]
 static constexpr int NY = 560;       // y in [12.0, 40.0]
@@ -43,8 +43,8 @@ inline int idx2(int x, int y) { return y * NX + x; }
 // U1 & U2 BGA regions (0.095 mm neck-down inside BGA, full 0.14 / 0.12 mm outside)
 inline bool inBGA(int gx, int gy) {
     double x = fromGX(gx), y = fromGY(gy);
-    if (x >= 20.5 && x <= 36.8 && y >= 28.3 && y <= 37.0) return true;
-    if (x >= 29.4 && x <= 44.6 && y >= 15.9 && y <= 25.9) return true;
+    if (x >= 11.25 && x <= 27.55 && y >= 25.3 && y <= 34.0) return true;
+    if (x >= 20.15 && x <= 35.35 && y >= 12.9 && y <= 22.9) return true;
     return false;
 }
 
