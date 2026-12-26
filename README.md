@@ -16,9 +16,43 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> **Wi-Fi prototype** — Current KiCad sources include a hand-soldered BL-R8188EU1 (RTL8188ETV) on USB_HOST3. See [assembly, checks and Linux configuration](docs/WIFI.md). Use only the [Wi-Fi manufacturing set](hardware/jlcpcb/wifi-prototype/) for this revision. Check the [U11 template](docs/U11.pdf) against a sample and review assembly clearances before ordering.
+## Micro HDMI prototype
+
+![Exploded view of the RR Card showing the front, PCB, rear frame, battery and lid](docs/media/exploded_hdmi.png)
+
+The [Micro HDMI design](hardware/hdmi/) adds a side-facing Type D port, twelve ESD protectors and a USB-powered HDMI supply. A right-angle JST-PH battery connector (J1) and the audio header (J3) sit on the back of the PCB. The three-piece enclosure gives the battery its own rear opening.
+
+| Cartridge | Installed in a Pocket model |
+|---|---|
+| [![Cartridge rotating through 360 degrees](docs/media/shell_spin_hdmi.gif)](docs/media/shell_preview_hdmi.png) | [![Cartridge rotating in a simplified Pocket model](docs/media/pocket_inserted_hdmi.gif)](docs/media/pocket_hdmi.png) |
+
+Select either animation for a larger still. The renders use the printable meshes. The console, battery and some component bodies are simplified. Colors are illustrative.
+
+**Engineering review only.** The design passes KiCad DRC and ERC error checks and two simulated insertion tests. The slot dimensions are estimates. A physical test must confirm connector access, including the HDMI cable with the cartridge inserted. HDMI output still needs software integration and hardware testing.
+
+| Front · J9 on the right | Rear · J1 and J3 |
+|---|---|
+| ![KiCad component side](docs/media/pcb_top_hdmi.png) | ![KiCad rear side with right-angle battery socket](docs/media/pcb_bottom_hdmi.png) |
+
+<details>
+<summary>Rotate the eight-layer PCB</summary>
+
+![Micro HDMI PCB rotation](docs/media/pcb_spin_hdmi.gif)
+
+</details>
+
+[KiCad project](hardware/hdmi/rr_card/) · [Print files](hardware/hdmi/HDMI_shell_print.zip) · [Fit checks](hardware/hdmi/review/POCKET_FIT.md) · [Factory review package](hardware/hdmi/HDMI_factory_review.zip) · [Assembly instructions](hardware/hdmi/review/ASSEMBLY.md)
+
+The HDMI BOM and placement file cover 212 parts. The Wi-Fi module and antenna require a separate factory operation. Keep the HDMI files together and use the older manufacturing sets only for their matching boards.
+
+<details>
+<summary>Previous Wi-Fi and v0.9 hardware</summary>
+
+> **Wi-Fi prototype** — The original KiCad sources include a hand-soldered BL-R8188EU1 (RTL8188ETV) on USB_HOST3. See [assembly, checks and Linux configuration](docs/WIFI.md). Use only the [Wi-Fi manufacturing set](hardware/jlcpcb/wifi-prototype/) for this revision. Check the [U11 template](docs/U11.pdf) against a sample and review assembly clearances before ordering.
 >
 > Released baseline: **v0.9 — 8-layer PCB 100% routed (416 / 416 nets, 0 DRC errors) with dual 3.5 mm TRS MIDI IN/OUT (MMA Type A on UART8) + 705068 2500 mAh LiPo shell + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
+
+</details>
 
 ## How it works
 
@@ -41,7 +75,7 @@ Details: [docs/HARDWARE.md](docs/HARDWARE.md) (pin map, power, footprint, bring-
 Fully documented and widely used: public datasheet, public RK817/RK809 PMIC datasheets, mainline Linux support, and public
 reference schematics (Radxa Zero 3W, Radxa CM3, Pine64 SOQuartz/PineNote). LPDDR4/LPDDR4X is supported and is what the public RK3566 boards use, so the memory wiring has direct references.
 
-## Design status & remaining bring-up items
+## Baseline design status & remaining bring-up items
 
 - [x] **Memory:** One **LPDDR4X** package, **CXMT `CXDB4CBAM-MK-A`** (alt: **`CXDB4ABAM-MK`**, 2 GB 1-rank, 200-ball FBGA, LCSC `C20598565`), 68/68 DRAM nets routed with differential pairs on 8L stackup. Details: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md). **Note:** `CXDB4CBAM-MK-A` (`C20598565`) has **no stock at JLCPCB**, so it must be supplied by the customer (consignment / parts-sourced-by-customer) for PCBA. The JLCPCB BOM (`hardware/jlcpcb/bom_jlcpcb.csv`) has been corrected (LCSC codes re-checked, U9 now Toshiba TLP2361, C95/C96 now 22 µF `C59461`).
   - *Optional:* **Rayson `RS512M32LO4D1BDS-46IT`** (2 GB 1-rank, 200-ball FBGA, -40 to +95 °C). Its [datasheet](https://file.huaqiu.com/web2/M00/49/EB/poYBAGKjFoGAKRq9AHUfazciCho348.pdf) ball map, package and voltages match the current design, so no PCB change is needed. Not yet tested on hardware; the JLCPCB BOM still lists the CXMT part.
@@ -78,6 +112,9 @@ arm/           Minimal RK3566 Linux image (Buildroot + DTS + Docker builder) & P
 
 GPL-3.0 (see `LICENSE`).
 
+<details>
+<summary>Earlier hardware gallery and v0.9 routing notes</summary>
+
 ## 3D-Printable Cartridge Shell · Wi-Fi prototype
 
 ![3D Cartridge Shell Preview](docs/media/shell_preview_v09.png)
@@ -111,3 +148,5 @@ Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tool
 - **Routing completeness:** **416 / 416 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`), **MIDI IN/OUT (`UART8_M0`)**, and all **348 / 348 power & signal nets** closed.
 - **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).
 - **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.9_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (185 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565`, dual 3.5 mm TRS MIDI jacks, and auto-power-on `BSS138` circuit; 705068 LiPo battery excluded from BOM), `cpl_jlcpcb.csv` (185 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+
+</details>

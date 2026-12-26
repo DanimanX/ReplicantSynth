@@ -1,0 +1,5 @@
+(footprint "D_DOWO_PESD0201V05" (version 20241229)(generator pcbnew)(layer "F.Cu") (attr smd)
+ (fp_rect (start -0.42 -0.265)(end 0.42 0.265)(stroke(width 0.05)(type default))(fill no)(layer "F.CrtYd"))
+ (fp_rect (start -0.3 -0.15)(end 0.3 0.15)(stroke(width 0.04)(type default))(fill no)(layer "F.Fab"))
+ (pad "1" smd rect (at -0.19 0 0)(size 0.23 0.30)(layers "F.Cu" "F.Mask" "F.Paste") )
+ (pad "2" smd rect (at 0.19 0 0)(size 0.23 0.30)(layers "F.Cu" "F.Mask" "F.Paste") ))

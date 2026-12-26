@@ -4,6 +4,7 @@
   - bom_jlcpcb.csv  (JLCPCB PCBA BOM with LCSC part numbers)
   - cpl_jlcpcb.csv  (JLCPCB Pick & Place / CPL from kicad-cli export pos)
   - drc_report.json (KiCad DRC snapshot)
+Add --hdmi for the separate Micro HDMI engineering review package.
 Usage (KiCad Python):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_jlcpcb.py
 """
@@ -19,6 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware" / "rr_card"
 PCB = HW / "rr_card.kicad_pcb"
 OUT = ROOT / "hardware" / "jlcpcb" / "wifi-prototype"
+HDMI = "--hdmi" in sys.argv
+if HDMI:
+    HW = ROOT / "hardware" / "hdmi" / "rr_card"
+    PCB = HW / "rr_card.kicad_pcb"
+    OUT = HW.parent / "review"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 if not Path(CLI).exists():
     CLI = "kicad-cli"
@@ -77,6 +83,21 @@ LCSC_MAP = {
     "33R": ("0402WGF330JTCE", "C25105"),
     "330R": ("0402WGF3300TCE", "C25104"),
 }
+
+if HDMI:
+    LCSC_MAP.update({
+        "JST-PH 2P (BAT +/-)": ("S2B-PH-K-S(LF)(SN)", "C173752"),
+        "Micro HDMI": ("467650301", "C563877"),
+        "1.62k 1%": ("0402WGF1621TCE", "C61897"),
+        "1.8k": ("0402WGF1801TCE", "C25871"),
+        "18k": ("0402WGF1802TCE", "C25762"),
+        "PESD0201V05": ("PESD0201V05", "C19626253"),
+        "ESD130-B1-W0201": ("ESD130B1W0201E6327XTSA1", "C672215"),
+        "TPS22948": ("TPS22948DCKR", "C1849487"),
+        "1uF 10V": ("CL05A105KP5NNNC", "C14445"),
+        "18nF": ("0402B183K160CT-C", "C2991367"),
+    })
+
 
 def natural_key(ref: str):
     m = re.match(r"([A-Za-z]+)(\d+)", ref)
@@ -144,7 +165,8 @@ def export(tmp):
     ], check=True)
 
     # Zip Gerbers + Drills
-    zip_path = OUT / "ReplicantRecompiledCard_wifi_prototype_8L_gerbers.zip"
+    revision = "HDMI_DRAFT" if HDMI else "wifi_prototype"
+    zip_path = OUT / f"ReplicantRecompiledCard_{revision}_8L_gerbers.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(gerb_dir.iterdir()):
             if f.is_file():
@@ -173,6 +195,8 @@ def export(tmp):
         for (val, fpname), refs in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][0])):
             refs_sorted = sorted(refs, key=natural_key)
             mpn, lcsc = LCSC_MAP.get(val, (val, ""))
+            if HDMI and not lcsc:
+                raise SystemExit(f"Missing LCSC code for {refs_sorted}")
             w.writerow([val, ",".join(refs_sorted), fpname, mpn, lcsc, len(refs_sorted)])
     print(f"Created {bom_path} ({len(groups)} BOM lines, {sum(len(v) for v in groups.values())} parts)")
 

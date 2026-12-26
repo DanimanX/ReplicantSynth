@@ -7,7 +7,6 @@ import math, shutil, struct, subprocess
 from pathlib import Path
 import numpy as np
 import manifold3d as m3d
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SHELL_DIR = ROOT / "hardware" / "shell"
@@ -49,8 +48,8 @@ def rounded_box_xy(w, h, t, r=5.0, segs=12):
     return m3d.Manifold.extrude(cs, t)
 
 
-def build_pocket_parts():
-    """Accurate Analogue Pocket dimensions: 88.0 x 149.0 x 22.0 mm (centered in X around 44.0).
+def build_pocket_parts(raw=False):
+    """Approximate legacy Pocket model: 88.0 x 149.0 x 22.0 mm (centered in X around 44.0).
     Coordinate frame:
       X: 0 .. 88.0 mm (left to right looking at front screen)
       Y: 0 .. 149.0 mm (bottom to top)
@@ -99,6 +98,8 @@ def build_pocket_parts():
     ctrl.append(box(-0.8, 62.0, 9.0, 1.5, 14.0, 4.0))
     controls = m3d.Manifold.batch_boolean(ctrl, m3d.OpType.Add)
 
+    if raw:
+        return body, controls, screen
     return [
         (manifold_to_tris(body),     (30, 33, 42),   0.20),  # Matte dark Analogue Pocket shell
         (manifold_to_tris(controls), (50, 55, 68),   0.28),  # Graphite buttons & L/R triggers
@@ -185,10 +186,12 @@ def render_scene(parts, w=540, h=640, rx=-14, ry=0, rz=0, scale_fill=0.80):
             if np.any(upd):
                 sub_z[upd] = z_interp[upd]
                 img[miny:maxy+1, minx:maxx+1][upd] = col[i]
+    from PIL import Image
     return Image.fromarray(img)
 
 
 def main():
+    from PIL import Image
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     parts = build_pocket_parts()
 
