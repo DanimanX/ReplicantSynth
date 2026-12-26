@@ -47,6 +47,9 @@ placements, U2 consignment and orientation in the assembly preview. Fit J1, J9
 and ENC1–ENC8 separately. TP1 (UART2_TX) and TP2 (UART2_RX) are 0.30 mm exposed
 bottom contacts over filled vias and need no parts.
 
+- **Crystal `Y2` reconciled:** BOM MPN updated to Seiko Epson **`Q13FC1350000400`** (FC-135, 32.768 kHz, 12.5 pF, SMD3215-2P `3.2 × 1.5 mm`, LCSC **`C32346`**), matching the PCB footprint `Crystal_SMD_3215-2Pin_3.2x1.5mm` and the 22 pF load capacitors (`C_L ≈ 13 pF`).
+- **Display header `J9` & 3D shell matched to 2.0" IPS TFT breakout:** `J9` pinout matches the 8-pin SPI breakout module 1:1 (`1: GND, 2: VCC_3V3, 3: SCL, 4: SDA, 5: RES, 6: DC, 7: CS, 8: BL`). The 3D-printable enclosure (`hardware/shell/*.stl`) is sized for the full `37.50 × 58.04 × 6.5 mm` module (`30.6 × 40.8 mm` active area) with all mechanical clearances verified by `tools/synth_fit.py`.
+
 # Historical datasheet validation (2026-12-04)
 
 Primary sources used: **RK3566 Datasheet Rev 1.0** (Pine64 mirror), **RK817 Datasheet Rev 1.01**, **RK809 Datasheet Rev 1.01** (reference only),

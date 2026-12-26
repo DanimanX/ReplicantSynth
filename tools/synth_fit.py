@@ -4,15 +4,16 @@ import math
 from sch import parse, find
 
 PCB = Path(__file__).resolve().parents[1] / "hardware/synth/replicant_synth.kicad_pcb"
-DISPLAY = (15.55, 30.0)
+# 2.0" IPS TFT 240x320 SPI breakout module (37.50 x 58.04 mm PCB, 6.5 mm max height, 30.6 x 40.8 mm AA)
+DISPLAY = (14.0, 29.87)
 ACTIVE = (30.6, 40.8)
-PANEL = (34.0, 44.0)
-PANEL_BOTTOM = 8.1
-PANEL_HEIGHT = 2.0
+PANEL = (37.5, 58.04)
+PANEL_BOTTOM = 7.2
+PANEL_HEIGHT = 6.5
 BODY_HEIGHT = 6.5
 BORE = 3.8
 KNOB = 4.95
-FRONT_Z = 11.8
+FRONT_Z = 14.0
 KNOB_LIFT = 0.6
 POCKET_GAP = 0.2
 
@@ -46,7 +47,7 @@ def validate(parts):
         "Active area to rotating cap": min(clearance(p, ACTIVE, KNOB) for p in axes),
         "Panel underside to encoder body": PANEL_BOTTOM - BODY_HEIGHT,
         "Between adjacent knobs": min(math.dist(a, b) for i, a in enumerate(axes) for b in axes[:i]) - 2*KNOB,
-        "Panel to J9 header": parts["J9"][1] - 1.27 - DISPLAY[1] - PANEL[1]/2,
+        "Module bottom header to J9 Y alignment": 0.5 - abs((DISPLAY[1] + PANEL[1]/2 - 1.39) - parts["J9"][1]),
     }
     for name, value in margins.items():
         print(f"{name} = {value:.2f} mm")

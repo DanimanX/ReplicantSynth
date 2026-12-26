@@ -32,9 +32,10 @@ MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 PCB_W, PCB_H, PCB_T = 88.0, 88.0, 1.6
 WALL = 3.0
 CLR = 0.4
-OX = WALL + CLR         # 3.4 mm
-OY = WALL + CLR         # 3.4 mm
-OUT_W = PCB_W + 2 * OX
+OX = 8.4                # Extra 5.0 mm left bezel to fully enclose 37.50x58.04 mm TFT breakout PCB
+OX_R = WALL + CLR       # 3.4 mm right margin
+OY = WALL + CLR         # 3.4 mm top/bottom margin
+OUT_W = OX + PCB_W + OX_R
 OUT_H = PCB_H + 2 * OY
 BACK_Z = 12.5
 TOP_WALL = 2.2
@@ -110,17 +111,19 @@ def build_front_shell():
     # Hollow interior leaving TOP_WALL roof
     bool_op(front, make_box("cut_cav", WALL, WALL, -0.5, OUT_W - 2 * WALL, OUT_H - 2 * WALL, FRONT_Z - TOP_WALL + 0.5))
 
-    # Leave a lip around the portrait glass and mill a pocket into the left wall.
+    # Leave a lip around the portrait glass and mill a pocket for the 37.50x58.04x6.5 mm TFT breakout module.
     x, y = center(DISPLAY)
-    bool_op(front, make_box("window", x-ACTIVE[0]/2, y-ACTIVE[1]/2, 9, *ACTIVE, 4))
+    z_cut = FRONT_Z - TOP_WALL - 1.0
+    h_cut = TOP_WALL + 2.5
+    bool_op(front, make_box("window", x-ACTIVE[0]/2, y-ACTIVE[1]/2, z_cut, *ACTIVE, h_cut))
     bool_op(front, make_box("pocket", x-PANEL[0]/2-POCKET_GAP, y-PANEL[1]/2-POCKET_GAP, PANEL_BOTTOM-POCKET_GAP,
                              PANEL[0]+2*POCKET_GAP, PANEL[1]+2*POCKET_GAP, PANEL_HEIGHT+2*POCKET_GAP))
     for i in range(1, 9):
-        bool_op(front, make_cyl("shaft", *center(PARTS[f"ENC{i}"]), 9, BORE, 4, 64))
+        bool_op(front, make_cyl("shaft", *center(PARTS[f"ENC{i}"]), z_cut, BORE, h_cut, 64))
     for i in range(1, 25):
-        x, y = center(PARTS[f"K{i}"])
-        bool_op(front, make_box("key", x-3.5, y-3.5, 9, 7, 7, 4))
-    bool_op(front, make_cyl("power", *center(PARTS["SW1"]), 9, 2.8, 4))
+        kx, ky = center(PARTS[f"K{i}"])
+        bool_op(front, make_box("key", kx-3.5, ky-3.5, z_cut, 7, 7, h_cut))
+    bool_op(front, make_cyl("power", *center(PARTS["SW1"]), z_cut, 2.8, h_cut))
     # Rear I/O cutouts along Y = OUT_H wall
     rear_ports = [
         (OX + 30.5, 11.5, 5.2),  # USB-C
@@ -131,8 +134,8 @@ def build_front_shell():
     ]
     for idx, (px, pw, ph) in enumerate(rear_ports):
         bool_op(front, make_box(f"cut_io_{idx}", px - pw / 2, OUT_H - WALL - 0.5, -0.5, pw, WALL + 1.2, ph + 0.5))
-    # Left-edge microSD cutout (at Y = center(PARTS["J6"])[1])
-    bool_op(front, make_box("cut_sd_left", -0.5, center(PARTS["J6"])[1] - 8.0, -0.5, WALL + 1.2, 16.0, 4.5))
+    # Left-edge microSD cutout (at Y = center(PARTS["J6"])[1], cut through extended left wall)
+    bool_op(front, make_box("cut_sd_left", -0.5, center(PARTS["J6"])[1] - 8.0, -0.5, OX + 1.2, 16.0, 4.5))
 
     return front
 

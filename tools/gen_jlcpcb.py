@@ -35,7 +35,7 @@ LCSC_MAP = {
     "1N4148WS": ("1N4148WS", "C2128"),
     # Crystals
     "24 MHz": ("X322524MLB4SI", "C5210646"),
-    "32.768 kHz": ("MC-146 32.7680KA-A3", "C32346"),
+    "32.768 kHz": ("Q13FC1350000400", "C32346"),  # Seiko Epson FC-135 32.768kHz 12.5pF SMD3215-2P (3.2x1.5mm)
     # Connectors & Switches (100% SMD Top-Side! Audio Out shares MIDI TRS jack feeder!)
     "USB-C": ("TYPE-C-31-M-12", "C165948"),
     "microSD": ("DM3AT-SF-PEJM5", "C114218"),

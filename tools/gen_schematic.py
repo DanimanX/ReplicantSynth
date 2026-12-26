@@ -308,7 +308,7 @@ def sheet_ui():
     # 8-pin SPI Display Header (DNP at JLCPCB; fits 2.0" ST7789 IPS TFT or 1.3"/2.42" SH1106/SSD1309 OLED)
     pg.dnp_next = True
     pg.put("Connector_Generic:Conn_01x08", "J9", "DISPLAY SPI 2.0in ST7789", FP["hdr8"], 20, 25, 1,
-           {"1": "VCC_3V3", "2": "GND", "3": "DISP_SCLK", "4": "DISP_MOSI",
+           {"1": "GND", "2": "VCC_3V3", "3": "DISP_SCLK", "4": "DISP_MOSI",
             "5": "DISP_RST", "6": "DISP_DC", "7": "DISP_CS", "8": "DISP_BL"})
     pg.dnp_next = False
     pg.C("100nF", "VCC_3V3", "GND", 55, 25)

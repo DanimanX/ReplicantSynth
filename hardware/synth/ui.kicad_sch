@@ -1340,7 +1340,7 @@
 			)
 		)
 	)
-	(global_label "VCC_3V3"
+	(global_label "GND"
 		(shape bidirectional)
 		(at 20.32 25.40 180)
 		(fields_autoplaced yes)
@@ -1361,7 +1361,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "VCC_3V3"
 		(shape bidirectional)
 		(at 20.32 27.94 180)
 		(fields_autoplaced yes)
