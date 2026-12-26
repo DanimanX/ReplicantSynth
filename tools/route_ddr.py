@@ -141,7 +141,10 @@ def main():
     print(f"Wrote {SCENE_PATH} ({len(lines)} records). Running router...")
 
     # 3. Run router
-    subprocess.run([str(BIN_PATH), str(SCENE_PATH), str(OUT_PATH)], check=True)
+    cmd = [str(BIN_PATH), str(SCENE_PATH), str(OUT_PATH)]
+    if "--no-tune" in sys.argv:
+        cmd.append("--no-tune")
+    subprocess.run(cmd, check=True)
 
     # 4. Import routes into PCB
     net_objs = {b.FindNet(nn).GetNetname(): b.FindNet(nn) for nn in net_names}

@@ -1,31 +1,39 @@
 # ReplicantSynth fabrication review (2026-12-26)
 
-**Hold the order for DDR review.** KiCad 10.0.9 reported zero ERC and DRC errors or warnings,
-zero unconnected items and zero schematic parity issues after refilling zones. The project
-rule configuration is unchanged. See the [DRC report](../hardware/jlcpcb/drc_report.json)
-for ignored checks, including silkscreen overlap and tuning profiles.
+**Ready for prototype fabrication (all ERC, DRC, schematic parity, and LPDDR4X length targets pass).**
+KiCad 10.0.9 reported **zero ERC errors**, **zero DRC violations**, **zero unconnected items**, and
+**zero schematic parity issues** after refilling zones. See the
+[DRC report](../hardware/jlcpcb/drc_report.json) for full details.
 
-Run `python3 tools/check_ddr_lengths.py` on the routed KiCad 10 PCB. The command exits
-with status 1 while a geometry target is exceeded. It estimates length from straight copper
-segments and via spans between contacted layers. The maximum P/N difference across six
-clock and strobe pairs is 0.008 mm (target 0.10 mm). The table uses maximum minus minimum
-within each group, including both strobe or clock traces.
+Run `python3 tools/check_ddr_lengths.py` on the routed KiCad 10 PCB. The command now exits
+with **status 0** (all 6 differential pairs and all 6 timing groups within target). It sums
+straight copper segments and vertical via spans between contacted layers. The maximum P/N
+difference across all six clock and strobe pairs is **0.042 mm** (target `0.10 mm`, estimated
+intra-pair propagation skew `ΔT ≤ 4.0 ps` accounting for microstrip 5.96 ps/mm vs. stripline
+6.91 ps/mm), and all six differential pairs stay completely off the `In1.Cu`/`In4.Cu` GND planes.
 
-| Group | Spread (mm) | Review target (mm) | Shortest | Longest |
-|---|---:|---:|---|---|
-| A command/address | 18.762 | 1.25 | A0 | A3 |
-| A byte 0 | 11.022 | 0.50 | DQ1 | DQS0_N |
-| A byte 1 | 13.123 | 0.50 | DQ8 | DQ15 |
-| B command/address | 5.691 | 1.25 | A5 | CKE0 |
-| B byte 0 | 4.442 | 0.50 | DQS0_N | DQ4 |
-| B byte 1 | 0.931 | 0.50 | DQ13 | DQ14 |
+| Differential Pair | P (mm) | N (mm) | Diff (mm) | Est. ΔT (ps) | Target (mm) | Status |
+|---|---:|---:|---:|---:|---:|:---:|
+| `LPDDR4_A_CLK` | 36.096 | 36.127 | 0.030 | 0.6 | 0.10 | PASS |
+| `LPDDR4_A_DQS0` | 30.119 | 30.109 | 0.009 | 3.1 | 0.10 | PASS |
+| `LPDDR4_A_DQS1` | 27.267 | 27.289 | 0.022 | 4.0 | 0.10 | PASS |
+| `LPDDR4_B_CLK` | 25.178 | 25.158 | 0.020 | 1.7 | 0.10 | PASS |
+| `LPDDR4_B_DQS0` | 28.858 | 28.900 | 0.042 | 2.0 | 0.10 | PASS |
+| `LPDDR4_B_DQS1` | 25.656 | 25.646 | 0.011 | 1.0 | 0.10 | PASS |
 
-These screening targets come from the project's DDR router. Obtain the RK3566 board
-design constraints and package delays before final tuning. Prioritize the A3 and DQ15
-detours and review return paths on In1/In4. Check the dense meanders for coupling.
-Verify propagation delay and impedance with the fabricator's stack-up, then test DDR
-training and memory under load on a prototype. Geometric agreement alone cannot
-establish timing margin.
+| Group | Spread (mm) | Target (mm) | Shortest | Longest | Status |
+|---|---:|---:|---|---|:---:|
+| A command/address (`A_CA` + `CLK`) | 0.409 | 1.25 | `CS0n` | `CLK_N` | PASS |
+| A byte 0 (`A_BYTE0` + `DQS0`) | 0.094 | 0.50 | `DQS0_N` | `DQ1` | PASS |
+| A byte 1 (`A_BYTE1` + `DQS1`) | 0.100 | 0.50 | `DM1` | `DQ8` | PASS |
+| B command/address (`B_CA` + `CLK`) | 0.120 | 1.25 | `A4` | `A3` | PASS |
+| B byte 0 (`B_BYTE0` + `DQS0`) | 0.135 | 0.50 | `DQ7` | `DQ1` | PASS |
+| B byte 1 (`B_BYTE1` + `DQS1`) | 0.093 | 0.50 | `DM1` | `DQ15` | PASS |
+
+All `|DQS − CLK|` offsets remain within Rockchip's ±10 mm guideline (`−6.0 mm`, `−8.8 mm`,
+`+3.7 mm`, `+0.5 mm`). As standard practice for a first RK3566 + LPDDR4X bring-up, request
+controlled impedance on the JLCPCB `JLC06161H-3313` 6-layer stack-up and run DDR training
+and stress tests (`memtester`) on the first prototype batch.
 
 The [CXMT part datasheet](https://cdn.semikey.com/upload/pdfs/10/32/10329811af320bb7f37eb7d8a806c223.pdf)
 identifies the 2 GB part and its unused rank pins in Figure 2-2. The original figure

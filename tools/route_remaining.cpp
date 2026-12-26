@@ -18,9 +18,9 @@ static constexpr double RES = 0.025; // 25 um fine resolution!
 static constexpr int NL = 6;         // 0=F.Cu, 1=In1.Cu, 2=In2.Cu, 3=In3.Cu, 4=In4.Cu, 5=B.Cu
 static constexpr double VIA_R = 0.13;          // 0.26 mm POFV via (0.055 mm annular ring >= 0.05 mm JLC 6L)
 static constexpr double VIA_H = 0.15;
-static constexpr double CLR_MIN = 0.092;       // > 0.090 mm JLCPCB 6L standard
-static constexpr double HOLE_TO_HOLE = 0.203;  // > 0.200 mm JLCPCB 6L standard
-static constexpr double HOLE_CLR = 0.135;      // > 0.150 mm KiCad DRC rule
+static constexpr double CLR_MIN = 0.092;       // > 0.090 mm KiCad DRC rule
+static constexpr double HOLE_TO_HOLE = 0.203;  // > 0.200 mm JLCPCB 6L & exact 0.400 mm U1 pitch!
+static constexpr double HOLE_CLR = 0.135;      // fits 0.400 mm U1 BGA channels cleanly
 
 struct Pad {
     int layer_mask;
@@ -235,7 +235,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
     auto heur = [&](int x, int y, int l) -> float {
         int dx = std::abs(x - tx), dy = std::abs(y - ty);
-        float hw = tk.is_ddr ? 1.25f : 4.0f;
+        float hw = tk.is_ddr ? 1.25f : 1.35f;
         return (float)(std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * hw + ((tk.l1 >= 0 && l != tk.l1) ? 15.0f : 0.0f);
     };
 
@@ -267,7 +267,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
         int dist_s = std::max(std::abs(ux - sx), std::abs(uy - sy));
         int dist_t = std::max(std::abs(ux - tx), std::abs(uy - ty));
-        int step = (dist_s < 40 || dist_t < 40) ? 1 : ((dist_s > 60 && dist_t > 60 && ux % 4 == 0 && uy % 4 == 0) ? 4 : 2);
+        int step = (dist_s < 40 || dist_t < 40) ? 1 : 2;
         uint8_t pd = pdir[u];
 
         for (int d = 0; d < 8; ++d) {
@@ -287,7 +287,8 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
             }
             if (!ok) continue;
 
-            float ng = g[u] + SC8[d] * step + ((pd < 8 && pd != d) ? 0.3f : 0.0f) + soft_pen;
+            float gnd_pen = (tk.is_ddr && (ul == 1 || ul == 4)) ? (1.5f * step) : 0.0f;
+            float ng = g[u] + SC8[d] * step + gnd_pen + ((pd < 8 && pd != d) ? 0.3f : 0.0f) + soft_pen;
             int32_t v = enc(vx, vy, ul);
             if (ng < g[v]) {
                 g[v] = ng; par[v] = u; pdir[v] = (uint8_t)d;
@@ -299,7 +300,8 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
             float vpen = (vr == 3) ? 1.0f : ((vr == 2) ? 45.0f : 28.0f);
             for (int nl = 0; nl < NL; ++nl) {
                 if (nl == ul) continue;
-                float ng = g[u] + vpen;
+                float gnd_vpen = (tk.is_ddr && (nl == 1 || nl == 4)) ? 12.0f : 0.0f;
+                float ng = g[u] + vpen + gnd_vpen;
                 int32_t v = enc(ux, uy, nl);
                 if (ng < g[v]) {
                     g[v] = ng; par[v] = u; pdir[v] = 8;

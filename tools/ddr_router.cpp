@@ -18,11 +18,11 @@
 #include <string>
 #include <vector>
 
-static constexpr double X0 = 5.75;
-static constexpr double Y0 = 9.0;
-static constexpr double RES = 0.050; // 50 um grid (4x smaller, exact for U1 outer & U2 Y, 0.025 mm snap inside BGA pads)
-static constexpr int NX = 680;       // x in [15.0, 49.0]
-static constexpr int NY = 560;       // y in [12.0, 40.0]
+static constexpr double X0 = 3.0;
+static constexpr double Y0 = 6.0;
+static constexpr double RES = 0.050; // 50 um grid
+static constexpr int NX = 760;       // x in [3.0, 41.0]
+static constexpr int NY = 640;       // y in [6.0, 38.0]
 static constexpr int NL = 4;         // 0=F.Cu, 1=In2.Cu, 2=In3.Cu, 3=B.Cu
 static constexpr int N2 = NX * NY;
 
@@ -86,8 +86,8 @@ struct NetRoute {
 
 // Spatial hash grid (0.5 mm x 0.5 mm buckets) for EXACT floating-point obstacle checks
 static constexpr double BSIZE = 0.5;
-static constexpr int BX = 72; // 36 mm / 0.5
-static constexpr int BY = 60; // 30 mm / 0.5
+static constexpr int BX = 80; // 40 mm / 0.5
+static constexpr int BY = 68; // 34 mm / 0.5
 inline int bIdx(int bx, int by) { return by * BX + bx; }
 inline int toBX(double x) { return std::max(0, std::min(BX - 1, (int)std::floor((x - X0) / BSIZE))); }
 inline int toBY(double y) { return std::max(0, std::min(BY - 1, (int)std::floor((y - Y0) / BSIZE))); }
@@ -420,10 +420,9 @@ inline void decState(int32_t s, int& x, int& y, int& l) {
     x = s % NX; int t = s / NX; y = t % NY; l = t / NY;
 }
 
-static bool routeNetPF(const DDRNet& net, NetRoute& out, float present_pen, int pref_layer, bool hard_mode) {
+static bool routeSegment(const DDRNet& net, int sx, int sy, int sl, int tx, int ty, int tl,
+                         NetRoute& out, float present_pen, int pref_layer, bool hard_mode, bool use_box_pen = true) {
     ++cur_stamp;
-    int sx = net.sx, sy = net.sy, sl = net.l0;
-    int tx = net.tx, ty = net.ty, tl = net.l1;
 
     // Reserve F.Cu for clean BGA escapes; use In2.Cu, In3.Cu, and B.Cu (all GND-referenced!) as main highways
     float layer_mult[4] = {1.38f, 1.00f, 1.00f, (tl == 3 || sl == 3) ? 1.00f : 1.06f};
@@ -445,7 +444,7 @@ static bool routeNetPF(const DDRNet& net, NetRoute& out, float present_pen, int 
 
     int32_t goal_state = encState(tx, ty, tl);
     int expansions = 0;
-    const int MAX_EXP = 1500000;
+    const int MAX_EXP = hard_mode ? 3000000 : 1800000;
 
     while (!pq.empty() && expansions < MAX_EXP) {
         auto top = pq.top(); pq.pop();
@@ -487,9 +486,9 @@ static bool routeNetPF(const DDRNet& net, NetRoute& out, float present_pen, int 
             }
 
             float turn_pen = (pdir < 8 && pdir != d) ? 0.25f : 0.0f;
-            // Gentle penalty for wandering far outside the U1-U2 corridor
+            // Gentle penalty for wandering far outside the ReplicantSynth U1-U2 corridor
             double wx = fromGX(vx), wy = fromGY(vy);
-            float box_pen = (wx < 19.5 || wx > 45.5 || wy < 15.0 || wy > 36.8) ? 1.5f : 0.0f;
+            float box_pen = (use_box_pen && (wx < 10.0 || wx > 37.0 || wy < 11.0 || wy > 35.5)) ? 1.5f : 0.0f;
             float ng = gu + STEP_COST[d] * step * layer_mult[ul] + turn_pen + box_pen + cong_cost;
             int32_t v = encState(vx, vy, ul);
             if (visited_stamp[v] != cur_stamp || ng < g_score[v]) {
@@ -556,92 +555,208 @@ static bool routeNetPF(const DDRNet& net, NetRoute& out, float present_pen, int 
     return true;
 }
 
+static bool routeNetPF(const DDRNet& net, NetRoute& out, float present_pen, int pref_layer, bool hard_mode) {
+    return routeSegment(net, net.sx, net.sy, net.l0, net.tx, net.ty, net.l1, out, present_pen, pref_layer, hard_mode, true);
+}
+
 // DRC-safe meander (trombone) length tuner
 static bool addMeanderToNet(const DDRNet& net, NetRoute& r, double target_mm) {
     if (!r.routed) return false;
     double need = target_mm - r.length_mm;
-    if (need <= 0.08) return true;
+    if (need <= 0.05) return true;
 
     applyRouteOccupancy(r, net, -1);
 
     bool changed = true;
-    int max_bumps = 60;
-    while (need > 0.08 && changed && max_bumps-- > 0) {
+    int max_bumps = 180;
+    while (need > 0.04 && changed && max_bumps-- > 0) {
         changed = false;
-        for (size_t i = 4; i + 20 < r.cells.size() && need > 0.08; ++i) {
-            int l = r.cells[i].l;
-            if (inBGA(r.cells[i].x, r.cells[i].y)) continue;
-            int dx = r.cells[i + 1].x - r.cells[i].x;
-            int dy = r.cells[i + 1].y - r.cells[i].y;
-            if (std::abs(dx) + std::abs(dy) != 1) continue;
+        for (int span : {8, 6, 4}) {
+            if (need <= 0.03) break;
+            for (size_t i = 3; i + span + 4 < r.cells.size() && need > 0.03; ++i) {
+                int l = r.cells[i].l;
+                int dx = r.cells[i + 1].x - r.cells[i].x;
+                int dy = r.cells[i + 1].y - r.cells[i].y;
+                bool is_ortho = (std::abs(dx) + std::abs(dy) == 1);
+                bool is_diag = (std::abs(dx) == 1 && std::abs(dy) == 1);
+                if (!is_ortho && !is_diag) continue;
 
-            int span = 8; // 0.40 mm pitch
-            bool straight = true;
-            for (int k = 0; k < span + 2; ++k) {
-                if (i + k + 1 >= r.cells.size()) { straight = false; break; }
-                const auto& a = r.cells[i + k];
-                const auto& b = r.cells[i + k + 1];
-                if (a.l != l || b.l != l || b.x - a.x != dx || b.y - a.y != dy || inBGA(b.x, b.y)) {
-                    straight = false; break;
-                }
-            }
-            if (!straight) continue;
-
-            int px_dir = -dy, py_dir = dx;
-            int max_H = std::min(30, std::max(3, (int)std::round((need * 0.5) / RES)));
-            bool placed = false;
-            bool wide = (net.width > 0.115);
-            double self_min_d2 = (net.width + CLR_MIN) * (net.width + CLR_MIN);
-
-            for (int side : {1, -1}) {
-                for (int H = max_H; H >= 3; --H) {
-                    int bx0 = r.cells[i + 1].x, by0 = r.cells[i + 1].y;
-                    int ch = 1;
-                    std::vector<PathNode> bump;
-                    int cx = bx0, cy = by0;
-                    for (int k = 1; k <= ch; ++k) { cx += dx + side * px_dir; cy += dy + side * py_dir; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= H - ch; ++k) { cx += side * px_dir; cy += side * py_dir; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= ch; ++k) { cx += dx + side * px_dir; cy += dy + side * py_dir; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= span - 4 * ch; ++k) { cx += dx; cy += dy; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= ch; ++k) { cx += dx - side * px_dir; cy += dy - side * py_dir; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= H - ch; ++k) { cx -= side * px_dir; cy -= side * py_dir; bump.push_back({cx, cy, l}); }
-                    for (int k = 1; k <= ch; ++k) { cx += dx - side * px_dir; cy += dy - side * py_dir; bump.push_back({cx, cy, l}); }
-
-                    if (cx != r.cells[i + 1 + span].x || cy != r.cells[i + 1 + span].y) continue;
-
-                    bool ok = true;
-                    for (const auto& bn : bump) {
-                        if (inBGA(bn.x, bn.y) || !hardClearTrack(bn.x, bn.y, l, net.id, wide)) { ok = false; break; }
-                        int bid = idx2(bn.x, bn.y);
-                        if ((wide ? occ_wide[l][bid] : occ_trk[l][bid]) > 0) { ok = false; break; }
-                        for (size_t m = 0; m < r.cells.size(); ++m) {
-                            if (m >= i && m <= i + span + 2) continue;
-                            if (r.cells[m].l != l) continue;
-                            double ddx = (bn.x - r.cells[m].x) * RES, ddy = (bn.y - r.cells[m].y) * RES;
-                            if (ddx * ddx + ddy * ddy < self_min_d2) { ok = false; break; }
-                        }
-                        if (!ok) break;
+                bool straight = true;
+                for (int k = 0; k < span + 2; ++k) {
+                    if (i + k + 1 >= r.cells.size()) { straight = false; break; }
+                    const auto& a = r.cells[i + k];
+                    const auto& b = r.cells[i + k + 1];
+                    if (a.l != l || b.l != l || b.x - a.x != dx || b.y - a.y != dy) {
+                        straight = false; break;
                     }
-                    if (!ok) continue;
-
-                    std::vector<PathNode> next_cells;
-                    next_cells.reserve(r.cells.size() + bump.size());
-                    next_cells.insert(next_cells.end(), r.cells.begin(), r.cells.begin() + i + 2);
-                    next_cells.insert(next_cells.end(), bump.begin(), bump.end());
-                    next_cells.insert(next_cells.end(), r.cells.begin() + i + 1 + span + 1, r.cells.end());
-                    r.cells = std::move(next_cells);
-                    buildSegsAndVias(r, net);
-                    need = target_mm - r.length_mm;
-                    placed = true; changed = true;
-                    i += bump.size() + 4;
-                    break;
                 }
-                if (placed) break;
+                if (!straight) continue;
+
+                int px_dir = -dy, py_dir = dx;
+                double step_len = is_diag ? (1.41421356 * RES) : RES;
+                int max_H = std::min(60, std::max(1, (int)std::round((need * 0.5) / step_len)));
+                bool placed = false;
+                bool wide = (net.width > 0.115);
+                double self_min_d2 = (net.width + CLR_MIN) * (net.width + CLR_MIN);
+
+                for (int side : {1, -1}) {
+                    for (int H = max_H; H >= 1; --H) {
+                        int bx0 = r.cells[i + 1].x, by0 = r.cells[i + 1].y;
+                        std::vector<PathNode> bump;
+                        int cx = bx0, cy = by0;
+                        if (is_ortho) {
+                            int ch = (span >= 6) ? 1 : 0;
+                            if (H < ch + 1) continue;
+                            for (int k = 1; k <= ch; ++k) { cx += dx + side * px_dir; cy += dy + side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= H - ch; ++k) { cx += side * px_dir; cy += side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= ch; ++k) { cx += dx + side * px_dir; cy += dy + side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= span - 4 * ch; ++k) { cx += dx; cy += dy; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= ch; ++k) { cx += dx - side * px_dir; cy += dy - side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= H - ch; ++k) { cx -= side * px_dir; cy -= side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= ch; ++k) { cx += dx - side * px_dir; cy += dy - side * py_dir; bump.push_back({cx, cy, l}); }
+                        } else {
+                            // 45-degree diagonal trombone (exact octilinear steps!)
+                            for (int k = 1; k <= H; ++k) { cx += side * px_dir; cy += side * py_dir; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= span; ++k) { cx += dx; cy += dy; bump.push_back({cx, cy, l}); }
+                            for (int k = 1; k <= H; ++k) { cx -= side * px_dir; cy -= side * py_dir; bump.push_back({cx, cy, l}); }
+                        }
+
+                        if (cx != r.cells[i + 1 + span].x || cy != r.cells[i + 1 + span].y) continue;
+
+                        bool ok = true;
+                        for (const auto& bn : bump) {
+                            bool bwide = (!inBGA(bn.x, bn.y) && wide);
+                            if (!hardClearTrack(bn.x, bn.y, l, net.id, bwide)) { ok = false; break; }
+                            int bid = idx2(bn.x, bn.y);
+                            if ((bwide ? occ_wide[l][bid] : occ_trk[l][bid]) > 0) { ok = false; break; }
+                            for (size_t m = 0; m < r.cells.size(); ++m) {
+                                if (m + 7 >= i && m <= i + span + 8) continue;
+                                if (r.cells[m].l != l) continue;
+                                double ddx = (bn.x - r.cells[m].x) * RES, ddy = (bn.y - r.cells[m].y) * RES;
+                                if (ddx * ddx + ddy * ddy < self_min_d2) { ok = false; break; }
+                            }
+                            if (!ok) break;
+                        }
+                        if (!ok) continue;
+
+                        std::vector<PathNode> next_cells;
+                        next_cells.reserve(r.cells.size() + bump.size());
+                        next_cells.insert(next_cells.end(), r.cells.begin(), r.cells.begin() + i + 2);
+                        next_cells.insert(next_cells.end(), bump.begin(), bump.end());
+                        next_cells.insert(next_cells.end(), r.cells.begin() + i + 1 + span + 1, r.cells.end());
+                        r.cells = std::move(next_cells);
+                        buildSegsAndVias(r, net);
+                        need = target_mm - r.length_mm;
+                        placed = true; changed = true;
+                        i += bump.size() + 3;
+                        break;
+                    }
+                    if (placed) break;
+                }
             }
         }
     }
     applyRouteOccupancy(r, net, +1);
-    return need <= 0.10;
+    return need <= 0.08;
+}
+
+// Open-bay waypoint detour: routes a short net through an open tuning bay around U1/U2
+// to hit target_mm cleanly when in-place trombones don't have room in the dense BGA gap.
+static bool detourNetToTarget(const DDRNet& net, NetRoute& r, double target_mm) {
+    if (!r.routed) return false;
+    if (target_mm - r.length_mm <= 0.15) return true;
+
+    auto octDist = [](int x1, int y1, int x2, int y2) -> double {
+        int dx = std::abs(x1 - x2), dy = std::abs(y1 - y2);
+        return (std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * RES;
+    };
+
+    applyRouteOccupancy(r, net, -1);
+
+    struct WPCand { int x, y, l; double err; };
+    std::vector<WPCand> cands;
+    bool wide = (net.width > 0.115);
+    std::vector<int> layers = {1, 2, 3, 0};
+
+    // Sample candidate waypoints across the 3 open tuning bays (Left, Top, Right) on 1.0 mm grid
+    for (int l : layers) {
+        for (double wy = 7.0; wy <= 36.0; wy += 1.0) {
+            for (double wx = 6.0; wx <= 39.5; wx += 1.0) {
+                int gx = toGX(wx), gy = toGY(wy);
+                if (!inBounds(gx, gy) || inBGA(gx, gy)) continue;
+                if (!hardClearTrack(gx, gy, l, net.id, wide)) continue;
+                int gid = idx2(gx, gy);
+                if ((wide ? occ_wide[l][gid] : occ_trk[l][gid]) > 0) continue;
+                double est = octDist(net.sx, net.sy, gx, gy) + octDist(gx, gy, net.tx, net.ty);
+                if (est < target_mm - 4.0 || est > target_mm - 0.10) continue;
+                double err = std::abs(est - (target_mm - 0.80));
+                cands.push_back({gx, gy, l, err});
+            }
+        }
+    }
+    std::sort(cands.begin(), cands.end(), [](const WPCand& a, const WPCand& b) { return a.err < b.err; });
+
+    NetRoute best = r;
+    double best_gap = std::abs(target_mm - r.length_mm);
+    double self_min_d2 = (net.width + CLR_MIN) * (net.width + CLR_MIN);
+
+    int tried = 0;
+    for (const auto& wp : cands) {
+        if (tried >= 6) break;
+        ++tried;
+        NetRoute leg1, leg2;
+        if (!routeSegment(net, net.sx, net.sy, net.l0, wp.x, wp.y, wp.l, leg1, 500.0f, wp.l, true, false)) continue;
+        // Temporarily stamp leg1 (except last 10 cells near waypoint) so leg2 doesn't collide with leg1
+        NetRoute leg1_trim = leg1;
+        if (leg1_trim.cells.size() > 12) leg1_trim.cells.resize(leg1_trim.cells.size() - 10);
+        else leg1_trim.cells.clear();
+        applyRouteOccupancy(leg1_trim, net, +1);
+        bool ok2 = routeSegment(net, wp.x, wp.y, wp.l, net.tx, net.ty, net.l1, leg2, 500.0f, wp.l, true, false);
+        applyRouteOccupancy(leg1_trim, net, -1);
+        if (!ok2) continue;
+
+        // Verify self-clearance between leg1 and leg2 (excluding the junction window around wp)
+        bool self_ok = true;
+        for (size_t a = 0; a + 10 < leg1.cells.size() && self_ok; ++a) {
+            for (size_t b = 10; b < leg2.cells.size(); ++b) {
+                if (leg1.cells[a].l != leg2.cells[b].l) continue;
+                double ddx = (leg1.cells[a].x - leg2.cells[b].x) * RES;
+                double ddy = (leg1.cells[a].y - leg2.cells[b].y) * RES;
+                if (ddx * ddx + ddy * ddy < self_min_d2) { self_ok = false; break; }
+            }
+        }
+        if (!self_ok) continue;
+
+        NetRoute cand;
+        cand.cells = leg1.cells;
+        cand.cells.insert(cand.cells.end(), leg2.cells.begin() + 1, leg2.cells.end());
+        cand.routed = true;
+        buildSegsAndVias(cand, net);
+
+        if (cand.length_mm <= target_mm + 0.08 && cand.length_mm > r.length_mm + 0.15) {
+            double gap = std::abs(target_mm - cand.length_mm);
+            if (gap < best_gap) {
+                best_gap = gap;
+                best = std::move(cand);
+                if (best_gap <= 0.35) break;
+            }
+        }
+    }
+
+    r = std::move(best);
+    applyRouteOccupancy(r, net, +1);
+    return (target_mm - r.length_mm) <= 0.15;
+}
+
+static bool tuneNetToTarget(const DDRNet& net, NetRoute& r, double target_mm) {
+    if (!r.routed) return false;
+    if (target_mm - r.length_mm <= 0.06) return true;
+    if (addMeanderToNet(net, r, target_mm)) return true;
+    if (target_mm - r.length_mm > 0.40) {
+        detourNetToTarget(net, r, target_mm);
+        addMeanderToNet(net, r, target_mm);
+    }
+    return (target_mm - r.length_mm) <= 0.08;
 }
 
 int main(int argc, char** argv) {
@@ -734,9 +849,9 @@ int main(int argc, char** argv) {
     std::vector<NetRoute> routes(nets.size());
     std::mt19937 rng(42);
 
-    // PathFinder Negotiated Congestion loop (proven task-148 schedule -> ~56-60/68 cleanly)
-    float present_pen = 0.6f;
-    for (int iter = 0; iter < 65; ++iter) {
+    // PathFinder Negotiated Congestion loop (smooth 85-iter schedule)
+    float present_pen = 0.4f;
+    for (int iter = 0; iter < 85; ++iter) {
         if (iter > 0) std::shuffle(order.begin() + 12, order.end(), rng);
         int routed_cnt = 0;
         for (int i : order) {
@@ -762,13 +877,13 @@ int main(int argc, char** argv) {
             int c = countRouteConflicts(routes[i], nets[i], false);
             if (c > 0) { ++rem_contested; rem_conflicts += c; }
         }
-        if (iter % 5 == 0 || rem_contested == 0 || iter == 64) {
+        if (iter % 10 == 0 || rem_contested == 0 || iter == 84) {
             std::cout << "PF iter " << iter << ": routed=" << routed_cnt << "/" << nets.size()
                       << " contested_nets=" << rem_contested << " conflict_cells=" << rem_conflicts
                       << " pen=" << present_pen << "\n" << std::flush;
         }
         if (routed_cnt == (int)nets.size() && rem_contested == 0) break;
-        present_pen = std::min(60.0f, present_pen * 1.18f);
+        present_pen = std::min(80.0f, present_pen * 1.12f);
     }
 
     // Keep only 100% conflict-free subset
@@ -802,7 +917,7 @@ int main(int argc, char** argv) {
     }
 
     // Monotonic multi-layer soft-discovery rip-up & reroute with mini-PathFinder!
-    for (int round = 0; round < 10 && !unrouted.empty(); ++round) {
+    for (int round = 0; round < 16 && !unrouted.empty(); ++round) {
         std::vector<int> still_un;
         bool progress = false;
         for (int u : unrouted) {
@@ -812,16 +927,16 @@ int main(int argc, char** argv) {
                 progress = true;
                 continue;
             }
-            // Temporarily allow neck width (0.095 mm) for tough unrouted net if needed
+            // Temporarily allow neck width for tough unrouted net if needed
             double orig_w = nets[u].width;
-            if (round >= 1) nets[u].width = 0.100;
+            if (round >= 1) nets[u].width = (round >= 2) ? 0.095 : 0.100;
 
-            // Try 5 layer preferences to find candidate path with FEWEST blockers
+            // Try 5 layer preferences with LOW penalty (3.0) to find short path with FEWEST blockers
             std::vector<int> best_blockers;
             size_t best_cnt = 999;
             for (int pl : {-1, 1, 2, 3, 0}) {
                 NetRoute cand;
-                if (!routeNetPF(nets[u], cand, 12.0f, pl, false)) continue;
+                if (!routeNetPF(nets[u], cand, 3.0f, pl, false)) continue;
                 std::vector<int> blk;
                 applyRouteOccupancy(cand, nets[u], +1);
                 for (int j : order) {
@@ -835,7 +950,25 @@ int main(int argc, char** argv) {
                     if (best_cnt == 1) break;
                 }
             }
-            if (best_blockers.empty() || best_blockers.size() > 12) {
+            if (round >= 2) {
+                // Expand blockers with any routed net passing within 1.2 mm of u's start/end pads (up to 26 total)
+                std::vector<uint8_t> in_blk(nets.size(), 0);
+                for (int b : best_blockers) in_blk[b] = 1;
+                for (int j : order) {
+                    if (j == u || in_blk[j] || !routes[j].routed) continue;
+                    if (best_blockers.size() >= 26) break;
+                    bool near = false;
+                    for (const auto& c : routes[j].cells) {
+                        if (std::abs(c.x - nets[u].sx) + std::abs(c.y - nets[u].sy) <= 24 ||
+                            std::abs(c.x - nets[u].tx) + std::abs(c.y - nets[u].ty) <= 24) {
+                            near = true; break;
+                        }
+                    }
+                    if (near) { in_blk[j] = 1; best_blockers.push_back(j); }
+                }
+            }
+            if (best_blockers.empty() || best_blockers.size() > 28) {
+                if (round == 0) std::cout << "  R0 SKIP " << nets[u].name << " (blk=" << best_blockers.size() << ")\n" << std::flush;
                 nets[u].width = orig_w;
                 still_un.push_back(u);
                 continue;
@@ -868,7 +1001,7 @@ int main(int argc, char** argv) {
                     }
                 }
             }
-            // If direct hard-mode failed, run 12-iter mini-PathFinder on sub!
+            // If direct hard-mode failed, run 24-iter mini-PathFinder on sub!
             if (!all_ok) {
                 for (int s : sub) {
                     if (routes[s].routed) {
@@ -877,7 +1010,7 @@ int main(int argc, char** argv) {
                     }
                 }
                 float spen = 4.0f;
-                for (int siter = 0; siter < 14; ++siter) {
+                for (int siter = 0; siter < 24; ++siter) {
                     if (siter > 0) std::shuffle(sub.begin(), sub.end(), rng);
                     for (int s : sub) {
                         if (routes[s].routed) {
@@ -924,25 +1057,82 @@ int main(int argc, char** argv) {
             }
         }
         unrouted = std::move(still_un);
-        if (!progress && round >= 2) break;
+        if (!progress && round >= 4) break;
     }
     for (int u : unrouted) std::cout << "  STILL UNROUTED: " << nets[u].name << "\n";
 
-    // Shortening pass: rip up any detoured net (> 28 mm) and re-route cleanly if strictly shorter
+    // Multi-pass shortening: rip up any detoured net (> 20 mm), longest-first, try all layer prefs + rip-up blockers!
     int shortened = 0;
-    for (int i : order) {
-        if (!routes[i].routed || routes[i].length_mm < 28.0) continue;
-        NetRoute old_r = routes[i];
-        applyRouteOccupancy(old_r, nets[i], -1);
-        NetRoute cand;
-        if (routeNetPF(nets[i], cand, 500.0f, -1, true) && cand.length_mm < old_r.length_mm - 1.0) {
-            routes[i] = std::move(cand);
-            applyRouteOccupancy(routes[i], nets[i], +1);
-            ++shortened;
-        } else {
+    for (int spass = 0; spass < 4; ++spass) {
+        std::vector<int> by_len;
+        for (int i : order) if (routes[i].routed && routes[i].length_mm > 20.0) by_len.push_back(i);
+        std::sort(by_len.begin(), by_len.end(), [&](int a, int b) { return routes[a].length_mm > routes[b].length_mm; });
+        int pass_imp = 0;
+        for (int i : by_len) {
+            NetRoute old_r = routes[i];
+            applyRouteOccupancy(old_r, nets[i], -1);
+            NetRoute best = old_r;
+            for (int pl : {-1, 1, 2, 3, 0}) {
+                NetRoute cand;
+                if (routeNetPF(nets[i], cand, 500.0f, pl, true) && cand.length_mm < best.length_mm - 0.5)
+                    best = std::move(cand);
+            }
+            if (best.length_mm < old_r.length_mm - 0.5) {
+                routes[i] = std::move(best);
+                ++shortened; ++pass_imp;
+                applyRouteOccupancy(routes[i], nets[i], +1);
+                continue;
+            }
+            // If still a long outlier (> 24 mm), try ripping up <= 8 soft-path blockers to shorten it!
+            if (old_r.length_mm > 24.0) {
+                NetRoute soft_cand;
+                if (routeNetPF(nets[i], soft_cand, 8.0f, -1, false) && soft_cand.length_mm < old_r.length_mm - 2.0) {
+                    std::vector<int> blk;
+                    applyRouteOccupancy(soft_cand, nets[i], +1);
+                    for (int j : order) {
+                        if (j == i || !routes[j].routed) continue;
+                        if (countRouteConflicts(routes[j], nets[j], false) > 0) blk.push_back(j);
+                    }
+                    applyRouteOccupancy(soft_cand, nets[i], -1);
+                    if (!blk.empty() && blk.size() <= 8) {
+                        std::vector<NetRoute> saved;
+                        double prev_max = old_r.length_mm;
+                        for (int b : blk) {
+                            prev_max = std::max(prev_max, routes[b].length_mm);
+                            saved.push_back(routes[b]);
+                            applyRouteOccupancy(routes[b], nets[b], -1);
+                            routes[b].routed = false;
+                        }
+                        bool ok_sub = false;
+                        if (routeNetPF(nets[i], routes[i], 500.0f, -1, true)) {
+                            applyRouteOccupancy(routes[i], nets[i], +1);
+                            ok_sub = true;
+                            for (int b : blk) {
+                                if (routeNetPF(nets[b], routes[b], 500.0f, -1, true))
+                                    applyRouteOccupancy(routes[b], nets[b], +1);
+                                else { ok_sub = false; break; }
+                            }
+                        }
+                        double new_max = routes[i].length_mm;
+                        if (ok_sub) for (int b : blk) new_max = std::max(new_max, routes[b].length_mm);
+                        if (ok_sub && new_max < prev_max - 1.0) {
+                            ++shortened; ++pass_imp;
+                            continue;
+                        } else {
+                            if (routes[i].routed) { applyRouteOccupancy(routes[i], nets[i], -1); routes[i].routed = false; }
+                            for (int b : blk) if (routes[b].routed) { applyRouteOccupancy(routes[b], nets[b], -1); routes[b].routed = false; }
+                            for (size_t k = 0; k < blk.size(); ++k) {
+                                routes[blk[k]] = std::move(saved[k]);
+                                applyRouteOccupancy(routes[blk[k]], nets[blk[k]], +1);
+                            }
+                        }
+                    }
+                }
+            }
             routes[i] = std::move(old_r);
             applyRouteOccupancy(routes[i], nets[i], +1);
         }
+        if (!pass_imp) break;
     }
     if (shortened) std::cout << "Shortened " << shortened << " detoured nets.\n" << std::flush;
 
@@ -950,49 +1140,52 @@ int main(int argc, char** argv) {
     for (const auto& r : routes) if (r.routed) ++final_ok;
     std::cout << "Routing finished: " << final_ok << " / " << nets.size() << " nets cleanly routed.\n" << std::flush;
 
-    // Length matching (meander tuning)
-    // 1. Intra-pair skew (P vs N -> +/- 0.10 mm)
-    for (size_t i = 0; i < nets.size(); ++i) {
-        if (nets[i].is_diff != 1) continue;
-        int j = nets[i].pair_net_id;
-        if (!routes[i].routed || !routes[j].routed) continue;
-        double tgt = std::max(routes[i].length_mm, routes[j].length_mm);
-        if (routes[i].length_mm < tgt - 0.08) addMeanderToNet(nets[i], routes[i], tgt);
-        if (routes[j].length_mm < tgt - 0.08) addMeanderToNet(nets[j], routes[j], tgt);
-    }
-    // 2. Byte lanes (+/- 0.50 mm)
-    std::vector<std::pair<std::string, std::string>> byte_groups = {
-        {"BYTE_A0", "DIFF_A_DQS0"}, {"BYTE_A1", "DIFF_A_DQS1"},
-        {"BYTE_B0", "DIFF_B_DQS0"}, {"BYTE_B1", "DIFF_B_DQS1"}
-    };
-    for (const auto& bg : byte_groups) {
-        double max_len = 0.0;
-        for (size_t i = 0; i < nets.size(); ++i)
-            if ((nets[i].group == bg.first || nets[i].group == bg.second) && routes[i].routed)
-                max_len = std::max(max_len, routes[i].length_mm);
-        for (size_t i = 0; i < nets.size(); ++i)
-            if ((nets[i].group == bg.first || nets[i].group == bg.second) && routes[i].routed)
-                if (routes[i].length_mm < max_len - 0.35)
-                    addMeanderToNet(nets[i], routes[i], max_len - 0.10);
-    }
-    // 3. CA vs CLK (+/- 1.25 mm)
-    std::vector<std::pair<std::string, std::string>> ca_groups = {
-        {"CA_A", "DIFF_A_CLK"}, {"CA_B", "DIFF_B_CLK"}
-    };
-    for (const auto& cg : ca_groups) {
-        double clk_len = 0.0, max_ca = 0.0;
-        for (size_t i = 0; i < nets.size(); ++i) {
-            if (!routes[i].routed) continue;
-            if (nets[i].group == cg.second) clk_len = std::max(clk_len, routes[i].length_mm);
-            if (nets[i].group == cg.first) max_ca = std::max(max_ca, routes[i].length_mm);
+    bool no_tune = false;
+    for (int ai = 3; ai < argc; ++ai) if (std::string(argv[ai]) == "--no-tune") no_tune = true;
+
+    // Multi-round length matching (open-bay detour + multi-span trombone tuning)
+    for (int tround = 0; tround < (no_tune ? 0 : 3); ++tround) {
+        // 1. Byte lanes (goal <= 0.50 mm)
+        std::vector<std::pair<std::string, std::string>> byte_groups = {
+            {"BYTE_A0", "DIFF_A_DQS0"}, {"BYTE_A1", "DIFF_A_DQS1"},
+            {"BYTE_B0", "DIFF_B_DQS0"}, {"BYTE_B1", "DIFF_B_DQS1"}
+        };
+        for (const auto& bg : byte_groups) {
+            double max_len = 0.0;
+            for (size_t i = 0; i < nets.size(); ++i)
+                if ((nets[i].group == bg.first || nets[i].group == bg.second) && routes[i].routed)
+                    max_len = std::max(max_len, routes[i].length_mm);
+            for (size_t i = 0; i < nets.size(); ++i)
+                if ((nets[i].group == bg.first || nets[i].group == bg.second) && routes[i].routed)
+                    if (routes[i].length_mm < max_len - 0.18)
+                        tuneNetToTarget(nets[i], routes[i], max_len - 0.04);
         }
-        double tgt = std::max(clk_len, max_ca - 0.60);
+        // 2. CA vs CLK (goal <= 1.25 mm)
+        std::vector<std::pair<std::string, std::string>> ca_groups = {
+            {"CA_A", "DIFF_A_CLK"}, {"CA_B", "DIFF_B_CLK"}
+        };
+        for (const auto& cg : ca_groups) {
+            double clk_len = 0.0, max_ca = 0.0;
+            for (size_t i = 0; i < nets.size(); ++i) {
+                if (!routes[i].routed) continue;
+                if (nets[i].group == cg.second) clk_len = std::max(clk_len, routes[i].length_mm);
+                if (nets[i].group == cg.first) max_ca = std::max(max_ca, routes[i].length_mm);
+            }
+            double tgt = std::max(clk_len, max_ca);
+            for (size_t i = 0; i < nets.size(); ++i) {
+                if (!routes[i].routed) continue;
+                if ((nets[i].group == cg.first || nets[i].group == cg.second) && routes[i].length_mm < tgt - 0.50)
+                    tuneNetToTarget(nets[i], routes[i], tgt - 0.10);
+            }
+        }
+        // 3. Final Intra-pair P/N equalization (<= 0.04 mm!)
         for (size_t i = 0; i < nets.size(); ++i) {
-            if (!routes[i].routed) continue;
-            if (nets[i].group == cg.first && routes[i].length_mm < tgt - 0.90)
-                addMeanderToNet(nets[i], routes[i], tgt - 0.30);
-            if (nets[i].group == cg.second && routes[i].length_mm < max_ca - 1.00)
-                addMeanderToNet(nets[i], routes[i], max_ca - 0.60);
+            if (nets[i].is_diff != 1) continue;
+            int j = nets[i].pair_net_id;
+            if (!routes[i].routed || !routes[j].routed) continue;
+            double tgt = std::max(routes[i].length_mm, routes[j].length_mm);
+            if (routes[i].length_mm < tgt - 0.03) tuneNetToTarget(nets[i], routes[i], tgt);
+            if (routes[j].length_mm < tgt - 0.03) tuneNetToTarget(nets[j], routes[j], tgt);
         }
     }
 

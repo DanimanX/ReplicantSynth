@@ -37,7 +37,9 @@ def main():
         compiler = "clang++" if subprocess.run(["which", "clang++"], capture_output=True).returncode == 0 else "g++"
         subprocess.run([compiler, "-O3", "-std=c++17", str(CPP_PATH), "-o", str(BIN_PATH)], check=True)
 
-    subprocess.run([KICAD_CLI, "pcb", "drc", "--output", str(DRC_PATH), "--format", "json", "--severity-all", str(PCB_PATH)],
+    if DRC_PATH.exists():
+        DRC_PATH.unlink()
+    subprocess.run([KICAD_CLI, "pcb", "drc", "--output", str(DRC_PATH), "--format", "json", "--severity-all", "--refill-zones", str(PCB_PATH)],
                    check=False, capture_output=True)
     drc = json.loads(DRC_PATH.read_text())
     unconn = drc.get("unconnected_items", [])
@@ -107,18 +109,31 @@ def main():
         p0, p1 = items[0]["pos"], items[1]["pos"]
         x0, y0 = float(p0["x"]), float(p0["y"])
         x1, y1 = float(p1["x"]), float(p1["y"])
-        # Snap to a same-net fanout via within 0.65 mm if it stays well clear of the other endpoint
+        # Snap to a same-net fanout via within 1.25 mm if it stays well clear of the other endpoint
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x0, vy - y0) < 0.65 and math.hypot(vx - x1, vy - y1) > 0.70:
+            if math.hypot(vx - x0, vy - y0) < 1.25 and math.hypot(vx - x1, vy - y1) > 1.30:
                 x0, y0 = vx, vy; break
         for vx, vy in via_locs.get(nn, ()):
-            if math.hypot(vx - x1, vy - y1) < 0.65 and math.hypot(vx - x0, vy - y0) > 0.70:
+            if math.hypot(vx - x1, vy - y1) < 1.25 and math.hypot(vx - x0, vy - y0) > 1.30:
                 x1, y1 = vx, vy; break
         l0 = find_layer_at(nn, x0, y0, items[0].get("description", ""))
         l1 = find_layer_at(nn, x1, y1, items[1].get("description", ""))
-        w = 0.092 if is_ddr else (0.11 if nn.startswith(("VCC", "VDD", "VSYS", "VBAT")) else 0.092)
+        w = 0.092
         dist = math.hypot(x1 - x0, y1 - y0)
         tasks.append((0 if is_ddr else 1, dist, get_nid(nn), nn, w, l0, x0, y0, l1, x1, y1, 1 if is_ddr else 0))
+
+    # Also detect any DDR net with 0 tracks directly (in case DRC capped unconnected_items at 500)
+    routed_ddr = set()
+    for t in b.GetTracks():
+        nn = t.GetNetname()
+        if is_ddr_net(nn) and t.GetClass() != "PCB_VIA":
+            routed_ddr.add(nn)
+    seen_ddr = {t[3] for t in tasks if t[0] == 0}
+    for nn, plist in ddr_pads.items():
+        if nn not in routed_ddr and nn not in seen_ddr and len(plist) >= 2:
+            (l0, x0, y0), (l1, x1, y1) = plist[0], plist[1]
+            dist = math.hypot(x1 - x0, y1 - y0)
+            tasks.append((0, dist, get_nid(nn), nn, 0.092, l0, x0, y0, l1, x1, y1, 1))
 
     first_net = sys.argv[sys.argv.index("--first")+1] if "--first" in sys.argv else ""
     tasks.sort(key=lambda t: (-1 if t[3]==first_net else t[0], t[1]))
