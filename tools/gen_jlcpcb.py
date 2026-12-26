@@ -184,6 +184,16 @@ def export(tmp: Path):
         str(board_path),
     ], check=True)
 
+    # JLCPCB CPL origin/rotation corrections (KiCad footprint origin vs JLCPCB pick-and-place centroid)
+    #   J4 (TYPE-C-31-M-12 / C165948): KiCad origin is 3.67 mm forward of JLCPCB shell centroid (at rot=180 -> dy=-3.67 mm)
+    #   J2, J7, J8 (SJ-3523-SMT-TR / C4991872): JLCPCB zero-orientation is -90 deg relative to KiCad -> +90 deg CCW
+    CPL_FIXES = {
+        "J4": (0.0, -3.67, 0.0),
+        "J2": (0.0, 0.0, 90.0),
+        "J7": (0.0, 0.0, 90.0),
+        "J8": (0.0, 0.0, 90.0),
+    }
+
     cpl_path = OUT / "cpl_jlcpcb.csv"
     rows = 0
     with raw_pos.open("r", newline="") as fin, cpl_path.open("w", newline="") as fout:
@@ -192,9 +202,10 @@ def export(tmp: Path):
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for row in r:
             ref = row["Ref"]
-            x = float(row["PosX"])
-            y = float(row["PosY"])
-            rot = float(row["Rot"]) % 360.0
+            dx, dy, drot = CPL_FIXES.get(ref, (0.0, 0.0, 0.0))
+            x = float(row["PosX"]) + dx
+            y = float(row["PosY"]) + dy
+            rot = (float(row["Rot"]) + drot) % 360.0
             w.writerow([ref, f"{x:.4f}mm", f"{y:.4f}mm", "Top", f"{rot:.1f}"])
             rows += 1
     print(f"Created {cpl_path} ({rows} Top-Side placements)")
