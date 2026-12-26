@@ -130,6 +130,11 @@ difference() {
 difference() {
 difference() {
 difference() {
+union() {
+union() {
+union() {
+union() {
+union() {
 difference() {
 difference() {
 difference() {
@@ -175,6 +180,16 @@ translate([22.4,57.4,-0.5]) cube([28,1.4,3.7]);
 translate([22.4,53.4,-0.5]) cube([28,1.4,3.7]);
 }
 translate([22.4,49.4,-0.5]) cube([28,1.4,3.7]);
+}
+translate([21.3,12.3,2]) cube([1.6,53.2,3]);
+}
+translate([22.9,12.3,2]) cube([68,1.6,3]);
+}
+translate([22.9,63.9,2]) cube([68,1.6,3]);
+}
+translate([90.9,12.3,2]) cube([1.6,16,3]);
+}
+translate([90.9,49.5,2]) cube([1.6,16,3]);
 }
 translate([33.15,91.3,10.1]) cube([11.5,4.2,3]);
 }

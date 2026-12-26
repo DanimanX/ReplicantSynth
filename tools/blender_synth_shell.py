@@ -155,6 +155,15 @@ def build_back_shell():
     for i in range(6):
         bool_op(back, make_box(f"vent_{i}", OX + 14.0, OUT_H - (OY + 22.0 + i * 4.0), -0.5, 28.0, 1.4, BOT_WALL + 1.5))
 
+    # 1S LiPo battery bay cradle (inner pocket 68.0 x 50.0 x 8.7 mm clear under PCB; wire exit notch on right toward J1)
+    bx0, by0, bw, bd, rib_t, rib_h = OX + 14.5, OY + 10.5, 68.0, 50.0, 1.6, 2.8
+    bool_op(back, make_box("bat_rib_L", bx0 - rib_t, by0 - rib_t, BOT_WALL - 0.2, rib_t, bd + 2 * rib_t, rib_h + 0.2), "UNION")
+    bool_op(back, make_box("bat_rib_B", bx0, by0 - rib_t, BOT_WALL - 0.2, bw, rib_t, rib_h + 0.2), "UNION")
+    bool_op(back, make_box("bat_rib_T", bx0, by0 + bd, BOT_WALL - 0.2, bw, rib_t, rib_h + 0.2), "UNION")
+    # Right wall split into two tabs leaving a 16 mm cable exit channel toward J1
+    bool_op(back, make_box("bat_rib_R1", bx0 + bw, by0 - rib_t, BOT_WALL - 0.2, rib_t, 16.0, rib_h + 0.2), "UNION")
+    bool_op(back, make_box("bat_rib_R2", bx0 + bw, by0 + bd - 16.0 + rib_t, BOT_WALL - 0.2, rib_t, 16.0, rib_h + 0.2), "UNION")
+
     # Rear I/O relief notches
     for idx, (px, pw) in enumerate([(OX + 30.5, 11.5), (OX + 44.0, 7.4),
                                     (OX + 56.0, 7.4), (OX + 68.0, 7.4)]):
@@ -512,6 +521,33 @@ def render_all(front, back):
     shot("synth_exploded",(-65,-180,151),(c-5,c,50),210)
 
 
+def build_keycaps():
+    """Build 24x K1-K24 Syntakt-style plunger keycaps + 1x SW1 round power button,
+    oriented upside-down (flat keycap top at Z=0) for 100% support-free FDM/SLA printing.
+    Geometry matches FRONT_Z=14.0 mm, TOP_WALL=2.2 mm, TS-1187A switch height=1.5 mm:
+      - Cap top (Z=0..4.0 mm):   6.4 x 6.4 mm (0.30 mm clearance in 7.0 x 7.0 mm cutout; protrudes 1.8 mm)
+      - Retaining flange (4..5.2): 8.2 x 8.2 mm (trapped under roof so keycaps cannot fall out)
+      - Actuator stem (5.2..14.1): 3.2 x 3.2 mm (rests 0.1 mm above 1.5 mm TS-1187A switch)
+    """
+    objs = []
+    pitch = 11.0
+    for idx in range(24):
+        cx = (idx % 6) * pitch
+        cy = (idx // 6) * pitch
+        cap = make_box(f"keycap_{idx + 1}", cx - 3.2, cy - 3.2, 0.0, 6.4, 6.4, 4.0)
+        bool_op(cap, make_box(f"kc_flange_{idx}", cx - 4.1, cy - 4.1, 3.9, 8.2, 8.2, 1.3), "UNION")
+        bool_op(cap, make_box(f"kc_stem_{idx}", cx - 1.6, cy - 1.6, 5.1, 3.2, 3.2, 9.0), "UNION")
+        objs.append(cap)
+
+    # Power button (SW1, round Ø5.0 mm inside Ø5.6 mm hole)
+    px, py = 6 * pitch + 2.0, 0.0
+    pwr = make_cyl("pwr_cap", px, py, 0.0, 2.5, 4.0, 48)
+    bool_op(pwr, make_cyl("pwr_flange", px, py, 3.9, 3.4, 1.3, 48), "UNION")
+    bool_op(pwr, make_cyl("pwr_stem", px, py, 5.1, 1.5, 9.0, 32), "UNION")
+    objs.append(pwr)
+    return objs
+
+
 def main():
     # 1. Build & export watertight 3D-printable STLs
     clear_scene()
@@ -532,6 +568,19 @@ def main():
     back.location = (0, 0, 0)
     write_scad(SHELL_DIR / "replicant_synth_shell.scad")
     print(f"Wrote {SHELL_DIR / 'replicant_synth_shell.scad'}")
+
+    # 2. Export 24x K1-K24 + 1x SW1 support-free 3D-printable keycaps plate
+    keycaps = build_keycaps()
+    bpy.ops.object.select_all(action="DESELECT")
+    for k in keycaps:
+        k.select_set(True)
+    if hasattr(bpy.ops.wm, "stl_export"):
+        bpy.ops.wm.stl_export(filepath=str(SHELL_DIR / "replicant_synth_keycaps.stl"), export_selected_objects=True)
+    else:
+        bpy.ops.export_mesh.stl(filepath=str(SHELL_DIR / "replicant_synth_keycaps.stl"), use_selection=True)
+    print(f"Exported {SHELL_DIR / 'replicant_synth_keycaps.stl'} ({(SHELL_DIR / 'replicant_synth_keycaps.stl').stat().st_size / 1024:.1f} KB)")
+    for k in keycaps:
+        bpy.data.objects.remove(k, do_unlink=True)
 
     render_all(front, back)
 
