@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build hardware/synth/replicant_synth.kicad_pcb from the schematic netlist:
-  - 99.5 x 92.0 mm (<= 100 x 100 mm for JLCPCB 6-layer 1.6mm ENIG + POFV promo!)
+  - 88.0 x 88.0 mm (<= 100 x 100 mm for JLCPCB 6-layer 1.6mm ENIG + POFV promo!)
   - 6 layers (F.Cu / In1 GND / In2 Sig / In3 Sig / In4 GND / B.Cu)
   - 100% TOP-SIDE (F.Cu) SMD placement (zero bottom-side assembly cost!)
-  - Exact U1 (28.75, 36.0) & U2 (37.0, 21.0, 90) placement for ddr_router.cpp compatibility
+  - Exact U1 (19.5, 33.0) & U2 (27.75, 18.0, 90) placement for ddr_router.cpp compatibility
 
 Run with KiCad's python:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_pcb.py
@@ -77,6 +77,7 @@ def net(name):
 # Fixed top-side placements: ref -> (x, y, rot)
 # U1 & U2 shifted by (-9.25, -3.0) preserving exact relative offset (+8.25, -15.0) for ddr_router.cpp!
 pos = {
+    "TP1": (24.375, 37.875, 0), "TP2": (25.025, 38.525, 0),
     "U1": (19.5, 33.0, 0),
     "U2": (27.75, 18.0, 90),
     "U8": (6.2, 33.0, 0),
@@ -123,7 +124,7 @@ for idx in range(24):
     pos[f"K{idx + 1}"] = (kx, ky, 0)
     pos[f"D{idx + 10}"] = (kx + 5.2, ky, 90)  # SOD-323 diode tucked vertically between keys!
 
-DNP_REFS = {"J1", "J9"} | {f"ENC{i}" for i in range(1, 9)}
+DNP_REFS = {"J1", "J9", "TP1", "TP2"} | {f"ENC{i}" for i in range(1, 9)}
 
 fps = {}
 rects = []  # Occupied top-side (F.Cu) rectangles: (cx, cy, w, h)
@@ -152,6 +153,11 @@ def add(ref, x, y, rot=0):
         if n:
             pad.SetNet(net(n))
     fps[ref] = f
+    if ref in ("TP1", "TP2"):
+        f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        f.Reference().SetVisible(False)
+        f.Value().SetVisible(False)
+        return f
     bb = f.GetBoundingBox(False, False)
     rects.append((bb.GetCenter().x / 1e6, bb.GetCenter().y / 1e6,
                   bb.GetWidth() / 1e6 + 0.6, bb.GetHeight() / 1e6 + 0.6))
@@ -294,10 +300,10 @@ t.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5)))
 t.SetTextThickness(mm(0.22))
 board.Add(t)
 
-# Check zero bottom-side footprints
-back_fps = [f.GetReference() for f in board.GetFootprints() if f.GetLayer() != pcbnew.F_Cu]
+# Only unpopulated probe contacts may be on the bottom
+back_fps = [f.GetReference() for f in board.GetFootprints() if f.GetLayer() != pcbnew.F_Cu and f.GetReference() not in ("TP1", "TP2")]
 assert not back_fps, f"Unexpected bottom-side footprints: {back_fps}"
 
 pcb_path = HW / "replicant_synth.kicad_pcb"
 pcbnew.SaveBoard(str(pcb_path), board)
-print(f"Saved {pcb_path}: {len(board.GetFootprints())} footprints (100% F.Cu Top Side!), 6 layers, {W}x{H} mm")
+print(f"Saved {pcb_path}: {len(board.GetFootprints())} footprints (all assembly on F.Cu), 6 layers, {W}x{H} mm")

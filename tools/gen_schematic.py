@@ -169,6 +169,12 @@ def sheet_soc():
              [("100nF", "VCCA_1V8", "GND")] * 6 + [("1uF", "VCCA_1V8", "GND")] * 2 +
              [("100nF", "VCC_3V3", "GND")] * 6 + [("4.7uF", "VCC_3V3", "GND")] * 2,
              20, y + 20)
+    # Probe contacts over the filled UART fanout vias, no assembly parts.
+    pg.dnp_next = True
+    for i, signal in enumerate(("UART2_TX", "UART2_RX"), 1):
+        pg.put("Connector:TestPoint", f"TP{i}", signal, "rr:UART_Probe_D0.30",
+               360, 30 + 15*i, labels={"1": signal})
+    pg.dnp_next = False
     return pg
 
 
@@ -357,7 +363,8 @@ def main():
     for p in pages:
         p.write(OUT / f"{p.name}.kicad_sch")
     root_sheet(pages)
-    (OUT / f"{PROJ}.kicad_pro").write_text(json.dumps({"meta": {"filename": f"{PROJ}.kicad_pro", "version": 3}}, indent=2))
+    if not (OUT / f"{PROJ}.kicad_pro").exists():
+        (OUT / f"{PROJ}.kicad_pro").write_text(json.dumps({"meta": {"filename": f"{PROJ}.kicad_pro", "version": 3}}, indent=2))
     sd = "${KICAD10_SYMBOL_DIR}"; fd = "${KICAD10_FOOTPRINT_DIR}"
     sl = ["rr", "Device", "Connector", "Connector_Audio", "Connector_Generic", "Isolator", "74xGxx", "Switch", "power"]
     fl = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "Diode_SMD", "Package_SO", "Package_TO_SOT_SMD",
@@ -371,4 +378,5 @@ def main():
     print("written", [p.name for p in pages])
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -93,7 +93,7 @@ def main():
 def export(tmp: Path):
     gerb_dir = tmp / "gerbers"
     gerb_dir.mkdir()
-    subprocess.run([CLI, "sch", "erc", "--severity-error", "--exit-code-violations",
+    subprocess.run([CLI, "sch", "erc", "--severity-all", "--exit-code-violations",
                     "-o", str(tmp / "erc.txt"), str(PCB.with_suffix(".kicad_sch"))], check=True)
     board_path = tmp / PCB.name
     for source in HW.glob("*.kicad_*"):
@@ -104,13 +104,13 @@ def export(tmp: Path):
 
     report = OUT / "drc_report.json"
     subprocess.run([CLI, "pcb", "drc", "--schematic-parity", "--severity-all",
-                    "--refill-zones", "--save-board",
+                    "--all-track-errors", "--refill-zones", "--save-board",
                     "--format", "json", "-o", str(report), str(board_path)], check=True)
     checks = json.loads(report.read_text())
-    errs = [v for v in checks["violations"] if v["severity"] == "error"]
+    errs = checks["violations"]
     if checks["unconnected_items"] or checks["schematic_parity"] or errs:
         raise SystemExit(f"PCB preflight failed: {len(checks['unconnected_items'])} unconn, "
-                         f"{len(checks['schematic_parity'])} parity, {len(errs)} DRC errors. Review {report}")
+                         f"{len(checks['schematic_parity'])} parity, {len(errs)} DRC violations. Review {report}")
 
     b = pcbnew.LoadBoard(str(board_path))
 

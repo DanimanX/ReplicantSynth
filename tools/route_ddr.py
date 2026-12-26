@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route all 68 LPDDR4X + DRAM_ZQ nets in hardware/rr_card/rr_card.kicad_pcb using tools/ddr_router.cpp.
+"""Route all 68 LPDDR4X + DRAM_ZQ nets in hardware/synth/replicant_synth.kicad_pcb using tools/ddr_router.cpp.
 Usage (KiCad Python):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/route_ddr.py
 """
@@ -80,13 +80,11 @@ def main():
 
     # Build scene file
     lines = []
-    # Pads (within window x in [13..51], y in [10..42])
+    # Keep all obstacles. The C++ grid bounds include the left edge of U1.
     for fp in b.GetFootprints():
         for p in fp.Pads():
             pos = p.GetPosition()
             x, y = toMM(pos.x), toMM(pos.y)
-            if not (13.0 <= x <= 51.0 and 10.0 <= y <= 42.0):
-                continue
             lmask = 0
             for idx, l in enumerate(LAYERS):
                 if p.IsOnLayer(l):
@@ -107,21 +105,17 @@ def main():
         if t.GetClass() == "PCB_VIA":
             pos = t.GetPosition()
             x, y = toMM(pos.x), toMM(pos.y)
-            if not (13.0 <= x <= 51.0 and 10.0 <= y <= 42.0):
-                continue
             d = toMM(t.GetWidth(pcbnew.F_Cu))
             dr = toMM(t.GetDrill())
             lines.append(f"VIA {x:.4f} {y:.4f} {d:.4f} {dr:.4f}")
         else:
             l = t.GetLayer()
-            if l not in LAYER_MAP:
+            if l not in LAYER_MAP and l not in (pcbnew.In1_Cu, pcbnew.In4_Cu):
                 continue
             s, e = t.GetStart(), t.GetEnd()
             x1, y1, x2, y2 = toMM(s.x), toMM(s.y), toMM(e.x), toMM(e.y)
-            if max(x1, x2) < 13.0 or min(x1, x2) > 51.0 or max(y1, y2) < 10.0 or min(y1, y2) > 42.0:
-                continue
             w = toMM(t.GetWidth())
-            lines.append(f"SEG {LAYER_MAP[l]} {x1:.4f} {y1:.4f} {x2:.4f} {y2:.4f} {w:.4f}")
+            lines.append(f"SEG {LAYER_MAP.get(l, len(LAYERS))} {x1:.4f} {y1:.4f} {x2:.4f} {y2:.4f} {w:.4f}")
 
     # DDR nets
     for i, nn in enumerate(net_names):

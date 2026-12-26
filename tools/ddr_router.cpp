@@ -97,7 +97,7 @@ static std::vector<FixedVia> g_vias;
 static std::vector<FixedSeg> g_segs;
 static std::vector<int> b_pads[NL][BX * BY];
 static std::vector<int> b_vias[BX * BY];
-static std::vector<int> b_segs[NL][BX * BY];
+static std::vector<int> b_segs[NL + 1][BX * BY];
 
 // Precomputed exact hard-clear bitmasks for FIXED non-DDR obstacles!
 // Computed ONCE at startup using exact IEEE-754 geometry -> O(1) lookup during A* AND 0.000 mm DRC error!
@@ -163,7 +163,7 @@ static void buildExactFixedGrids() {
     }
     for (int i = 0; i < (int)g_segs.size(); ++i) {
         const auto& s = g_segs[i];
-        if (s.layer < 0 || s.layer >= NL) continue;
+        if (s.layer < 0 || s.layer > NL) continue;
         double r = s.w * 0.5;
         addBox(std::min(s.x1, s.x2) - r, std::min(s.y1, s.y2) - r,
                std::max(s.x1, s.x2) + r, std::max(s.y1, s.y2) + r,
@@ -211,6 +211,13 @@ static void buildExactFixedGrids() {
                 fixed_ok_narrow[l][id] = (mcu >= req_n_cu && mdr >= req_n_dr) ? 1 : 0;
                 fixed_ok_wide[l][id]   = (mcu >= req_w_cu && mdr >= req_w_dr) ? 1 : 0;
                 if (mcu < req_v_cu - 1e-4 || mdr < req_v_dr) v_ok = false;
+            }
+            // In1 and In4 are not routing layers, but through vias cross both.
+            for (int si : b_segs[NL][bi]) {
+                if (distPointToSegEdge(px, py, g_segs[si]) < req_v_cu - 1e-4) {
+                    v_ok = false;
+                    break;
+                }
             }
             fixed_ok_via[id] = v_ok ? 1 : 0;
         }
@@ -344,7 +351,11 @@ static int countRouteConflicts(const NetRoute& r, const DDRNet& net, bool update
     return conflicts;
 }
 
-static constexpr double LAYER_Z[4] = {0.0, 0.4066, 0.5318, 0.965};
+// Copper centerlines for F, In2, In3 and B in tools/set_stackup.py (mm).
+static constexpr double OUTER_TO_IN2 = 0.035/2 + 0.0994 + 0.0152 + 0.55 + 0.0152/2;
+static constexpr double IN2_TO_IN3 = 0.0152 + 0.1266;
+static constexpr double LAYER_Z[4] = {0.0, OUTER_TO_IN2, OUTER_TO_IN2 + IN2_TO_IN3,
+                                      2 * OUTER_TO_IN2 + IN2_TO_IN3};
 
 static void buildSegsAndVias(NetRoute& r, const DDRNet& net) {
     r.segs.clear(); r.vias.clear(); r.length_mm = 0.0;

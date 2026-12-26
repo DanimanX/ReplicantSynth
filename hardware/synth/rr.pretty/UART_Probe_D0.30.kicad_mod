@@ -1,0 +1,6 @@
+(footprint "UART_Probe_D0.30"
+ (version 20241229) (generator "pcbnew")
+ (layer "F.Cu")
+ (attr smd exclude_from_pos_files)
+ (pad "1" smd circle (at 0 0) (size 0.3 0.3) (layers "F.Cu" "F.Mask"))
+)

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/danimanx/code/ReplicantSynth/hardware/synth/replicant_synth.kicad_sch")
-		(date "2026-12-26T17:12:13")
+		(date "2026-12-26T17:31:58")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -3259,6 +3259,114 @@
 			)
 		)
 		(comp
+			(ref "TP1")
+			(value "UART2_TX")
+			(footprint "rr:UART_Probe_D0.30")
+			(fields
+				(field
+					(name "Footprint") "rr:UART_Probe_D0.30")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "RK3566 SoC")
+			)
+			(property
+				(name "Sheetfile")
+				(value "soc.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/RK3566 SoC/")
+				(tstamps "/469cde2a-62c0-5363-9eea-6474240d87c1/")
+			)
+			(tstamps "37327588-d6cf-5d87-baa9-e0020e2dec28")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "UART2_RX")
+			(footprint "rr:UART_Probe_D0.30")
+			(fields
+				(field
+					(name "Footprint") "rr:UART_Probe_D0.30")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "RK3566 SoC")
+			)
+			(property
+				(name "Sheetfile")
+				(value "soc.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/RK3566 SoC/")
+				(tstamps "/469cde2a-62c0-5363-9eea-6474240d87c1/")
+			)
+			(tstamps "69aed43c-e1d2-5b19-b1ce-b4fea9c5d150")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "U1")
 			(value "RK3566")
 			(footprint "rr:FCCSP-565_15.5x14.4mm_P0.4-0.65mm")
@@ -3289,10 +3397,10 @@
 				(names "/RK3566 SoC/")
 				(tstamps "/469cde2a-62c0-5363-9eea-6474240d87c1/")
 			)
-			(tstamps "be1f2e5e-ed75-5cfe-a99e-ed008def5f41" "3e780e52-fee4-5627-865d-3272415faf1a"
+			(tstamps "7ed7e801-1c4b-50cf-97fd-07f5ec337f28" "48ce96f6-6a58-5255-8c23-e46bfd37a7b0"
+				"be1f2e5e-ed75-5cfe-a99e-ed008def5f41" "3e780e52-fee4-5627-865d-3272415faf1a"
 				"3dd0edbe-1c41-5e89-ad9e-109314c97b27" "84e1909c-d8e5-5bb2-8767-82e0b5bf7cfd"
 				"239f2bde-f7b1-512b-aabc-92b950ca749e" "c77d3660-38f3-54c9-b5b5-b5c8b993dbbe"
-				"7ed7e801-1c4b-50cf-97fd-07f5ec337f28" "48ce96f6-6a58-5255-8c23-e46bfd37a7b0"
 				"1704a9fe-a1b5-5668-b202-2ea832c8cdc0"
 			)
 			(units
@@ -15135,6 +15243,36 @@
 		)
 		(libpart
 			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
 			(part "USB_C_Receptacle_USB2.0_16P")
 			(description "USB 2.0-only 16P Type-C Receptacle connector")
 			(docs "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
@@ -25645,6 +25783,12 @@
 			(name "UART2_RX")
 			(class "Default")
 			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "1V19")
 				(pinfunction "GPIO0_D0_1V19")
@@ -25655,6 +25799,12 @@
 			(code "185")
 			(name "UART2_TX")
 			(class "Default")
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U1")
 				(pin "1U18")
