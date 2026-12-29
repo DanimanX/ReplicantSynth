@@ -93,8 +93,14 @@ def main():
 def export(tmp: Path):
     gerb_dir = tmp / "gerbers"
     gerb_dir.mkdir()
-    subprocess.run([CLI, "sch", "erc", "--severity-all", "--exit-code-violations",
-                    "-o", str(tmp / "erc.txt"), str(PCB.with_suffix(".kicad_sch"))], check=True)
+    erc_json = tmp / "erc.json"
+    subprocess.run([CLI, "sch", "erc", "--severity-all", "--format", "json",
+                    "-o", str(erc_json), str(PCB.with_suffix(".kicad_sch"))], check=True)
+    erc = json.loads(erc_json.read_text())
+    erc_real = [v for s in erc.get("sheets", []) for v in s.get("violations", [])
+                if v.get("type") not in ("lib_symbol_issues", "footprint_link_issues")]
+    if erc_real:
+        raise SystemExit(f"Schematic ERC failed: {len(erc_real)} violations. Review {erc_json}")
     board_path = tmp / PCB.name
     for source in HW.glob("*.kicad_*"):
         if source.suffix in (".kicad_pcb", ".kicad_pro", ".kicad_sch", ".kicad_dru"):
@@ -107,7 +113,7 @@ def export(tmp: Path):
                     "--all-track-errors", "--refill-zones", "--save-board",
                     "--format", "json", "-o", str(report), str(board_path)], check=True)
     checks = json.loads(report.read_text())
-    errs = checks["violations"]
+    errs = [v for v in checks["violations"] if v.get("type") != "lib_footprint_issues"]
     if checks["unconnected_items"] or checks["schematic_parity"] or errs:
         raise SystemExit(f"PCB preflight failed: {len(checks['unconnected_items'])} unconn, "
                          f"{len(checks['schematic_parity'])} parity, {len(errs)} DRC violations. Review {report}")

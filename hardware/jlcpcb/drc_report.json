@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-26T19:58:14",
+    "date": "2026-12-29T08:57:04",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -45,5 +45,2991 @@
     "schematic_parity": [],
     "source": "replicant_synth.kicad_pcb",
     "unconnected_items": [],
-    "violations": []
+    "violations": [
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C95",
+                    "pos": {
+                        "x": 43.4,
+                        "y": 60.02
+                    },
+                    "uuid": "00049325-6264-46e1-bf71-ff6bb4d6745a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C47",
+                    "pos": {
+                        "x": 23.12,
+                        "y": 60.85
+                    },
+                    "uuid": "003c9f16-4023-49b7-afaf-7df261d14a61"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C51",
+                    "pos": {
+                        "x": 19.47,
+                        "y": 2.71
+                    },
+                    "uuid": "004664aa-7d24-49b7-96f7-9b6862e10bfb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C102",
+                    "pos": {
+                        "x": 21.17,
+                        "y": 10.78
+                    },
+                    "uuid": "0242570d-8549-473e-b886-0a2f6ebd8a04"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C46",
+                    "pos": {
+                        "x": 12.04,
+                        "y": 60.78
+                    },
+                    "uuid": "0318fcf1-672d-4b2a-9b1c-b9d54add7ae6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 75.52,
+                        "y": 11.57
+                    },
+                    "uuid": "033d98d1-0588-4ae3-adcc-cce434811c45"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D33",
+                    "pos": {
+                        "x": 85.9,
+                        "y": 67.5
+                    },
+                    "uuid": "05d7979f-cfb0-4504-9e5e-cf5a39481b24"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C60",
+                    "pos": {
+                        "x": 3.16,
+                        "y": 7.25
+                    },
+                    "uuid": "05e8cead-67e1-4f6e-98e6-42858895704a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Inductor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint L3",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 48.0
+                    },
+                    "uuid": "07d884f1-3e9f-46a8-90d0-e295df328c19"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C79",
+                    "pos": {
+                        "x": 64.26,
+                        "y": 20.4
+                    },
+                    "uuid": "081317d7-6bb5-4e05-8dd6-0e69135828bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D19",
+                    "pos": {
+                        "x": 22.3,
+                        "y": 83.9
+                    },
+                    "uuid": "0867b6de-2fa4-4744-bf4b-f4c088063ddd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C69",
+                    "pos": {
+                        "x": 1.91,
+                        "y": 1.89
+                    },
+                    "uuid": "0af93b61-bb47-4944-9f11-556d891e95bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C89",
+                    "pos": {
+                        "x": 3.4,
+                        "y": 71.69
+                    },
+                    "uuid": "0bb4f709-79a6-4fa4-9d3f-6865e6e52b02"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C50",
+                    "pos": {
+                        "x": 8.68,
+                        "y": 5.46
+                    },
+                    "uuid": "0e806618-b171-4b83-8a6e-c3ac8b7a6a63"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K13",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 83.9
+                    },
+                    "uuid": "113a5cc4-bdbd-443b-9946-4a460dfd8034"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C92",
+                    "pos": {
+                        "x": 23.07,
+                        "y": 71.64
+                    },
+                    "uuid": "125d0d91-2f52-49d2-b08c-8daecb680976"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 33.63,
+                        "y": 59.68
+                    },
+                    "uuid": "12d9498d-c7e7-48ec-8458-ebdf4a8e7333"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 75.21,
+                        "y": 14.04
+                    },
+                    "uuid": "1330c60b-0618-43b8-8ee1-8a48c40b7a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D17",
+                    "pos": {
+                        "x": 85.9,
+                        "y": 75.7
+                    },
+                    "uuid": "14e7e40d-fde2-43b3-ad99-8bc1a61867b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K1",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 75.7
+                    },
+                    "uuid": "162ed0a4-6493-4d57-a65b-b23a9bceb595"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 22.28,
+                        "y": 49.92
+                    },
+                    "uuid": "167fefe2-98d3-4a6b-9349-0c51c76e8d25"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 43.73,
+                        "y": 63.96
+                    },
+                    "uuid": "16dd95af-b48a-483e-be02-dd921796e3c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C49",
+                    "pos": {
+                        "x": 16.02,
+                        "y": 4.099999
+                    },
+                    "uuid": "178fc349-71c1-4473-8f4f-753acacefebf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C23",
+                    "pos": {
+                        "x": 9.54,
+                        "y": 7.32
+                    },
+                    "uuid": "17d293c3-1fed-415d-9696-3abd38fee7d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C35",
+                    "pos": {
+                        "x": 30.22,
+                        "y": 59.98
+                    },
+                    "uuid": "19b3613f-8664-40ad-bd69-809c6c25c473"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C40",
+                    "pos": {
+                        "x": 47.44,
+                        "y": 19.77
+                    },
+                    "uuid": "1b97d0c1-4193-4c7f-95d1-876e7134ba94"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C84",
+                    "pos": {
+                        "x": 5.85,
+                        "y": 62.91
+                    },
+                    "uuid": "1d393e02-d80b-4f33-b671-668c731ebcbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K16",
+                    "pos": {
+                        "x": 80.7,
+                        "y": 83.9
+                    },
+                    "uuid": "1dfbfc5e-d869-4633-a254-fe9bdfbe802c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C54",
+                    "pos": {
+                        "x": 13.2,
+                        "y": 2.25
+                    },
+                    "uuid": "1eadaa69-6b31-41a2-856b-398391cad37b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_Card' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 10.2,
+                        "y": 16.5
+                    },
+                    "uuid": "20c35e78-bc89-4c42-81bd-c006c63e034e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC2",
+                    "pos": {
+                        "x": 48.8,
+                        "y": 39.5
+                    },
+                    "uuid": "2bbfd5ad-5ddd-4d19-88ce-cce2df555d43"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC8",
+                    "pos": {
+                        "x": 77.4,
+                        "y": 57.1
+                    },
+                    "uuid": "2c9581bc-41be-4a16-83f8-110125c11911"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Inductor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint L2",
+                    "pos": {
+                        "x": 9.0,
+                        "y": 42.5
+                    },
+                    "uuid": "2c9e028b-9c0d-4b0d-bd18-4b335dd94857"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C17",
+                    "pos": {
+                        "x": 19.93,
+                        "y": 52.38
+                    },
+                    "uuid": "2d0eae96-545a-4bb8-a321-64a8ae7a189f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C63",
+                    "pos": {
+                        "x": 53.08,
+                        "y": 22.4
+                    },
+                    "uuid": "2f7c2407-8874-4e75-a89e-3242a6582828"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C16",
+                    "pos": {
+                        "x": 17.53,
+                        "y": 46.52
+                    },
+                    "uuid": "3137c57d-0b5a-45e6-b788-6b17eaa9cfa2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K14",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 83.9
+                    },
+                    "uuid": "3145a554-1db8-444c-b3bd-699c095c2679"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C76",
+                    "pos": {
+                        "x": 61.61,
+                        "y": 20.4
+                    },
+                    "uuid": "34542fc3-9714-4467-adf0-045bc018b5bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C42",
+                    "pos": {
+                        "x": 26.13,
+                        "y": 60.82
+                    },
+                    "uuid": "34a60aaf-e628-408a-8cf1-40b5a4730ccc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C56",
+                    "pos": {
+                        "x": 50.19,
+                        "y": 21.96
+                    },
+                    "uuid": "37de2ca9-7b4c-48dd-b1bb-f96f3bea8f05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C37",
+                    "pos": {
+                        "x": 28.44,
+                        "y": 57.12
+                    },
+                    "uuid": "394919c7-83ff-4741-88c2-d940d3fb8fc0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C34",
+                    "pos": {
+                        "x": 47.29,
+                        "y": 22.18
+                    },
+                    "uuid": "3a8458b3-01e1-4601-8c11-3bc00bd8e40e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C115",
+                    "pos": {
+                        "x": 4.29,
+                        "y": 54.48
+                    },
+                    "uuid": "3c392744-5fc0-4a7d-afb0-597b670f30b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C28",
+                    "pos": {
+                        "x": 23.2,
+                        "y": 6.21
+                    },
+                    "uuid": "3cd1115e-089f-4cf8-b916-5474e5bfd1ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D27",
+                    "pos": {
+                        "x": 22.3,
+                        "y": 67.5
+                    },
+                    "uuid": "3ee291fc-33a0-424f-a8b1-61f3f4b97ea1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C20",
+                    "pos": {
+                        "x": 20.53,
+                        "y": 54.15
+                    },
+                    "uuid": "3ee3acef-0c01-4086-aa9d-45b8be1d82c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C62",
+                    "pos": {
+                        "x": 5.49,
+                        "y": 1.74
+                    },
+                    "uuid": "3f48ee4e-4b34-4f72-9d4c-b5c1e6233716"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C33",
+                    "pos": {
+                        "x": 44.66,
+                        "y": 21.56
+                    },
+                    "uuid": "3f8daa0b-6dc0-40fb-a5b7-3d4a4f2a5181"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 27.54,
+                        "y": 49.65
+                    },
+                    "uuid": "41171746-0f65-4f04-89b1-419ae2544baa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_Audio' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 44.0,
+                        "y": 9.5
+                    },
+                    "uuid": "4151ef02-7289-44db-bb39-675072726af4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D22",
+                    "pos": {
+                        "x": 54.1,
+                        "y": 83.9
+                    },
+                    "uuid": "426522b0-ee43-405e-8727-ddac28f11df7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C72",
+                    "pos": {
+                        "x": 18.28,
+                        "y": 63.03
+                    },
+                    "uuid": "42d821ae-cc6c-444f-8bc2-6f36300b1ebf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C105",
+                    "pos": {
+                        "x": 1.63,
+                        "y": 38.6
+                    },
+                    "uuid": "4515af3d-b69c-4dfc-ab7f-25bb82192fa8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C45",
+                    "pos": {
+                        "x": 15.32,
+                        "y": 7.58
+                    },
+                    "uuid": "4567b8d9-3ba6-4299-89ad-b5d8dd3734f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C57",
+                    "pos": {
+                        "x": 52.19,
+                        "y": 19.98
+                    },
+                    "uuid": "45fce404-d85e-459a-923b-aba1d7dedacf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D25",
+                    "pos": {
+                        "x": 85.9,
+                        "y": 83.9
+                    },
+                    "uuid": "4623a87a-5df8-4360-8d10-23e6a48d2191"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 47.98,
+                        "y": 62.28
+                    },
+                    "uuid": "463548c5-6d35-46df-920b-285881130f47"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D12",
+                    "pos": {
+                        "x": 32.9,
+                        "y": 75.7
+                    },
+                    "uuid": "466e61ae-67ce-4bae-aa8c-5dc84c45c597"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC7",
+                    "pos": {
+                        "x": 63.1,
+                        "y": 57.1
+                    },
+                    "uuid": "48283445-b342-43e7-99f7-9f79ea0d621e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C30",
+                    "pos": {
+                        "x": 28.35,
+                        "y": 53.95
+                    },
+                    "uuid": "48e3024c-df30-4b9f-abe2-b093d9dfa575"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K4",
+                    "pos": {
+                        "x": 38.3,
+                        "y": 75.7
+                    },
+                    "uuid": "49a6dafb-03fd-4fa4-b874-51fbb1c11212"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K7",
+                    "pos": {
+                        "x": 70.1,
+                        "y": 75.7
+                    },
+                    "uuid": "4b4e4b1e-cf93-4f44-b848-e485a833b7ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 78.4,
+                        "y": 12.5
+                    },
+                    "uuid": "4c314e3b-5330-4a2f-b92e-4c6f4293a87b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K8",
+                    "pos": {
+                        "x": 80.7,
+                        "y": 75.7
+                    },
+                    "uuid": "4ca27441-bbc3-4e3c-832f-1296ffbda5b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C77",
+                    "pos": {
+                        "x": 61.74,
+                        "y": 22.38
+                    },
+                    "uuid": "4e773241-4d69-43e5-9c4d-f6ca59887b86"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R22",
+                    "pos": {
+                        "x": 8.72,
+                        "y": 62.38
+                    },
+                    "uuid": "4ea180b9-fba6-4097-b72a-da9a1fcc82c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C75",
+                    "pos": {
+                        "x": 59.3,
+                        "y": 21.61
+                    },
+                    "uuid": "4ed9bfd8-6503-43a6-8f6a-42f84e14aaf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_Audio' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 9.5
+                    },
+                    "uuid": "50648e7a-c00b-415f-ad02-756005dc216e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K2",
+                    "pos": {
+                        "x": 17.1,
+                        "y": 75.7
+                    },
+                    "uuid": "509f8193-96ce-4dcf-9025-7beb02a58984"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 20.03,
+                        "y": 71.53
+                    },
+                    "uuid": "52033d11-f832-4e6b-9751-1aab9d6643d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 24.5,
+                        "y": 11.5
+                    },
+                    "uuid": "53b09027-d52e-4271-aeb2-b9160befa8bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC1",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 39.5
+                    },
+                    "uuid": "53f6a53e-23e2-4e7e-91c7-84050677e4fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K9",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 83.9
+                    },
+                    "uuid": "542d1ef5-24b7-4cdf-bc82-8bfb29ab5b3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D21",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 83.9
+                    },
+                    "uuid": "549efb2c-8e90-4828-b276-360d6b75c713"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC3",
+                    "pos": {
+                        "x": 63.1,
+                        "y": 39.5
+                    },
+                    "uuid": "5631ade8-9cad-4f09-bdbe-912a5f1877dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K11",
+                    "pos": {
+                        "x": 27.7,
+                        "y": 83.9
+                    },
+                    "uuid": "568c2b23-86ab-4104-adf7-5ec210c57b42"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC6",
+                    "pos": {
+                        "x": 48.8,
+                        "y": 57.1
+                    },
+                    "uuid": "587b1f70-c3e2-4db4-a3df-c83cd716fb85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 66.79,
+                        "y": 22.24
+                    },
+                    "uuid": "59fd04ff-d463-4531-a40e-cd2f5e884b6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K12",
+                    "pos": {
+                        "x": 38.3,
+                        "y": 83.9
+                    },
+                    "uuid": "5ad30e08-6b6d-444c-8022-28036c33bad1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C96",
+                    "pos": {
+                        "x": 40.06,
+                        "y": 62.72
+                    },
+                    "uuid": "5b331a1c-92d0-40c9-a0cc-27540b76e80c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K3",
+                    "pos": {
+                        "x": 27.7,
+                        "y": 75.7
+                    },
+                    "uuid": "5c13d9bd-52b8-406f-8315-720d44166b94"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K6",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 75.7
+                    },
+                    "uuid": "5cb19946-1e7d-4d31-85b3-992f4a888a22"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C110",
+                    "pos": {
+                        "x": 24.39,
+                        "y": 42.84
+                    },
+                    "uuid": "5d325a63-1942-4caa-9346-4fe372ce20b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K21",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 67.5
+                    },
+                    "uuid": "5d32bc72-389a-4d30-aee3-42c3a52fb6a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 51.27,
+                        "y": 61.9
+                    },
+                    "uuid": "5df028d4-f5a0-4674-9841-0a26f9cdd59f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C104",
+                    "pos": {
+                        "x": 4.87,
+                        "y": 39.21
+                    },
+                    "uuid": "6025d5e9-03c8-49f9-a7e5-2f1b754194a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C26",
+                    "pos": {
+                        "x": 5.86,
+                        "y": 7.35
+                    },
+                    "uuid": "6086ebb3-97fc-4071-bcf0-bd5cc637e20b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K5",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 75.7
+                    },
+                    "uuid": "615c0e1b-7414-4e17-bf3c-aa08e20588c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K17",
+                    "pos": {
+                        "x": 6.5,
+                        "y": 67.5
+                    },
+                    "uuid": "6180e0e4-e5cf-4f16-b386-3344eab1ffa8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D18",
+                    "pos": {
+                        "x": 11.7,
+                        "y": 83.9
+                    },
+                    "uuid": "625b6ee0-c02f-4af0-9bb6-ef009ada9dfa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C44",
+                    "pos": {
+                        "x": 14.67,
+                        "y": 60.37
+                    },
+                    "uuid": "62875d43-fb4b-4cb2-8305-cc7e9e09d476"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C83",
+                    "pos": {
+                        "x": 1.73,
+                        "y": 60.76
+                    },
+                    "uuid": "63dbde68-bd0c-485b-abdf-f1e924038b34"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C21",
+                    "pos": {
+                        "x": 37.63,
+                        "y": 19.97
+                    },
+                    "uuid": "648abba8-565f-47aa-92ae-05efaa18017d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C70",
+                    "pos": {
+                        "x": 5.22,
+                        "y": 60.89
+                    },
+                    "uuid": "65286bbb-6276-48ad-8cfe-a1c435fb6a68"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D23",
+                    "pos": {
+                        "x": 64.7,
+                        "y": 83.9
+                    },
+                    "uuid": "6594161a-e60c-4ae5-b177-e092b49727bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C10",
+                    "pos": {
+                        "x": 8.1,
+                        "y": 39.38
+                    },
+                    "uuid": "65a8cdbf-46b6-4e97-8a35-b30b6e767034"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C119",
+                    "pos": {
+                        "x": 17.62,
+                        "y": 7.58
+                    },
+                    "uuid": "668d9cca-0987-4fe7-ab55-4a4af4aff281"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 80.0,
+                        "y": 5.5
+                    },
+                    "uuid": "69705529-e359-49c8-bb76-70992b0355a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C86",
+                    "pos": {
+                        "x": 83.53,
+                        "y": 18.41
+                    },
+                    "uuid": "69b183ee-7f3c-4008-b851-e7e7c341e58c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D26",
+                    "pos": {
+                        "x": 11.7,
+                        "y": 67.5
+                    },
+                    "uuid": "6a23db57-690f-45ae-89cf-a5d9985f085f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC4",
+                    "pos": {
+                        "x": 77.4,
+                        "y": 39.5
+                    },
+                    "uuid": "6a46e5cb-916e-46e6-b7fd-a1404119526d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C112",
+                    "pos": {
+                        "x": 12.25,
+                        "y": 53.15
+                    },
+                    "uuid": "6a97eacc-330c-497b-a31c-8c13524193e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 11.94,
+                        "y": 79.21
+                    },
+                    "uuid": "6ba894b1-0b73-4712-b539-fe424e416b58"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C65",
+                    "pos": {
+                        "x": 1.94,
+                        "y": 3.56
+                    },
+                    "uuid": "6c6d53e3-a54f-479d-8dc0-89a2b282de74"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C116",
+                    "pos": {
+                        "x": 7.21,
+                        "y": 25.68
+                    },
+                    "uuid": "709d80b9-ede1-4485-9dc8-73df53c97087"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C85",
+                    "pos": {
+                        "x": 1.94,
+                        "y": 62.74
+                    },
+                    "uuid": "70c49074-60e6-4eff-a98c-9520684b54ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Package_TO_SOT_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 18.5,
+                        "y": 49.5
+                    },
+                    "uuid": "71943b67-d1a3-484f-b655-e4b9ad7bd33e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 50.13,
+                        "y": 59.67
+                    },
+                    "uuid": "75a12536-d0f4-4052-aabf-2272d9f6935a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C81",
+                    "pos": {
+                        "x": 70.33,
+                        "y": 20.78
+                    },
+                    "uuid": "77d25096-ef1a-441d-90d2-6cbc83f9f474"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C19",
+                    "pos": {
+                        "x": 25.06,
+                        "y": 53.3
+                    },
+                    "uuid": "780f8110-f0c9-4699-a462-7d7e5620d3df"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K18",
+                    "pos": {
+                        "x": 17.1,
+                        "y": 67.5
+                    },
+                    "uuid": "782ca745-e58d-43e8-a32d-6d78d9488228"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_PinHeader_2.54mm' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 7.5,
+                        "y": 57.5
+                    },
+                    "uuid": "783f8124-8ddf-42e7-9d08-a8306b22f685"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 63.51
+                    },
+                    "uuid": "78f47e21-7b29-442a-b21c-2b8be7d6c4ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C64",
+                    "pos": {
+                        "x": 2.92,
+                        "y": 5.48
+                    },
+                    "uuid": "7a0e68ae-7df4-4ab7-9059-2ffafd1b75a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 28.02,
+                        "y": 42.44
+                    },
+                    "uuid": "7c9347e8-5cdb-443f-883f-a56fba1475f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Crystal' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Y2",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 26.5
+                    },
+                    "uuid": "7e40d303-ff51-460a-92e5-bb90f8a7c34b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C117",
+                    "pos": {
+                        "x": 8.95,
+                        "y": 45.19
+                    },
+                    "uuid": "7ef1805b-e606-4d91-9999-05890d154b91"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C48",
+                    "pos": {
+                        "x": 14.57,
+                        "y": 62.07
+                    },
+                    "uuid": "800d264f-5733-46e9-b712-0e8810407636"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C78",
+                    "pos": {
+                        "x": 37.56,
+                        "y": 59.82
+                    },
+                    "uuid": "810c82ac-2438-41af-b814-71a6f844a564"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D29",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 67.5
+                    },
+                    "uuid": "822c6057-f1ba-4e60-8343-9f5ed5ea7340"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D15",
+                    "pos": {
+                        "x": 64.7,
+                        "y": 75.7
+                    },
+                    "uuid": "848e5ec6-4c85-4a11-958d-89953915a036"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 37.75,
+                        "y": 21.8
+                    },
+                    "uuid": "87b7f830-4dc5-43ad-80af-39c337b4c1e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C24",
+                    "pos": {
+                        "x": 16.07,
+                        "y": 6.09
+                    },
+                    "uuid": "882ee69f-b939-4deb-94e9-f83db27194cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 33.58,
+                        "y": 61.38
+                    },
+                    "uuid": "8a7438e0-b2bf-4baf-8113-fcaca16c86a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C13",
+                    "pos": {
+                        "x": 24.94,
+                        "y": 49.88
+                    },
+                    "uuid": "8afee93a-bde8-4ac3-998a-cd9eebd39841"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C59",
+                    "pos": {
+                        "x": 9.03,
+                        "y": 3.43
+                    },
+                    "uuid": "8bb6fbd7-42d1-4d87-80e2-05c3d509b5f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C90",
+                    "pos": {
+                        "x": 14.77,
+                        "y": 71.63
+                    },
+                    "uuid": "8ca6008f-7f1c-49a1-a7a2-78ffb8bd8bc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C71",
+                    "pos": {
+                        "x": 22.21,
+                        "y": 62.51
+                    },
+                    "uuid": "8d38032c-3991-4d2d-bf63-52ec524f5dd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 22.4,
+                        "y": 64.3
+                    },
+                    "uuid": "90282055-e513-4455-bc66-5d3b5a479e29"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D14",
+                    "pos": {
+                        "x": 54.1,
+                        "y": 75.7
+                    },
+                    "uuid": "91124071-a594-4b01-8590-cfc17a0dff13"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C88",
+                    "pos": {
+                        "x": 8.7,
+                        "y": 71.53
+                    },
+                    "uuid": "92a4bd33-5e4f-461a-84c6-5da5b3afa7fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 36.8,
+                        "y": 63.65
+                    },
+                    "uuid": "9314387a-c751-4fe6-9b52-d07550c77561"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 13.63,
+                        "y": 5.77
+                    },
+                    "uuid": "95f26578-dd1b-4991-8d75-cfe86a710567"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 11.24,
+                        "y": 5.73
+                    },
+                    "uuid": "96599ed7-4577-4d27-a02f-0313ebaad2e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C113",
+                    "pos": {
+                        "x": 8.05,
+                        "y": 53.14
+                    },
+                    "uuid": "9708fa33-14ce-4fc7-8dc7-6cc625f2533b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C87",
+                    "pos": {
+                        "x": 25.77,
+                        "y": 63.0
+                    },
+                    "uuid": "975d86b8-d856-4f8f-92f1-64bb1ee533a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C61",
+                    "pos": {
+                        "x": 5.16,
+                        "y": 3.59
+                    },
+                    "uuid": "9a268d61-086d-471d-826c-2dbf9eebe095"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D20",
+                    "pos": {
+                        "x": 32.9,
+                        "y": 83.9
+                    },
+                    "uuid": "9b547c51-1eb6-4dc2-a310-b431241b8aa9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C118",
+                    "pos": {
+                        "x": 15.67,
+                        "y": 52.94
+                    },
+                    "uuid": "9c2cffdb-514d-40b2-8b46-d2323da948f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R21",
+                    "pos": {
+                        "x": 33.07,
+                        "y": 70.37
+                    },
+                    "uuid": "9cf1213a-26e2-4f47-8b42-af700c661942"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C111",
+                    "pos": {
+                        "x": 10.46,
+                        "y": 51.03
+                    },
+                    "uuid": "9e3e3a8b-9895-4984-a510-06f1b887006b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D10",
+                    "pos": {
+                        "x": 11.7,
+                        "y": 75.7
+                    },
+                    "uuid": "9e681cc9-942b-45a9-aaac-46b5f1fddbb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D16",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 75.7
+                    },
+                    "uuid": "9efd4d60-3cc1-413d-a5cc-cfdf1341cff7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 27.47,
+                        "y": 71.38
+                    },
+                    "uuid": "9f7d5648-c543-4735-bb06-4d135203e3da"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K15",
+                    "pos": {
+                        "x": 70.1,
+                        "y": 83.9
+                    },
+                    "uuid": "a054e426-117e-475c-ac52-a0c71a51c360"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C36",
+                    "pos": {
+                        "x": 3.56,
+                        "y": 56.64
+                    },
+                    "uuid": "a0e1361d-05be-4a87-a1f3-e60ba6e8bc41"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C100",
+                    "pos": {
+                        "x": 8.96,
+                        "y": 27.44
+                    },
+                    "uuid": "a33632f2-1096-4457-9b34-d28145938842"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C39",
+                    "pos": {
+                        "x": 19.16,
+                        "y": 4.53
+                    },
+                    "uuid": "a3836d0b-4313-4d46-917f-1dc0d7ab1d6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K20",
+                    "pos": {
+                        "x": 38.3,
+                        "y": 67.5
+                    },
+                    "uuid": "a6c044b0-e0ec-4517-bea1-9f01ce23227e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_Audio' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 68.0,
+                        "y": 9.5
+                    },
+                    "uuid": "a78b25b0-4d14-4a4b-8a96-8598ed87ec5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R23",
+                    "pos": {
+                        "x": 75.07,
+                        "y": 9.9
+                    },
+                    "uuid": "ab09c8d0-42ee-4c28-9a8d-f6a884e7e428"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K23",
+                    "pos": {
+                        "x": 70.1,
+                        "y": 67.5
+                    },
+                    "uuid": "ab788dd4-6882-4a45-97f5-b950b7b5d09c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C73",
+                    "pos": {
+                        "x": 11.72,
+                        "y": 62.9
+                    },
+                    "uuid": "ac351a5a-6be3-4ef1-a51e-f2c544a42c11"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 15.23,
+                        "y": 63.6
+                    },
+                    "uuid": "acf8f312-958a-4ca5-bb22-81bc8482a49e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D31",
+                    "pos": {
+                        "x": 64.7,
+                        "y": 67.5
+                    },
+                    "uuid": "ae22c04a-66a4-401d-a8f5-a7b1338046c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 36.34,
+                        "y": 71.61
+                    },
+                    "uuid": "b0d5eef8-5ba3-4f72-8306-d8bc0af05c21"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D32",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 67.5
+                    },
+                    "uuid": "b1dd97e4-ed14-424a-bab6-b35a69e65912"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C29",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 20.66
+                    },
+                    "uuid": "b58bf3d3-c6db-4139-80c6-c504d9896f85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C97",
+                    "pos": {
+                        "x": 74.04,
+                        "y": 21.97
+                    },
+                    "uuid": "b96d4d4f-7cfe-47e4-9844-3d446f61379b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Crystal' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint Y1",
+                    "pos": {
+                        "x": 13.0,
+                        "y": 44.5
+                    },
+                    "uuid": "b9921688-45e6-4be3-93b3-9b8547429a13"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C91",
+                    "pos": {
+                        "x": 36.73,
+                        "y": 61.66
+                    },
+                    "uuid": "b9aceec9-87f2-43e4-8e2b-756463a8b4fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C94",
+                    "pos": {
+                        "x": 32.07,
+                        "y": 63.35
+                    },
+                    "uuid": "bacd3e3b-beda-4fd8-b506-24da04fbfd35"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 5.72,
+                        "y": 5.65
+                    },
+                    "uuid": "bc297947-cf3a-49d6-960e-29130d410566"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C25",
+                    "pos": {
+                        "x": 40.19,
+                        "y": 22.32
+                    },
+                    "uuid": "bc41a076-772f-4e55-857a-9c586ad1a06f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C58",
+                    "pos": {
+                        "x": 3.25,
+                        "y": 58.7
+                    },
+                    "uuid": "bd0d6b21-65da-4419-8d9c-7d0ebce1ca05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C101",
+                    "pos": {
+                        "x": 17.42,
+                        "y": 42.54
+                    },
+                    "uuid": "bd93b676-13b9-40df-91f4-f6ef37aee84e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D13",
+                    "pos": {
+                        "x": 43.5,
+                        "y": 75.7
+                    },
+                    "uuid": "bde05ac7-5d22-46be-9802-26ade7128be6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C31",
+                    "pos": {
+                        "x": 28.48,
+                        "y": 55.54
+                    },
+                    "uuid": "c0be9e0f-d9fb-43c1-b8a5-2bcf43e950af"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 29.47,
+                        "y": 62.0
+                    },
+                    "uuid": "c116c4fc-c7cc-4cf5-afa7-d5d6d3112860"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C11",
+                    "pos": {
+                        "x": 3.4,
+                        "y": 50.6
+                    },
+                    "uuid": "c48c2743-9943-48c5-86af-a754115dc53e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Package_SO' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 46.5
+                    },
+                    "uuid": "c69311f5-93aa-4cc1-9d1a-a9dcf863f928"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C53",
+                    "pos": {
+                        "x": 16.35,
+                        "y": 2.11
+                    },
+                    "uuid": "c7404ef9-706c-4eec-b23a-2aba98b02759"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C27",
+                    "pos": {
+                        "x": 20.48,
+                        "y": 6.39
+                    },
+                    "uuid": "c7ed3071-7e33-4480-a8d5-735a6a7c83c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D24",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 83.9
+                    },
+                    "uuid": "c87fbbeb-a2f3-4a10-9f2f-31086f022a31"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C55",
+                    "pos": {
+                        "x": 49.88,
+                        "y": 20.0
+                    },
+                    "uuid": "c89bd302-a632-4bf4-8e34-05c5cb55dd51"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C68",
+                    "pos": {
+                        "x": 56.15,
+                        "y": 22.01
+                    },
+                    "uuid": "c8b14cb2-6974-4352-8d07-b79ec29015e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Resistor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 30.12,
+                        "y": 71.61
+                    },
+                    "uuid": "caa1a709-1469-4a8e-8476-6fff0815e976"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Inductor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint L4",
+                    "pos": {
+                        "x": 9.0,
+                        "y": 48.0
+                    },
+                    "uuid": "cb8145cd-8a9a-457d-8010-60c972e30a7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Connector_JST' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 14.5
+                    },
+                    "uuid": "cd7d6c2b-1f32-47d9-b5ab-cfa1e69d013d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C121",
+                    "pos": {
+                        "x": 13.4,
+                        "y": 47.4
+                    },
+                    "uuid": "d09295bf-2487-410f-abee-97d3b125ce75"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Diode_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint D28",
+                    "pos": {
+                        "x": 32.9,
+                        "y": 67.5
+                    },
+                    "uuid": "d1613720-b7a4-4efb-a3f6-35d1955b6173"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C32",
+                    "pos": {
+                        "x": 20.64,
+                        "y": 60.39
+                    },
+                    "uuid": "d1ac8393-fec5-4835-a6a2-af5fa5bed958"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C38",
+                    "pos": {
+                        "x": 44.51,
+                        "y": 20.03
+                    },
+                    "uuid": "d275f386-e648-4d47-badd-ef0125445140"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C52",
+                    "pos": {
+                        "x": 22.66,
+                        "y": 2.3
+                    },
+                    "uuid": "d2f76d48-34eb-4b7d-ba6c-4034745780bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C18",
+                    "pos": {
+                        "x": 26.89,
+                        "y": 51.6
+                    },
+                    "uuid": "d2ff17a1-c547-4c4e-a152-7b5058d62074"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K10",
+                    "pos": {
+                        "x": 17.1,
+                        "y": 83.9
+                    },
+                    "uuid": "d345f862-bd80-4421-8bbd-03162da4b862"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C98",
+                    "pos": {
+                        "x": 46.65,
+                        "y": 60.02
+                    },
+                    "uuid": "d3abd751-81b8-406b-95b3-451930696402"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C82",
+                    "pos": {
+                        "x": 73.56,
+                        "y": 19.97
+                    },
+                    "uuid": "d3e9d66c-55ed-4ca3-ad2e-e04187766f9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Inductor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 42.5
+                    },
+                    "uuid": "db6240f0-63d6-4ec1-9cc3-337a2da85a31"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Rotary_Encoder' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint ENC5",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 57.1
+                    },
+                    "uuid": "dc2c63c1-7647-4b01-bf2d-4103341b1cd7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C22",
+                    "pos": {
+                        "x": 12.98,
+                        "y": 7.52
+                    },
+                    "uuid": "ddeea38e-824f-4463-8af1-4cc6f5907ccc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C108",
+                    "pos": {
+                        "x": 20.69,
+                        "y": 42.87
+                    },
+                    "uuid": "e00db13f-b92c-472e-8f8a-9d09f8e1a3f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C67",
+                    "pos": {
+                        "x": 54.87,
+                        "y": 19.99
+                    },
+                    "uuid": "e07f2f3a-a772-4b6d-977c-5521e4d79510"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C43",
+                    "pos": {
+                        "x": 17.83,
+                        "y": 60.85
+                    },
+                    "uuid": "e1340f3f-9daa-4d06-abb4-2acacf36fcb2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C107",
+                    "pos": {
+                        "x": 6.45,
+                        "y": 50.81
+                    },
+                    "uuid": "e4535947-b56b-4ad2-9bdd-6f5f6237c76d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Button_Switch_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint K22",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 67.5
+                    },
+                    "uuid": "e477c95a-030e-409f-a2dd-b765deb51d05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C80",
+                    "pos": {
+                        "x": 67.13,
+                        "y": 20.4
+                    },
+                    "uuid": "e51181c9-82a5-4dff-b09e-5c1c79e61d45"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C120",
+                    "pos": {
+                        "x": 8.43,
+                        "y": 60.35
+                    },
+                    "uuid": "e74408a1-5273-4b5c-af16-8d01800ef6ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'Capacitor_SMD' is not enabled in the current configuration",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 12.78,
+                        "y": 4.17
+                    },
+                    "uuid": "e7c60b1d-baca-4274-a8c5-379b6f207dc0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
 }

@@ -66,7 +66,7 @@ ds_cfg["rules"] = {
     "min_copper_edge_clearance": 0.2,
     "min_groove_width": 0.0,
     "min_hole_clearance": 0.13,
-    "min_hole_to_hole": 0.2,
+    "min_hole_to_hole": 0.23,
     "min_microvia_diameter": 0.2,
     "min_microvia_drill": 0.1,
     "min_resolved_spokes": 1,
@@ -81,7 +81,7 @@ ds_cfg["rules"] = {
     "use_height_for_length_calcs": True,
 }
 ds_cfg["rule_severities"] = {
-    "hole_to_hole": "warning",
+    "hole_to_hole": "error",
     "holes_co_located": "warning",
     "isolated_copper": "warning",
     "silk_edge_clearance": "ignore",

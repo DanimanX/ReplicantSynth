@@ -19,7 +19,7 @@ static constexpr int NL = 6;         // 0=F.Cu, 1=In1.Cu, 2=In2.Cu, 3=In3.Cu, 4=
 static constexpr double VIA_R = 0.13;          // 0.26 mm POFV via (0.055 mm annular ring >= 0.05 mm JLC 6L)
 static constexpr double VIA_H = 0.15;
 static constexpr double CLR_MIN = 0.092;       // > 0.090 mm KiCad DRC rule
-static constexpr double HOLE_TO_HOLE = 0.203;  // > 0.200 mm JLCPCB 6L & exact 0.400 mm U1 pitch!
+static constexpr double HOLE_TO_HOLE = 0.233;  // > 0.220 mm JLCPCB 6L 0.15 mm drill limit (0.230 mm DRC)
 static constexpr double HOLE_CLR = 0.135;      // fits 0.400 mm U1 BGA channels cleanly
 
 struct Pad {
@@ -165,7 +165,7 @@ static int checkViaPt(double px, double py, int net_id, bool allow_soft_ddr, std
                 continue;
             }
             if (distPadEdge(px, py, p) < req_cu) return 0;
-            if (p.drill > 0.0 && std::hypot(px - p.x, py - p.y) - p.drill * 0.5 < req_dr) return 0;
+            if (p.drill > 0.0 && std::hypot(px - p.x, py - p.y) - p.drill * 0.5 < (p.net_id == 0 ? (VIA_H * 0.5 + 0.505) : req_dr)) return 0;
         }
     }
     for (int vi : b_vias[bi]) {
